@@ -36,7 +36,7 @@ DRIVEMAP V2 TUTORIAL: 100 INTERCHANGEABLE OPTIONS (COMMENT ONLY, ZERO EFFECT ON 
 <meta name="theme-color" content="#0b0e14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DriveMap (1.95 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
+<title>DriveMap (1.97 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
 <style>
   :root {
     --dm-bg: #050814;
@@ -2629,8 +2629,204 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 .dm-cl-cnt{width:54px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#cbd5e1;}
 .dm-cl-status{font-size:0.76rem;color:#38bdf8;margin-top:6px;font-weight:700;}
 </style>
+
+<style id="dm-mobile-bar-drawers-css">
+/* Minimal iOS-grade sticky top bar (~52px) + slide-open search + bottom sheets */
+#dm-min-bar{
+  position:sticky; top:0; z-index:920;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  min-height:52px; padding:6px 10px;
+  padding-top:max(6px, env(safe-area-inset-top));
+  background:rgba(10,15,28,0.92);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(56,189,248,0.22);
+}
+.dm-mb-left,.dm-mb-right{display:flex;align-items:center;gap:7px;}
+.dm-mb-btn{
+  min-height:44px; min-width:44px; padding:0 12px;
+  border-radius:12px; border:1px solid rgba(148,163,184,0.24);
+  background:rgba(30,41,59,0.78); color:#e2e8f0;
+  font-size:0.8rem; font-weight:700;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+}
+.dm-mb-btn.is-icon{padding:0;width:44px;}
+.dm-mb-btn.is-active{border-color:#38bdf8;background:rgba(14,116,144,0.34);color:#e0f2fe;}
+.dm-mb-btn svg{width:18px;height:18px;display:block;flex:0 0 auto;}
+.dm-mb-badge{
+  min-width:18px; height:18px; padding:0 5px;
+  border-radius:999px; background:#38bdf8; color:#0b1120;
+  font-size:0.68rem; font-weight:800; line-height:18px; text-align:center;
+}
+#dm-min-search-wrap{
+  display:none; position:sticky; top:52px; z-index:915;
+  padding:8px 10px; background:rgba(10,15,28,0.96);
+  border-bottom:1px solid rgba(56,189,248,0.22);
+  gap:8px; align-items:center;
+}
+#dm-min-search-wrap.is-open{display:flex;}
+#dm-min-search-input{
+  flex:1 1 auto; min-height:44px; padding:0 12px;
+  border-radius:11px; border:1px solid rgba(56,189,248,0.42);
+  background:rgba(15,23,42,0.95); color:#f8fafc;
+  font-size:16px; outline:none;
+}
+#dm-min-search-clear{
+  min-width:44px; min-height:44px; border-radius:11px;
+  border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.85);
+  color:#e2e8f0; font-size:1.15rem; font-weight:700; cursor:pointer;
+}
+#dm-sheet-backdrop{
+  display:none; position:fixed; inset:0; z-index:1200;
+  background:rgba(0,0,0,0.62);
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+}
+#dm-sheet-backdrop.is-open{display:block;}
+.dm-sheet{
+  display:none; position:fixed; left:0; right:0; bottom:0; z-index:1210;
+  max-height:82vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:#0f172a; border:1px solid rgba(56,189,248,0.28);
+  border-bottom:none; border-radius:18px 18px 0 0;
+  padding:0 14px max(22px, env(safe-area-inset-bottom));
+  box-shadow:0 -12px 36px rgba(0,0,0,0.65);
+}
+.dm-sheet.is-open{display:block;}
+.dm-sheet-head{
+  position:sticky; top:0; z-index:5;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 0 10px; background:#0f172a;
+  border-bottom:1px solid rgba(148,163,184,0.16);
+  margin-bottom:12px;
+}
+.dm-sheet-title{font-size:0.96rem;font-weight:800;color:#e0f2fe;margin:0;white-space:nowrap;}
+.dm-sheet-close{
+  min-width:44px; min-height:44px; border-radius:11px;
+  border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.85);
+  color:#e2e8f0; font-size:1.2rem; font-weight:700; cursor:pointer;
+}
+.dm-sheet-sec{margin-bottom:14px;}
+.dm-sheet-sec-lbl{font-size:0.72rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#38bdf8;margin:0 0 8px;}
+.dm-sheet-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.dm-sheet-nav-btn{
+  min-height:44px; padding:8px 11px; border-radius:11px;
+  border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.72);
+  color:#e2e8f0; font-size:0.8rem; font-weight:700; text-align:left;
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  text-decoration:none; cursor:pointer; touch-action:manipulation;
+}
+.dm-sheet-nav-btn.is-active{border-color:#38bdf8;background:rgba(14,116,144,0.32);color:#e0f2fe;}
+.dm-sheet-cnt{font-size:0.7rem;color:#94a3b8;font-weight:700;}
+/* Keep existing rank-controls nicely arranged inside Filters sheet */
+#dm-sheet-filters .dm-rank-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 8px!important;}
+#dm-sheet-filters .dm-rank-controls .dm-dd-sel{width:100%;min-height:42px;font-size:0.78rem;}
+#dm-sheet-filters .dm-fav-filter-btn, #dm-sheet-filters .dm-rk-reset-btn{width:100%;justify-content:center;min-height:42px;}
+#dm-sheet-settings .dm-rk-style-wrap{gap:6px;margin:0 0 10px;}
+#dm-sheet-settings .dm-rk-style-chip{min-height:38px;padding:5px 10px;border-radius:999px;font-size:0.75rem;}
+#dm-sheet-settings .dm-rk-style-qbtn{min-height:38px;padding:5px 12px;}
+/* Keep list closer to the slim bar on mobile */
+@media (max-width: 640px){
+  #dm-tab-bar{display:none!important;}
+  .dm-header{padding:8px 12px!important;}
+  .dm-wrap,.dm-container{padding-top:6px!important;}
+}
+</style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
+<header id="dm-min-bar" aria-label="Quick controls">
+  <div class="dm-mb-left">
+    <button type="button" class="dm-mb-btn is-icon" id="dm-mb-search" aria-label="Search" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button type="button" class="dm-mb-btn" id="dm-mb-filters" aria-label="Filters" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+      <span>Filters</span>
+      <span class="dm-mb-badge" id="dm-mb-filter-cnt" style="display:none;">0</span>
+    </button>
+    <button type="button" class="dm-mb-btn" id="dm-mb-menu" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+  <div class="dm-mb-right">
+    <button type="button" class="dm-mb-btn is-icon" id="dm-mb-settings" aria-label="Settings" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</header>
+<div id="dm-min-search-wrap" role="search">
+  <input type="search" id="dm-min-search-input" placeholder="Search files, folders, owners..." aria-label="Search indexed Drive items">
+  <button type="button" id="dm-min-search-clear" aria-label="Clear search">&times;</button>
+</div>
+<div id="dm-sheet-backdrop"></div>
+
+<div class="dm-sheet" id="dm-sheet-filters" role="dialog" aria-modal="true" aria-label="Filters">
+  <div class="dm-sheet-head">
+    <h2 class="dm-sheet-title">Filters</h2>
+    <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Filters">&times;</button>
+  </div>
+  <div class="dm-sheet-sec" id="dm-sf-rank-slot">
+    <div class="dm-sheet-sec-lbl">Favorites &amp; 11 Ranking Filters</div>
+  </div>
+  <div class="dm-sheet-sec">
+    <div class="dm-sheet-sec-lbl">Active List Quick Sort / View</div>
+    <div class="dm-sheet-grid2">
+      <button type="button" class="dm-sheet-nav-btn" data-qsort="fav_first">Favorites First</button>
+      <button type="button" class="dm-sheet-nav-btn" data-qsort="rank_desc">Rank High-Low</button>
+      <button type="button" class="dm-sheet-nav-btn" data-qsort="u_desc">Newest First</button>
+      <button type="button" class="dm-sheet-nav-btn" data-qsort="s_desc">Largest First</button>
+      <button type="button" class="dm-sheet-nav-btn" data-qview="cards">View: Cards</button>
+      <button type="button" class="dm-sheet-nav-btn" data-qview="list">View: List</button>
+      <button type="button" class="dm-sheet-nav-btn" data-qview="grid">View: Grid</button>
+      <button type="button" class="dm-sheet-nav-btn" data-qview="titles">View: Titles</button>
+    </div>
+  </div>
+</div>
+
+<div class="dm-sheet" id="dm-sheet-menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="dm-sheet-head">
+    <h2 class="dm-sheet-title">Menu</h2>
+    <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Menu">&times;</button>
+  </div>
+  <div class="dm-sheet-sec">
+    <div class="dm-sheet-sec-lbl">Tabs</div>
+    <div class="dm-sheet-grid2" id="dm-sm-tabs"></div>
+  </div>
+  <div class="dm-sheet-sec">
+    <div class="dm-sheet-sec-lbl">Quick Actions</div>
+    <div class="dm-sheet-grid2">
+      <a class="dm-sheet-nav-btn" href="https://grabeials.github.io/listhub.1/">Switch to ListHub 1</a>
+      <button type="button" class="dm-sheet-nav-btn" id="dm-sm-q-sss">View SSS</button>
+      <button type="button" class="dm-sheet-nav-btn" id="dm-sm-q-p0">View P0 Critical</button>
+      <button type="button" class="dm-sheet-nav-btn" id="dm-sm-q-fav">View Favorites</button>
+      <button type="button" class="dm-sheet-nav-btn" id="dm-sm-q-copycl">Copy Cleanup List</button>
+      <button type="button" class="dm-sheet-nav-btn" id="dm-sm-q-rst">Reset All Filters</button>
+    </div>
+  </div>
+</div>
+
+<div class="dm-sheet" id="dm-sheet-settings" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="dm-sheet-head">
+    <h2 class="dm-sheet-title">Settings</h2>
+    <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Settings">&times;</button>
+  </div>
+  <div class="dm-sheet-sec" id="dm-ss-styles-slot">
+    <div class="dm-sheet-sec-lbl">11 Ranking Styles (multi-select)</div>
+  </div>
+  <div class="dm-sheet-sec" id="dm-ss-colors-slot">
+    <div class="dm-sheet-sec-lbl">Custom Tier Colors</div>
+  </div>
+  <div class="dm-sheet-sec" id="dm-ss-cleanup-slot">
+    <div class="dm-sheet-sec-lbl">Cleanup Mode (visual only)</div>
+    <div class="dm-sheet-grid2">
+      <button type="button" class="dm-sheet-nav-btn" id="dm-ss-open-cleanup">Open Cleanup Mode Tab</button>
+      <button type="button" class="dm-sheet-nav-btn" id="dm-ss-open-opt100">Open 100 Options</button>
+    </div>
+  </div>
+  <div class="dm-sheet-sec" id="dm-ss-formula-slot">
+    <div class="dm-sheet-sec-lbl">0-100 Formula</div>
+  </div>
+</div>
+
 <!-- UNIFIED_LINKS_BAR -->
 <div class="unified-links-wrap"><div class="unified-links-bar" id="unifiedLinksBar"><button type="button" class="unified-links-toggle" id="ulbToggleBtn" aria-expanded="false" aria-controls="ulbDrawer" aria-label="Open Links Menu"><svg class="ulb-menu-ico" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:4px;flex-shrink:0"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Links <span class="ulb-chev" aria-hidden="true">&#9662;</span></button><div class="ulb-drawer" id="ulbDrawer" aria-hidden="true"><nav class="unified-links-menu" aria-label="Unified Links"><div class="ulb-quick-grid" id="ulbQuickBox" role="region" aria-label="Gemini Quick Swipe"><a class="ulb-quick-btn" id="ulbQuickLink" href="googlegemini://" rel="noopener noreferrer" title="Gemini App" aria-label="Gemini App">&#10022; App</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1">Gemini Web</a><div class="ulb-quick-dots" role="tablist" aria-label="Gemini Switch"><button type="button" class="ulb-qdot is-active" data-qidx="0" aria-label="Show Gemini App"></button><button type="button" class="ulb-qdot" data-qidx="1" aria-label="Show Gemini Web"></button></div></div><div class="ulb-actions-row"><button type="button" class="ulb-act-btn" id="ulbCopyBtn" title="Copy Link" aria-label="Copy Link">Copy</button></div><div class="unified-links-sep" aria-hidden="true"></div><div class="ulb-tabs" id="ulbTabsBox" role="region" aria-label="Link Groups Swipe"><button type="button" class="ulb-tab" id="ulbTabBtn" aria-label="Switch Link Group"><span class="ulb-tab-text" id="ulbTabText">Notion</span></button><div class="ulb-tdots" aria-label="Tab Switch"><button type="button" class="ulb-tdot is-active" data-tidx="0" aria-label="Show Notion"></button><button type="button" class="ulb-tdot" data-tidx="1" aria-label="Show GitHub"></button><button type="button" class="ulb-tdot" data-tidx="2" aria-label="Show Drive"></button></div></div><div class="ulb-panels" id="ulbPanels"><div class="ulb-panel is-active" role="tabpanel" id="ulbPanelNotion"><a class="ulb-item" href="https://app.notion.com/p/Drive-HTML-Siri-X-Original-Plan-Hub-442514f00e7881c5b136d82e471dc7c1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128210;</span><span class="ulb-label-clip" title="Notion Index Hub"><span class="ulb-label-text">Index Hub</span></span></a><a class="ulb-item" href="https://app.notion.com/p/Siri-X-Setup-Checklist-Live-Two-Way-442514f00e78817f8870c19c40b872b1" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9989;</span><span class="ulb-label-clip" title="Notion Siri X Checklist"><span class="ulb-label-text">Checklist</span></span></a><a class="ulb-item" href="https://app.notion.com/p/One-Piece-Hub-Live-Notion-Mirror-442514f00e78810db517edb966da3496" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#9875;</span><span class="ulb-label-clip" title="Notion One Piece Mirror"><span class="ulb-label-text">One Piece</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelGithub"><a class="ulb-item" href="https://grabeials.github.io/siri-x-hub/" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127760;</span><span class="ulb-label-clip" title="GitHub Pages (Siri X Live)"><span class="ulb-label-text">Pages (Live)</span></span></a><a class="ulb-item" href="https://github.com/grabeials/siri-x-hub" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128187;</span><span class="ulb-label-clip" title="GitHub Repo (Siri X)"><span class="ulb-label-text">Siri X Repo</span></span></a><a class="ulb-item" href="https://github.com/grabeials/ifttt-bridge" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128279;</span><span class="ulb-label-clip" title="GitHub Repo (IFTTT Bridge)"><span class="ulb-label-text">IFTTT Repo</span></span></a><a class="ulb-item" href="#redacted-drive-link" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128506;</span><span class="ulb-label-clip" title="DriveMap (Main Drive HTML)"><span class="ulb-label-text">DriveMap</span></span></a></div><div class="ulb-panel" role="tabpanel" id="ulbPanelDrive"><a class="ulb-item" href="#redacted-drive-link" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128196;</span><span class="ulb-label-clip" title="This File on Drive"><span class="ulb-label-text">This File</span></span></a><a class="ulb-item" href="#redacted-drive-link" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128193;</span><span class="ulb-label-clip" title="My Drive HTMLs / HTML Sync Files"><span class="ulb-label-text">HTML Sync</span></span></a><a class="ulb-item" href="#redacted-drive-link" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#127753;</span><span class="ulb-label-clip" title="Main Work Bridge Part 16"><span class="ulb-label-text">Bridge Pt 16</span></span></a><a class="ulb-item" href="#redacted-drive-link" target="_blank" rel="noopener noreferrer"><span class="ulb-ico">&#128188;</span><span class="ulb-label-clip" title="Google Drive Home"><span class="ulb-label-text">Drive Home</span></span></a></div></div><div class="ulb-hint"><span>v14</span><span class="ulb-dots" aria-hidden="true"><span class="ulb-dot is-active" data-ulb-dot="0"></span><span class="ulb-dot" data-ulb-dot="1"></span><span class="ulb-dot" data-ulb-dot="2"></span></span></div></nav></div></div></div>
 <button type="button" class="floating-scroll-btn" id="floatingScrollBtn" title="Scroll to bottom" aria-label="Scroll to bottom">&#8595;</button>
@@ -2883,7 +3079,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
           </svg>
         </div>
         <div class="dm-title-wrap">
-          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.95 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span> <a href="https://grabeials.github.io/listhub.1/" style="display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;margin-left:4px;border-radius:999px;border:1px solid rgba(56,189,248,0.55);background:rgba(14,116,144,0.28);color:#e0f2fe;font-size:0.68rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap;">Switch to ListHub 1</a></h1>
+          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.97 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span> <a href="https://grabeials.github.io/listhub.1/" style="display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;margin-left:4px;border-radius:999px;border:1px solid rgba(56,189,248,0.55);background:rgba(14,116,144,0.28);color:#e0f2fe;font-size:0.68rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap;">Switch to ListHub 1</a></h1>
         </div>
       </div>
       <div class="dm-hero-actions">
@@ -3169,7 +3365,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 
 
   <!-- TAB 1: INFO -->
-  <details class="dm-rank-legend" id="dm-rank-legend" open>
+  <details class="dm-rank-legend" id="dm-rank-legend" style="display:none;">
   <summary><span>11 Ranking Modes, Filters &amp; Favorites (SSS / 5-Star / % / Color / Bounty / Pirate / Power / Priority / Grade / Heat / 0-100)</span><span style="font-size:0.72rem;color:#38bdf8;">Toggle</span></summary>
   <div class="dm-rank-legend-body">
     <div class="dm-rk-style-wrap" id="dm-rk-style-chips" aria-label="Show multiple ranking styles at once"></div>
@@ -4080,7 +4276,7 @@ window.dmApplyRankBodyClass();
       btn.type = 'button';
       btn.className = 'dm-rk-style-chip' + (isOn ? ' is-on' : '');
       btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      btn.textContent = (isOn ? '[x] ' : '[ ] ') + lbl;
+      btn.innerHTML = isOn ? '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" style="flex:0 0 auto;"><path fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l3.2 3.2L13 4.5"/></svg><span>' + lbl + '</span>' : '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" style="flex:0 0 auto;opacity:0.45;"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>' + lbl + '</span>';
       btn.onclick = function() {
         var cur = window.dmGetRankStyles();
         var idx = cur.indexOf(key);
@@ -4868,7 +5064,7 @@ dmRenderTrash();
         <circle cx="24" cy="24" r="4.5" fill="#818cf8"/>
       </svg>
     </div>
-    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.95 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
+    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.97 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
     <p class="dm-splash-sub">Google Drive Visual Index | Snapshot: 2027-01-01 PT | One-tap access on iPhone and desktop.</p>
     <div class="dm-splash-stats">
       <span class="dm-splash-pill">3754 Indexed</span>
@@ -6014,6 +6210,206 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     renderCleanupBars();
   }
   setTimeout(bind, 100);
+})();
+</script>
+
+<script id="dm-mobile-bar-drawers-js">
+(function() {
+  var backdrop = document.getElementById('dm-sheet-backdrop');
+  var sheets = {
+    filters: document.getElementById('dm-sheet-filters'),
+    menu: document.getElementById('dm-sheet-menu'),
+    settings: document.getElementById('dm-sheet-settings')
+  };
+  var btns = {
+    search: document.getElementById('dm-mb-search'),
+    filters: document.getElementById('dm-mb-filters'),
+    menu: document.getElementById('dm-mb-menu'),
+    settings: document.getElementById('dm-mb-settings')
+  };
+  var searchWrap = document.getElementById('dm-min-search-wrap');
+  var searchInp = document.getElementById('dm-min-search-input');
+  var searchClr = document.getElementById('dm-min-search-clear');
+
+  function closeAllSheets() {
+    Object.keys(sheets).forEach(function(k) {
+      if (sheets[k]) sheets[k].classList.remove('is-open');
+      if (btns[k]) { btns[k].classList.remove('is-active'); btns[k].setAttribute('aria-expanded', 'false'); }
+    });
+    if (backdrop) backdrop.classList.remove('is-open');
+  }
+  function openSheet(name) {
+    var wasOpen = sheets[name] && sheets[name].classList.contains('is-open');
+    closeAllSheets();
+    if (wasOpen || !sheets[name]) return;
+    if (name === 'menu') buildMenuTabs();
+    sheets[name].classList.add('is-open');
+    if (btns[name]) { btns[name].classList.add('is-active'); btns[name].setAttribute('aria-expanded', 'true'); }
+    if (backdrop) backdrop.classList.add('is-open');
+  }
+
+  // Move existing ranking controls cleanly into bottom sheets (zero duplicate IDs)
+  function mountExistingControls() {
+    var sfSlot = document.getElementById('dm-sf-rank-slot');
+    var ssStyles = document.getElementById('dm-ss-styles-slot');
+    var ssColors = document.getElementById('dm-ss-colors-slot');
+    var ssFormula = document.getElementById('dm-ss-formula-slot');
+
+    var rc = document.querySelector('#dm-rank-legend .dm-rank-controls');
+    var sw = document.getElementById('dm-rk-swatch-filter');
+    var chips = document.getElementById('dm-rk-style-chips');
+    var colDet = document.getElementById('dm-rk-colors-det');
+    var fGrid = document.querySelector('#dm-rank-legend .dm-rank-legend-grid');
+
+    if (sfSlot && rc) sfSlot.appendChild(rc);
+    if (sfSlot && sw) sfSlot.appendChild(sw);
+    if (ssStyles && chips) ssStyles.appendChild(chips);
+    if (ssColors && colDet) ssColors.appendChild(colDet);
+    if (ssFormula && fGrid) ssFormula.appendChild(fGrid);
+
+    updateFilterCount();
+  }
+
+  function buildMenuTabs() {
+    var wrap = document.getElementById('dm-sm-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    var tabs = document.querySelectorAll('button.dm-tab[data-tab]');
+    tabs.forEach(function(tab) {
+      var target = tab.getAttribute('data-tab');
+      if (!target) return;
+      var active = tab.classList.contains('is-active') || tab.getAttribute('aria-selected') === 'true';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dm-sheet-nav-btn' + (active ? ' is-active' : '');
+      b.textContent = tab.textContent.replace(/\s+/g, ' ').trim();
+      b.onclick = function() {
+        tab.click();
+        closeAllSheets();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      wrap.appendChild(b);
+    });
+  }
+
+  function updateFilterCount() {
+    var ids = [
+      'dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter',
+      'dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter',
+      'dm-rk-priority-filter','dm-rk-grade-filter','dm-rk-heat-filter'
+    ];
+    var cnt = 0;
+    ids.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && el.value) cnt++;
+    });
+    if (window._dmRkColorFilter) cnt++;
+    if (window._dmFavOnly) cnt++;
+    var cl = window.dmGetCleanupCfg ? window.dmGetCleanupCfg() : null;
+    if (cl && cl.enabled) cnt++;
+    var badge = document.getElementById('dm-mb-filter-cnt');
+    if (badge) {
+      badge.textContent = String(cnt);
+      badge.style.display = cnt > 0 ? 'inline-block' : 'none';
+    }
+  }
+
+  function getActiveSearchInput() {
+    var active = document.querySelector('.dm-panel.is-active, .dm-panel.active');
+    if (active) {
+      if (active.id === 'dm-tab-htmls') return document.getElementById('dm-html-search');
+      if (active.id === 'dm-tab-docs') return document.getElementById('dm-doc-search');
+      if (active.id === 'dm-tab-all') return document.getElementById('dm-search');
+      if (active.id === 'dm-tab-trash') return document.getElementById('dm-trash-search');
+    }
+    var h = document.getElementById('dm-html-search');
+    if (h) return h;
+    return document.getElementById('dm-search');
+  }
+
+  function syncSearch(val) {
+    var target = getActiveSearchInput();
+    if (!target) return;
+    if (target.id === 'dm-html-search') {
+      var hTab = document.querySelector('button.dm-tab[data-tab="dm-tab-htmls"]');
+      var cur = document.querySelector('.dm-panel.is-active, .dm-panel.active');
+      if (cur && ['dm-tab-htmls','dm-tab-docs','dm-tab-all','dm-tab-trash'].indexOf(cur.id) === -1 && hTab) {
+        hTab.click();
+      }
+    }
+    target.value = val;
+    target.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  if (btns.search) btns.search.addEventListener('click', function() {
+    var open = searchWrap.classList.toggle('is-open');
+    btns.search.classList.toggle('is-active', open);
+    btns.search.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && searchInp) setTimeout(function(){ searchInp.focus(); }, 30);
+  });
+  if (searchInp) searchInp.addEventListener('input', function() { syncSearch(searchInp.value); });
+  if (searchClr) searchClr.addEventListener('click', function() {
+    if (searchInp) { searchInp.value = ''; searchInp.focus(); }
+    syncSearch('');
+  });
+
+  if (btns.filters) btns.filters.addEventListener('click', function() { openSheet('filters'); });
+  if (btns.menu) btns.menu.addEventListener('click', function() { openSheet('menu'); });
+  if (btns.settings) btns.settings.addEventListener('click', function() { openSheet('settings'); });
+  if (backdrop) backdrop.addEventListener('click', closeAllSheets);
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('[data-sheet-close]')) closeAllSheets();
+    setTimeout(updateFilterCount, 60);
+  });
+  document.addEventListener('change', function() { setTimeout(updateFilterCount, 40); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllSheets(); });
+
+  // Quick sort & view buttons inside Filters sheet
+  document.querySelectorAll('[data-qsort]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var val = b.getAttribute('data-qsort');
+      ['dm-html-sort','dm-doc-sort','dm-sort','dm-trash-sort'].forEach(function(sid) {
+        var el = document.getElementById(sid);
+        if (!el) return;
+        for (var i = 0; i < el.options.length; i++) {
+          if (el.options[i].value === val) { el.value = val; el.dispatchEvent(new Event('change', { bubbles: true })); break; }
+        }
+      });
+      closeAllSheets();
+    });
+  });
+  document.querySelectorAll('[data-qview]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var v = b.getAttribute('data-qview');
+      var target = document.getElementById('dm-html-view-' + v);
+      var hTab = document.querySelector('button.dm-tab[data-tab="dm-tab-htmls"]');
+      if (hTab) hTab.click();
+      if (target) target.click();
+      closeAllSheets();
+    });
+  });
+
+  // Quick actions inside Menu & Settings sheets
+  var qSss = document.getElementById('dm-sm-q-sss');
+  if (qSss) qSss.onclick = function() { var b = document.getElementById('dm-sp-jump-sss'); if (b) b.click(); closeAllSheets(); };
+  var qP0 = document.getElementById('dm-sm-q-p0');
+  if (qP0) qP0.onclick = function() { var b = document.getElementById('dm-sp-jump-p0'); if (b) b.click(); closeAllSheets(); };
+  var qFav = document.getElementById('dm-sm-q-fav');
+  if (qFav) qFav.onclick = function() { var b = document.getElementById('dm-sp-jump-fav'); if (b) b.click(); closeAllSheets(); };
+  var qCopyCl = document.getElementById('dm-sm-q-copycl');
+  if (qCopyCl) qCopyCl.onclick = function() { var b = document.getElementById('dm-cl-copy-list'); if (b) b.click(); closeAllSheets(); };
+  var qRst = document.getElementById('dm-sm-q-rst');
+  if (qRst) qRst.onclick = function() { var b = document.getElementById('dm-rk-reset-filters'); if (b) b.click(); closeAllSheets(); updateFilterCount(); };
+  var oCl = document.getElementById('dm-ss-open-cleanup');
+  if (oCl) oCl.onclick = function() { var t = document.querySelector('button.dm-tab[data-tab="dm-tab-cleanup"]'); if (t) t.click(); closeAllSheets(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  var o100 = document.getElementById('dm-ss-open-opt100');
+  if (o100) o100.onclick = function() {
+    var t = document.querySelector('button.dm-tab[data-tab="dm-tab-info"]'); if (t) t.click();
+    var p = document.getElementById('dm-acc-opt100'); if (p) { p.open = true; setTimeout(function(){ p.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); }
+    closeAllSheets();
+  };
+
+  setTimeout(mountExistingControls, 90);
 })();
 </script>
 </body>
