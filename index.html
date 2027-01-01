@@ -36,7 +36,7 @@ DRIVEMAP V2 TUTORIAL: 100 INTERCHANGEABLE OPTIONS (COMMENT ONLY, ZERO EFFECT ON 
 <meta name="theme-color" content="#0b0e14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DriveMap (1.97 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
+<title>DriveMap (1.98 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
 <style>
   :root {
     --dm-bg: #050814;
@@ -2730,6 +2730,184 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
   .dm-wrap,.dm-container{padding-top:6px!important;}
 }
 </style>
+<style id="dm-uniform-titles-marquee-css">
+/* Uniform 14px title typography everywhere */
+.dm-row-title,
+.dm-row-title.dm-rt-full,
+.dm-cat-name,
+.dm-upd-name,
+.dm-ms-file-name,
+.dm-title-text {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+}
+
+/* Collapsed single-line marquee title wrapper */
+.dm-mq-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  min-height: 1.32em;
+  line-height: 1.32;
+}
+.dm-mq-inner {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.32;
+  will-change: transform;
+}
+
+@keyframes dm-pingpong {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(calc(-1 * var(--dm-overflow, 0px))); }
+}
+
+body:not(.dm-autoscroll-off) .dm-row-card:not(.is-expanded) .dm-mq-wrap.is-overflowing .dm-mq-inner,
+body:not(.dm-autoscroll-off) .dm-cat-card:not(.is-expanded) .dm-mq-wrap.is-overflowing .dm-mq-inner,
+body:not(.dm-autoscroll-off) .dm-upd-card:not(.is-expanded) .dm-mq-wrap.is-overflowing .dm-mq-inner,
+body:not(.dm-autoscroll-off) .dm-ms-file:not(.is-expanded) .dm-mq-wrap.is-overflowing .dm-mq-inner {
+  animation: dm-pingpong var(--dm-mq-dur, 7s) ease-in-out infinite alternate;
+}
+
+/* Ellipsis fallback when auto-scroll is OFF */
+body.dm-autoscroll-off .dm-row-card:not(.is-expanded) .dm-mq-wrap,
+body.dm-autoscroll-off .dm-cat-card:not(.is-expanded) .dm-mq-wrap,
+body.dm-autoscroll-off .dm-upd-card:not(.is-expanded) .dm-mq-wrap,
+body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
+  text-overflow: ellipsis;
+}
+
+/* Respect OS reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .dm-mq-wrap.is-overflowing .dm-mq-inner {
+    animation: none !important;
+    transform: none !important;
+  }
+  .dm-row-card:not(.is-expanded) .dm-mq-wrap,
+  .dm-cat-card:not(.is-expanded) .dm-mq-wrap,
+  .dm-upd-card:not(.is-expanded) .dm-mq-wrap,
+  .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
+    text-overflow: ellipsis;
+  }
+}
+
+/* Expanded card state: stop marquee and wrap full untruncated title */
+.dm-row-card.is-expanded .dm-mq-wrap,
+.dm-cat-card.is-expanded .dm-mq-wrap,
+.dm-upd-card.is-expanded .dm-mq-wrap,
+.dm-ms-file.is-expanded .dm-mq-wrap {
+  white-space: normal !important;
+  overflow: visible !important;
+}
+.dm-row-card.is-expanded .dm-mq-inner,
+.dm-cat-card.is-expanded .dm-mq-inner,
+.dm-upd-card.is-expanded .dm-mq-inner,
+.dm-ms-file.is-expanded .dm-mq-inner {
+  animation: none !important;
+  transform: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+/* Keep collapsed rows sleek and scannable on iPhone */
+.dm-row-card.dm-rc-v2:not(.is-expanded) .dm-row-path,
+.dm-row-card.dm-rc-v2:not(.is-expanded) .dm-rc-meta-right {
+  display: none !important;
+}
+.dm-cat-card:not(.is-expanded) .dm-cat-folder-lbl,
+.dm-cat-card:not(.is-expanded) .dm-cat-actions {
+  display: none !important;
+}
+
+/* Crisp inline header row for More/Less toggle */
+.dm-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(14, 116, 144, 0.22);
+  color: #e0f2fe;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  touch-action: manipulation;
+}
+.dm-more-btn:active,
+.dm-more-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+  border-color: rgba(56, 189, 248, 0.72);
+}
+.dm-more-btn svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.18s ease;
+}
+.is-expanded .dm-more-btn svg {
+  transform: rotate(180deg);
+}
+.dm-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.dm-more-btn-inline {
+  margin-top: 4px;
+}
+
+/* Auto-scroll switch row inside Settings drawer */
+.dm-ss-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.82);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+}
+.dm-ss-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+}
+.dm-ss-toggle-row.is-off .dm-ss-toggle-pill {
+  border-color: rgba(148, 163, 184, 0.4);
+  background: rgba(51, 65, 85, 0.55);
+  color: #cbd5e1;
+}
+</style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <header id="dm-min-bar" aria-label="Quick controls">
@@ -2808,6 +2986,13 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
   <div class="dm-sheet-head">
     <h2 class="dm-sheet-title">Settings</h2>
     <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Settings">&times;</button>
+  </div>
+  <div class="dm-sheet-sec" id="dm-ss-autoscroll-slot">
+    <div class="dm-sheet-sec-lbl">Title Display</div>
+    <button type="button" class="dm-ss-toggle-row" id="dm-ss-autoscroll-btn" aria-pressed="true">
+      <span>Auto-scroll long titles</span>
+      <span class="dm-ss-toggle-pill" id="dm-ss-autoscroll-pill">ON</span>
+    </button>
   </div>
   <div class="dm-sheet-sec" id="dm-ss-styles-slot">
     <div class="dm-sheet-sec-lbl">11 Ranking Styles (multi-select)</div>
@@ -3079,7 +3264,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
           </svg>
         </div>
         <div class="dm-title-wrap">
-          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.97 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span> <a href="https://grabeials.github.io/listhub.1/" style="display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;margin-left:4px;border-radius:999px;border:1px solid rgba(56,189,248,0.55);background:rgba(14,116,144,0.28);color:#e0f2fe;font-size:0.68rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap;">Switch to ListHub 1</a></h1>
+          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.98 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span> <a href="https://grabeials.github.io/listhub.1/" style="display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;margin-left:4px;border-radius:999px;border:1px solid rgba(56,189,248,0.55);background:rgba(14,116,144,0.28);color:#e0f2fe;font-size:0.68rem;font-weight:700;text-decoration:none;vertical-align:middle;white-space:nowrap;">Switch to ListHub 1</a></h1>
         </div>
       </div>
       <div class="dm-hero-actions">
@@ -5064,7 +5249,7 @@ dmRenderTrash();
         <circle cx="24" cy="24" r="4.5" fill="#818cf8"/>
       </svg>
     </div>
-    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.97 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
+    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.98 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
     <p class="dm-splash-sub">Google Drive Visual Index | Snapshot: 2027-01-01 PT | One-tap access on iPhone and desktop.</p>
     <div class="dm-splash-stats">
       <span class="dm-splash-pill">3754 Indexed</span>
@@ -6410,6 +6595,193 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
   };
 
   setTimeout(mountExistingControls, 90);
+})();
+</script>
+<script id="dm-uniform-titles-marquee-js">
+(function() {
+  var LS_KEY = 'dm_autoscroll_titles_v1';
+  var autoScrollOn = true;
+  try {
+    var saved = localStorage.getItem(LS_KEY);
+    if (saved === '0' || saved === 'false') autoScrollOn = false;
+  } catch (e) {}
+
+  var CHEVRON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+
+  function applyAutoScrollUI() {
+    document.body.classList.toggle('dm-autoscroll-off', !autoScrollOn);
+    var btn = document.getElementById('dm-ss-autoscroll-btn');
+    var pill = document.getElementById('dm-ss-autoscroll-pill');
+    if (btn) {
+      btn.classList.toggle('is-off', !autoScrollOn);
+      btn.setAttribute('aria-pressed', autoScrollOn ? 'true' : 'false');
+    }
+    if (pill) pill.textContent = autoScrollOn ? 'ON' : 'OFF';
+    scheduleMeasure();
+  }
+
+  function makeMoreBtn(extraCls) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dm-more-btn' + (extraCls ? ' ' + extraCls : '');
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('data-dm-more', '1');
+    b.innerHTML = '<span class="dm-more-lbl">More</span>' + CHEVRON_SVG;
+    return b;
+  }
+
+  function wrapTitleEl(titleEl) {
+    if (!titleEl || titleEl.getAttribute('data-mq-ready') === '1') return;
+    titleEl.setAttribute('data-mq-ready', '1');
+    var wrap = document.createElement('span');
+    wrap.className = 'dm-mq-wrap';
+    var inner = document.createElement('span');
+    inner.className = 'dm-mq-inner';
+    while (titleEl.firstChild) {
+      inner.appendChild(titleEl.firstChild);
+    }
+    wrap.appendChild(inner);
+    titleEl.appendChild(wrap);
+  }
+
+  function enhanceCards(root) {
+    var scope = root || document;
+    var cards = scope.querySelectorAll('.dm-row-card.dm-rc-v2, .dm-cat-card, .dm-upd-card, .dm-ms-file');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute('data-mq-card') === '1') continue;
+      card.setAttribute('data-mq-card', '1');
+
+      var titleEl = card.querySelector('.dm-row-title, .dm-cat-name, .dm-upd-name, .dm-ms-file-name');
+      if (titleEl) wrapTitleEl(titleEl);
+
+      if (!card.querySelector('[data-dm-more="1"]')) {
+        if (card.classList.contains('dm-rc-v2')) {
+          var mr = card.querySelector('.dm-rc-meta-row');
+          if (mr) mr.appendChild(makeMoreBtn(''));
+          else card.appendChild(makeMoreBtn('dm-more-btn-inline'));
+        } else if (card.classList.contains('dm-cat-card')) {
+          var meta = card.querySelector('.dm-cat-meta');
+          if (meta) meta.appendChild(makeMoreBtn(''));
+          else card.appendChild(makeMoreBtn('dm-more-btn-inline'));
+        } else if (card.classList.contains('dm-upd-card')) {
+          var um = card.querySelector('.dm-upd-meta');
+          if (um) um.appendChild(makeMoreBtn(''));
+          else card.appendChild(makeMoreBtn('dm-more-btn-inline'));
+        } else if (card.classList.contains('dm-ms-file')) {
+          var main = card.querySelector('.dm-ms-file-main');
+          if (main) {
+            var row = document.createElement('div');
+            row.className = 'dm-more-row';
+            row.appendChild(makeMoreBtn(''));
+            main.appendChild(row);
+          } else {
+            card.appendChild(makeMoreBtn('dm-more-btn-inline'));
+          }
+        }
+      }
+    }
+  }
+
+  function measureMarquees() {
+    var wraps = document.querySelectorAll('.dm-mq-wrap');
+    for (var i = 0; i < wraps.length; i++) {
+      var w = wraps[i];
+      var inner = w.querySelector('.dm-mq-inner');
+      if (!inner) continue;
+      var card = w.closest('.dm-row-card, .dm-cat-card, .dm-upd-card, .dm-ms-file');
+      if (!autoScrollOn || (card && card.classList.contains('is-expanded'))) {
+        w.classList.remove('is-overflowing');
+        continue;
+      }
+      var cw = w.clientWidth;
+      var sw = inner.scrollWidth;
+      if (cw <= 0) {
+        w.classList.remove('is-overflowing');
+        continue;
+      }
+      var overflow = sw - cw;
+      if (overflow > 2) {
+        var dur = Math.max(4.5, Math.min(18, 2.2 + overflow / 28));
+        w.style.setProperty('--dm-overflow', Math.ceil(overflow + 6) + 'px');
+        w.style.setProperty('--dm-mq-dur', dur.toFixed(2) + 's');
+        w.classList.add('is-overflowing');
+      } else {
+        w.classList.remove('is-overflowing');
+        w.style.removeProperty('--dm-overflow');
+        w.style.removeProperty('--dm-mq-dur');
+      }
+    }
+  }
+
+  var mTimer = null;
+  function scheduleMeasure() {
+    if (mTimer) clearTimeout(mTimer);
+    mTimer = setTimeout(function() {
+      enhanceCards(document);
+      measureMarquees();
+    }, 60);
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('[data-dm-more="1"]') : null;
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var card = btn.closest('.dm-row-card, .dm-cat-card, .dm-upd-card, .dm-ms-file');
+      if (!card) return;
+      var exp = card.classList.toggle('is-expanded');
+      btn.setAttribute('aria-expanded', exp ? 'true' : 'false');
+      var lbl = btn.querySelector('.dm-more-lbl');
+      if (lbl) lbl.textContent = exp ? 'Less' : 'More';
+      scheduleMeasure();
+      return;
+    }
+
+    var toggle = e.target.closest ? e.target.closest('#dm-ss-autoscroll-btn') : null;
+    if (toggle) {
+      autoScrollOn = !autoScrollOn;
+      try { localStorage.setItem(LS_KEY, autoScrollOn ? '1' : '0'); } catch (err) {}
+      applyAutoScrollUI();
+      return;
+    }
+
+    if (e.target.closest && e.target.closest('.dm-tab, .dm-page-btn, .dm-view-btn, .dm-kpi, [data-tab]')) {
+      setTimeout(scheduleMeasure, 120);
+    }
+  }, true);
+
+  window.addEventListener('resize', scheduleMeasure);
+
+  var obsTimer = null;
+  if (typeof MutationObserver !== 'undefined') {
+    var obs = new MutationObserver(function() {
+      if (obsTimer) return;
+      obsTimer = setTimeout(function() {
+        obsTimer = null;
+        enhanceCards(document);
+        measureMarquees();
+      }, 120);
+    });
+    if (document.body) {
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.dmMeasureMarquees = measureMarquees;
+  window.dmEnhanceTitleCards = enhanceCards;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      applyAutoScrollUI();
+      enhanceCards(document);
+      setTimeout(measureMarquees, 150);
+    });
+  } else {
+    applyAutoScrollUI();
+    enhanceCards(document);
+    setTimeout(measureMarquees, 150);
+  }
 })();
 </script>
 </body>
