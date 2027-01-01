@@ -700,7 +700,7 @@ details.dm-acc[open]>summary.dm-acc-head .dm-acc-chev{transform:rotate(180deg);}
 .dm-pager-size{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.95);color:#f8fafc;font-size:0.78rem;font-weight:600;appearance:auto;-webkit-appearance:menulist;}
 
 
-/* === 2027-01-01 PT: 100 Interchangeable Options (Default Off, Config-Only, 50/page max) === */
+/* === 2027-01-01 PT: 100 Interchangeable Options (Default Off, Config-Only, 50/page default, All option) === */
 .dm-opt-card{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:12px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.18);width:100%;max-width:100%;}
 .dm-opt-card.is-on{border-color:rgba(52,211,153,0.52);background:rgba(6,78,59,0.2);}
 .dm-opt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
@@ -3142,7 +3142,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
             </select>
             <button type="button" class="dm-dd-btn" id="dm-opt100-reset" style="min-height:44px;border-radius:12px">Reset All to Default</button>
           </div>
-          <div class="dm-dd-status"><span id="dm-opt100-count">Ready (100 options, 50/page max)</span></div>
+          <div class="dm-dd-status"><span id="dm-opt100-count">Ready (100 options, 50/page default, All option)</span></div>
           <div class="dm-cat-items" id="dm-opt100-list" aria-live="polite"></div>
         </div>
       </details>
@@ -3565,32 +3565,46 @@ window.dmMakePager = function(id, defaultSize) {
 };
 window.dmRenderPagerEl = function(container, st, total, label, onChange) {
   if (!container) return { start: 0, end: 0, slice: [] };
-  st.size = Math.min(50, Math.max(1, Number(st.size) || 50));
-  var pages = Math.max(1, Math.ceil(total / st.size));
+  var isAll = (st.size === 'all' || st.size === 0);
+  if (!isAll) {
+    st.size = Math.min(50, Math.max(1, Number(st.size) || 50));
+  } else {
+    st.size = 'all';
+  }
+  var pages = isAll ? 1 : Math.max(1, Math.ceil(total / st.size));
   if (st.page > pages) st.page = pages;
   if (st.page < 1) st.page = 1;
-  var start = total ? (st.page - 1) * st.size : 0;
-  var end = Math.min(total, start + st.size);
+  var start = isAll ? 0 : (total ? (st.page - 1) * st.size : 0);
+  var end = isAll ? total : Math.min(total, start + st.size);
   var a = total ? start + 1 : 0;
   var b = end;
+  var infoText = isAll
+    ? (total ? ('Showing ' + a + '-' + b + ' of ' + total + ' ' + label + ' (All)') : ('Showing 0 of 0 ' + label))
+    : ('Page ' + st.page + ' of ' + pages + ' (' + a + '-' + b + ' of ' + total + ' ' + label + ')');
+  var navStyle = isAll ? ' style="display:none;"' : '';
   container.className = 'dm-pager';
   container.innerHTML =
-    '<div class="dm-pager-nav">' +
-      '<button type="button" class="dm-pager-btn" data-pg="prev"' + (st.page <= 1 ? ' disabled' : '') + '>Prev</button>' +
-      '<button type="button" class="dm-pager-btn" data-pg="next"' + (st.page >= pages ? ' disabled' : '') + '>Next</button>' +
+    '<div class="dm-pager-nav"' + navStyle + '>' +
+      '<button type="button" class="dm-pager-btn" data-pg="prev"' + (isAll || st.page <= 1 ? ' disabled' : '') + '>Prev</button>' +
+      '<button type="button" class="dm-pager-btn" data-pg="next"' + (isAll || st.page >= pages ? ' disabled' : '') + '>Next</button>' +
     '</div>' +
-    '<div class="dm-pager-info">Page ' + st.page + ' of ' + pages + ' (' + a + '-' + b + ' of ' + total + ' ' + label + ')</div>' +
+    '<div class="dm-pager-info">' + infoText + '</div>' +
     '<select class="dm-pager-size" aria-label="Items per page">' +
-      '<option value="10"' + (st.size === 10 ? ' selected' : '') + '>10 / page</option>' +
-      '<option value="25"' + (st.size === 25 ? ' selected' : '') + '>25 / page</option>' +
-      '<option value="50"' + (st.size === 50 ? ' selected' : '') + '>50 / page (max)</option>' +
+      '<option value="10"' + (!isAll && st.size === 10 ? ' selected' : '') + '>10 / page</option>' +
+      '<option value="25"' + (!isAll && st.size === 25 ? ' selected' : '') + '>25 / page</option>' +
+      '<option value="50"' + (!isAll && st.size === 50 ? ' selected' : '') + '>50 / page</option>' +
+      '<option value="all"' + (isAll ? ' selected' : '') + '>All</option>' +
     '</select>';
   var prev = container.querySelector('[data-pg="prev"]');
   var next = container.querySelector('[data-pg="next"]');
   var sel = container.querySelector('.dm-pager-size');
-  if (prev) prev.onclick = function() { if (st.page > 1) { st.page--; onChange(); } };
-  if (next) next.onclick = function() { if (st.page < pages) { st.page++; onChange(); } };
-  if (sel) sel.onchange = function() { st.size = Math.min(50, Number(sel.value) || 50); st.page = 1; onChange(); };
+  if (prev) prev.onclick = function() { if (!isAll && st.page > 1) { st.page--; onChange(); } };
+  if (next) next.onclick = function() { if (!isAll && st.page < pages) { st.page++; onChange(); } };
+  if (sel) sel.onchange = function() {
+    st.size = (sel.value === 'all') ? 'all' : Math.min(50, Number(sel.value) || 50);
+    st.page = 1;
+    onChange();
+  };
   return { start: start, end: end };
 };
 window.dmEnsurePagerBar = function(id, afterEl, beforeEl) {
@@ -3650,7 +3664,7 @@ function dmRenderHtmls() {
   window.dmRenderPagerEl(_hBot, _hp, _hTotal, 'HTMLs', () => { dmRenderHtmls(); _hTop.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   const _hStart = _hRange.start;
   list = list.slice(_hRange.start, _hRange.end);
-  document.getElementById('dm-html-count').textContent = `Showing ${_hTotal ? (_hStart + 1) : 0}-${_hRange.end} of ${_hTotal} HTML files (50/page max)`;
+  document.getElementById('dm-html-count').textContent = `Showing ${_hTotal ? (_hStart + 1) : 0}-${_hRange.end} of ${_hTotal} HTML files (50/page default, All option)`;
   const box = document.getElementById('dm-html-list');
   if (dmHtmlViewMode === 'titles') {
     box.className = 'dm-title-list';
@@ -3725,7 +3739,7 @@ function dmRenderDocs() {
   const _dRange = window.dmRenderPagerEl(_dTop, _dp, _dTotal, 'docs', () => { dmRenderDocs(); _dTop.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   window.dmRenderPagerEl(_dBot, _dp, _dTotal, 'docs', () => { dmRenderDocs(); _dTop.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   list = list.slice(_dRange.start, _dRange.end);
-  document.getElementById('dm-doc-count').textContent = `Showing ${_dTotal ? (_dRange.start + 1) : 0}-${_dRange.end} of ${_dTotal} documents (50/page max)`;
+  document.getElementById('dm-doc-count').textContent = `Showing ${_dTotal ? (_dRange.start + 1) : 0}-${_dRange.end} of ${_dTotal} documents (50/page default, All option)`;
   document.getElementById('dm-doc-list').innerHTML = list.map(x => dmRowCard(x, `<span class="dm-badge dm-b-bridge">${dmEsc(x.docLbl)}</span>`)).join('');
 }
 ['dm-doc-search','dm-doc-type','dm-doc-owner','dm-doc-status','dm-doc-sort'].forEach(id => {
@@ -3758,7 +3772,7 @@ function dmRenderAll() {
   const _aRange = window.dmRenderPagerEl(_aTop, _ap, _aTotal, 'items', () => { dmRenderAll(); _aTop.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   window.dmRenderPagerEl(_aBot, _ap, _aTotal, 'items', () => { dmRenderAll(); _aTop.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   list = list.slice(_aRange.start, _aRange.end);
-  document.getElementById('dm-all-count').textContent = `Showing ${_aTotal ? (_aRange.start + 1) : 0}-${_aRange.end} of ${_aTotal} indexed items (50/page max)`;
+  document.getElementById('dm-all-count').textContent = `Showing ${_aTotal ? (_aRange.start + 1) : 0}-${_aRange.end} of ${_aTotal} indexed items (50/page default, All option)`;
   document.getElementById('dm-all-list').innerHTML = list.map(x => dmRowCard(x, `<span class="dm-chip">${dmEsc(x.cat)}</span>`)).join('');
 }
 ['dm-search','dm-filter-cat','dm-filter-owner','dm-filter-status','dm-sort'].forEach(id => {
@@ -3780,7 +3794,7 @@ function dmRenderTrash() {
   const _tRange = window.dmRenderPagerEl(_tTop, _tp, _tTotal, 'trash', () => { dmRenderTrash(); _tTop.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   window.dmRenderPagerEl(_tBot, _tp, _tTotal, 'trash', () => { dmRenderTrash(); _tTop.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   list = list.slice(_tRange.start, _tRange.end);
-  document.getElementById('dm-trash-count').textContent = `Showing ${_tTotal ? (_tRange.start + 1) : 0}-${_tRange.end} of ${_tTotal} items in Master Trash (50/page max)`;
+  document.getElementById('dm-trash-count').textContent = `Showing ${_tTotal ? (_tRange.start + 1) : 0}-${_tRange.end} of ${_tTotal} items in Master Trash (50/page default, All option)`;
   document.getElementById('dm-trash-list').innerHTML = list.map(x => dmRowCard(x, `<span class="dm-chip">${dmEsc(x.cat)}</span>`)).join('');
 }
 document.getElementById('dm-trash-search').addEventListener('input', () => { window._dmTrashReset = true; dmRenderTrash(); });
@@ -3872,7 +3886,7 @@ dmRenderTrash();
       var total = list.length;
       if (!total) {
         container.innerHTML = '<div class="dm-ms-note">No matching ' + esc(label) + ' in this snapshot.</div>';
-        if (statusEl) statusEl.textContent = 'Showing 0 of 0 ' + label + ' (50/page max)';
+        if (statusEl) statusEl.textContent = 'Showing 0 of 0 ' + label + ' (50/page default, All option)';
         window.dmRenderPagerEl(topEl, st, 0, label, draw);
         window.dmRenderPagerEl(botEl, st, 0, label, draw);
         return;
@@ -3882,7 +3896,7 @@ dmRenderTrash();
       var frag = document.createDocumentFragment();
       for (var i = rng.start; i < rng.end; i++) frag.appendChild(makeEl(list[i]));
       container.appendChild(frag);
-      if (statusEl) statusEl.textContent = 'Showing ' + (rng.start + 1) + '-' + rng.end + ' of ' + total + ' ' + label + ' (50/page max)';
+      if (statusEl) statusEl.textContent = 'Showing ' + (rng.start + 1) + '-' + rng.end + ' of ' + total + ' ' + label + ' (50/page default, All option)';
     }
     draw();
   }
@@ -4809,7 +4823,7 @@ dmRenderTrash();
           frag.appendChild(viewMode === 'titles' ? makeTitleRow(out[i], i + 1) : makeCard(out[i]));
         }
         itemsEl.appendChild(frag);
-        if (countEl) countEl.textContent = 'Showing ' + (total ? (rng.start + 1) : 0) + '-' + rng.end + ' of ' + total + ' HTMLs (50/page max)';
+        if (countEl) countEl.textContent = 'Showing ' + (total ? (rng.start + 1) : 0) + '-' + rng.end + ' of ' + total + ' HTMLs (50/page default, All option)';
       }
       drawCatPage();
     }
@@ -4904,7 +4918,7 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
       var rng = window.dmRenderPagerEl(topEl, pg, total, 'options', function() { render(false); topEl.scrollIntoView({behavior:'smooth',block:'nearest'}); });
       window.dmRenderPagerEl(botEl, pg, total, 'options', function() { render(false); topEl.scrollIntoView({behavior:'smooth',block:'nearest'}); });
       listEl.innerHTML = '';
-      if (!total) { listEl.innerHTML = '<div class="dm-ms-note">No matching options found.</div>'; if (countEl) countEl.textContent = 'Showing 0 of 0 options (50/page max)'; return; }
+      if (!total) { listEl.innerHTML = '<div class="dm-ms-note">No matching options found.</div>'; if (countEl) countEl.textContent = 'Showing 0 of 0 options (50/page default, All option)'; return; }
       var frag = document.createDocumentFragment();
       for (var i = rng.start; i < rng.end; i++) {
         (function(opt) {
@@ -4922,7 +4936,7 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
         })(out[i]);
       }
       listEl.appendChild(frag);
-      if (countEl) countEl.textContent = 'Showing ' + (rng.start + 1) + '-' + rng.end + ' of ' + total + ' options (50/page max)';
+      if (countEl) countEl.textContent = 'Showing ' + (rng.start + 1) + '-' + rng.end + ' of ' + total + ' options (50/page default, All option)';
     }
     updateBadge();
     acc.addEventListener('toggle', function() { if (acc.open && !openedOnce) { openedOnce = true; render(true); } });
