@@ -2463,6 +2463,67 @@ body.dm-no-anim .dm-dna-card.is-active::after {
 }
 
 </style>
+<style id="dm-compact-full-titles-css">
+/* Full-width compact title layout across cards, catalog, updated HTMLs, and KPI modals */
+.dm-row-card.dm-rc-v2 {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 10px 12px !important;
+}
+.dm-row-title.dm-rt-full,
+.dm-cat-name,
+.dm-upd-name,
+.dm-ms-file-name {
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  line-height: 1.32 !important;
+  width: 100% !important;
+  display: block !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+.dm-rc-meta-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+.dm-rc-meta-left,
+.dm-rc-meta-right {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+.dm-row-sz.dm-rsz-compact {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  color: #cbd5e1 !important;
+  white-space: nowrap !important;
+}
+.dm-row-path.dm-rp-compact {
+  font-size: 0.72rem !important;
+  line-height: 1.28 !important;
+  color: #94a3b8 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+.dm-ms-file {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+}
+</style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <!-- UNIFIED_LINKS_BAR -->
@@ -3415,24 +3476,13 @@ function dmRowCard(x, extraBadge) {
   const barCol = x.tr ? 'linear-gradient(90deg,#e11d48,#fb7185)' : (x.isHtml ? 'linear-gradient(90deg,#06b6d4,#22d3ee)' : 'linear-gradient(90deg,#6366f1,#818cf8)');
   const stBadge = x.tr ? '<span class="dm-badge dm-b-trash">Master Trash</span>' : '<span class="dm-badge dm-b-act">Active</span>';
   const miniBar = isFolder ? '' : `<div class="dm-mini-track"><div class="dm-mini-fill" style="width:${pct.toFixed(1)}%;background:${barCol}"></div></div>`;
-  return `<div class="dm-row-card">
-    <div class="dm-row-top">
-      <div class="dm-row-main">${dmIcon(x)}
-        <div class="dm-row-title-wrap">
-          <a class="dm-row-title" href="${dmEsc(x.v)}" target="_blank" rel="noopener">${dmEsc(x.t)}</a>
-          <div class="dm-row-path">${dmEsc(x.path)}</div>
-        </div>
-      </div>
-      <div class="dm-row-right">
-        <div class="dm-row-sz">${isFolder ? 'Folder' : dmEsc(x.sz)}</div>
-        ${stBadge}
-      </div>
+  return `<div class="dm-row-card dm-rc-v2">
+    <a class="dm-row-title dm-rt-full" href="${dmEsc(x.v)}" target="_blank" rel="noopener">${dmEsc(x.t)}</a>
+    <div class="dm-rc-meta-row">
+      <div class="dm-rc-meta-left">${dmIcon(x)}${extraBadge ? extraBadge : ''}${stBadge}<span class="dm-row-sz dm-rsz-compact">${isFolder ? 'Folder' : dmEsc(x.sz)}</span></div>
+      <div class="dm-rc-meta-right"><span class="dm-chip">${dmEsc(x.o)}</span><span class="dm-chip">${dmEsc(x.d)}</span></div>
     </div>
-    <div class="dm-row-foot">
-      ${extraBadge ? extraBadge : ''}
-      <span class="dm-chip">${dmEsc(x.o)}</span>
-      <span class="dm-chip">${dmEsc(x.d)}</span>
-    </div>
+    <div class="dm-row-path dm-rp-compact">${dmEsc(x.path)}</div>
     ${miniBar}
   </div>`;
 }
