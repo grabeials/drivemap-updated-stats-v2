@@ -36,7 +36,7 @@ DRIVEMAP V2 TUTORIAL: 100 INTERCHANGEABLE OPTIONS (COMMENT ONLY, ZERO EFFECT ON 
 <meta name="theme-color" content="#0b0e14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DriveMap (1.91 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
+<title>DriveMap (1.92 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
 <style>
   :root {
     --dm-bg: #050814;
@@ -2567,6 +2567,13 @@ body.dm-rk-stripe-on [data-rk-tier="B"]{border-left:3px solid var(--rk-B)!import
 body.dm-rk-stripe-on [data-rk-tier="C"]{border-left:3px solid var(--rk-C)!important;}
 body.dm-rk-stripe-on [data-rk-tier="D"]{border-left:3px solid var(--rk-D)!important;}
 body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!important;}
+
+.dm-fav-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;min-height:32px;border-radius:999px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.82);color:#94a3b8;padding:0;cursor:pointer;flex:0 0 auto;touch-action:manipulation;}
+.dm-fav-btn svg{width:15px;height:15px;display:block;}
+.dm-fav-btn.is-fav{border-color:#f5c542;background:rgba(245,197,66,0.16);color:#f5c542;}
+.dm-fav-filter-btn{min-height:38px;padding:5px 11px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);background:rgba(15,23,42,0.88);color:#e2e8f0;font-size:0.74rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
+.dm-fav-filter-btn svg{width:13px;height:13px;display:block;}
+.dm-fav-filter-btn.is-active{border-color:#f5c542;background:rgba(245,197,66,0.18);color:#f5c542;}
 </style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
@@ -2822,7 +2829,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
           </svg>
         </div>
         <div class="dm-title-wrap">
-          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.91 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
+          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.92 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
         </div>
       </div>
       <div class="dm-hero-actions">
@@ -3107,7 +3114,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 
   <!-- TAB 1: INFO -->
   <details class="dm-rank-legend" id="dm-rank-legend" open>
-  <summary><span>Ranking Display &amp; 5 Filters (SSS / 5-Star / % / Color / 0-100)</span><span style="font-size:0.72rem;color:#38bdf8;">Toggle</span></summary>
+  <summary><span>9 Ranking Modes, Filters &amp; Favorites (SSS / 5-Star / % / Color / Bounty / Pirate / Power / Priority / 0-100)</span><span style="font-size:0.72rem;color:#38bdf8;">Toggle</span></summary>
   <div class="dm-rank-legend-body">
     <div class="dm-rank-controls">
       <select id="dm-rk-style-sel" class="dm-dd-sel" aria-label="Rank display style">
@@ -3117,6 +3124,10 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="stars">Display: 5-Star</option>
         <option value="pct">Display: % System</option>
         <option value="color">Display: Color-Coded</option>
+        <option value="bounty">Display: Bounty (Berries)</option>
+        <option value="pirate">Display: Pirate Rank</option>
+        <option value="power">Display: Power Level</option>
+        <option value="priority">Display: Priority (Work)</option>
       </select>
       <select id="dm-rk-tier-filter" class="dm-dd-sel" aria-label="Filter by SSS Tier">
         <option value="">All Tiers</option>
@@ -3156,6 +3167,42 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="45-59">45-59</option>
         <option value="0-44">0-44</option>
       </select>
+            <select id="dm-rk-bounty-filter" class="dm-dd-sel" aria-label="Filter by Bounty (Berries)">
+        <option value="">All Bounties</option>
+        <option value="4B">4B+ Berries</option>
+        <option value="1B">1B+ Berries</option>
+        <option value="500M">500M+ Berries</option>
+        <option value="100M">100M+ Berries</option>
+        <option value="lt100M">Under 100M</option>
+      </select>
+      <select id="dm-rk-pirate-filter" class="dm-dd-sel" aria-label="Filter by Pirate Rank">
+        <option value="">All Pirate Ranks</option>
+        <option value="Pirate King">Pirate King (SSS)</option>
+        <option value="Yonko">Yonko (SS)</option>
+        <option value="Admiral">Admiral (S)</option>
+        <option value="Warlord">Warlord (A)</option>
+        <option value="Supernova">Supernova (B)</option>
+        <option value="Officer">Officer (C)</option>
+        <option value="Rookie">Rookie (D)</option>
+        <option value="Cabin Boy">Cabin Boy (F)</option>
+      </select>
+      <select id="dm-rk-power-filter" class="dm-dd-sel" aria-label="Filter by Power Level">
+        <option value="">All Power</option>
+        <option value="9000">9,000+</option>
+        <option value="5000">5,000+</option>
+        <option value="2000">2,000+</option>
+        <option value="1000">1,000+</option>
+        <option value="lt1000">Under 1,000</option>
+      </select>
+      <select id="dm-rk-priority-filter" class="dm-dd-sel" aria-label="Filter by Priority Level">
+        <option value="">All Priority</option>
+        <option value="P0 Critical">P0 Critical</option>
+        <option value="P1 High">P1 High</option>
+        <option value="P2 Medium">P2 Medium</option>
+        <option value="P3 Low">P3 Low</option>
+        <option value="P4 Archive/Icebox">P4 Archive/Icebox</option>
+      </select>
+      <button type="button" class="dm-fav-filter-btn" id="dm-fav-only-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg><span id="dm-fav-only-lbl">Favorites (0)</span></button>
       <button type="button" class="dm-rk-reset-btn" id="dm-rk-reset-filters">Reset Rank Filters</button>
     </div>
     <div class="dm-rk-swatches" id="dm-rk-swatch-filter" aria-label="Filter by tier color swatches"></div>
@@ -3196,7 +3243,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
             <select id="dm-upd-month" class="dm-dd-sel" aria-label="Filter by month"><option value="">All History (No Limit)</option></select>
             <select id="dm-upd-owner" class="dm-dd-sel" aria-label="Filter by owner"><option value="">All Owners</option><option value="Agent 1">Agent 1</option><option value="Agent 2">Agent 2</option></select>
             <select id="dm-upd-status" class="dm-dd-sel" aria-label="Filter by status"><option value="">All Status</option><option value="0">Active Only</option><option value="1">Master Trash Only</option></select>
-            <select id="dm-upd-sort" class="dm-dd-sel" aria-label="Sort HTML history"><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="largest">Largest First</option><option value="name">Name A to Z</option></select>
+            <select id="dm-upd-sort" class="dm-dd-sel" aria-label="Sort HTML history"><option value="fav-first">Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="largest">Largest First</option><option value="name">Name A to Z</option></select>
           </div>
           <div style="margin:6px 0 8px"><button type="button" class="dm-dd-btn" id="dm-upd-open-catalog">Open Full Flat Folder HTML Catalog (1108)</button></div><div class="dm-dd-status"><span id="dm-upd-count">Ready to load 1108 HTMLs (no limit)</span><button type="button" class="dm-dd-btn" id="dm-upd-show-all" style="display:none">Show All Remaining</button></div>
           <div class="dm-upd-list" id="dm-upd-list" aria-live="polite"></div>
@@ -3280,7 +3327,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="0">Active Only</option>
         <option value="1">Master Trash Only</option>
       </select>
-      <select id="dm-html-sort" class="dm-select" aria-label="Sort HTMLs by"><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
+      <select id="dm-html-sort" class="dm-select" aria-label="Sort HTMLs by"><option value="fav_first">Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3319,7 +3366,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="0">Active Only</option>
         <option value="1">Master Trash Only</option>
       </select>
-      <select id="dm-doc-sort" class="dm-select" aria-label="Sort documents by"><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
+      <select id="dm-doc-sort" class="dm-select" aria-label="Sort documents by"><option value="fav_first">Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3386,7 +3433,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="0">Active Only</option>
         <option value="1">Trash Only</option>
       </select>
-      <select id="dm-sort" class="dm-select" aria-label="Sort by"><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
+      <select id="dm-sort" class="dm-select" aria-label="Sort by"><option value="fav_first">Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3448,7 +3495,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
       <p>Items inside <code>Master Trash</code> (<code>redacted-id-0088</code>) and its subfolders (<code>Trash (Duplicates - Safe to Empty)</code>, <code>Boss 1 Trash</code>, <code>Boss 1 Delete</code>, <code>Boss 2 Trash</code>). Kept strictly separate from Active files.</p>
     </div>
     <div class="dm-toolbar">
-      <input type="search" id="dm-trash-search" class="dm-input" placeholder="Search trash & duplicates..."><select id="dm-trash-sort" class="dm-select" aria-label="Sort trash by"><option value="u_desc">Sort: Modified (Newest)</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="s_desc">Sort: Size (Largest)</option><option value="t_asc">Sort: Name (A-Z)</option><option value="o_asc">Sort: Owner (A-Z)</option></select>
+      <input type="search" id="dm-trash-search" class="dm-input" placeholder="Search trash & duplicates..."><select id="dm-trash-sort" class="dm-select" aria-label="Sort trash by"><option value="fav_first">Sort: Favorites First</option><option value="u_desc">Sort: Modified (Newest)</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="s_desc">Sort: Size (Largest)</option><option value="t_asc">Sort: Name (A-Z)</option><option value="o_asc">Sort: Owner (A-Z)</option></select>
     </div>
     <div class="dm-count-bar" id="dm-trash-count"></div>
     <div class="dm-list" id="dm-trash-list"></div>
@@ -3493,7 +3540,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
             <select id="dm-cat-letter" class="dm-dd-sel" aria-label="Filter catalog by first letter">
               <option value="">All Letters (A-Z)</option>
             </select>
-            <select id="dm-cat-sort" class="dm-dd-sel" aria-label="Sort catalog"><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option>
+            <select id="dm-cat-sort" class="dm-dd-sel" aria-label="Sort catalog"><option value="fav-first">Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option>
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
               <option value="largest">Largest First</option>
@@ -3593,7 +3640,7 @@ window.dmGetRankStyle = function() {
   try { return localStorage.getItem('dm_rank_style_v1') || 'all'; } catch (e) { return 'all'; }
 };
 window.dmSetRankStyle = function(val) {
-  var allowed = ['score','sss','stars','pct','color','all'];
+  var allowed = ['score','sss','stars','pct','color','bounty','pirate','power','priority','all'];
   if (allowed.indexOf(val) === -1) val = 'all';
   try { localStorage.setItem('dm_rank_style_v1', val); } catch (e) {}
   window.dmApplyRankBodyClass();
@@ -3684,6 +3731,97 @@ window.dmCalcRank = function(x) {
   if (x && typeof x === 'object') x._rank = obj;
   return obj;
 };
+
+// Bounty (Berries), Pirate Rank, Power Level, Priority Level, and Favorites store
+window.dmCalcBountyM = function(score) {
+  var s = Math.max(0, Math.min(100, Number(score) || 0));
+  if (s >= 95) return Math.round(4500 + ((s - 95) / 5) * 1000);
+  if (s >= 90) return Math.round(2500 + ((s - 90) / 4) * 1500);
+  if (s >= 82) return Math.round(1000 + ((s - 82) / 7) * 1000);
+  if (s >= 72) return Math.round(500 + ((s - 72) / 9) * 400);
+  if (s >= 60) return Math.round(150 + ((s - 60) / 11) * 300);
+  if (s >= 45) return Math.round(50 + ((s - 45) / 14) * 70);
+  if (s >= 30) return Math.round(10 + ((s - 30) / 14) * 30);
+  return Math.round((s / 29) * 5);
+};
+window.dmFmtBounty = function(m) {
+  if (m >= 1000) return (m / 1000).toFixed(2).replace(/\.?0+$/, '') + 'B Berries';
+  return String(m) + 'M Berries';
+};
+window.dmTierToPirate = function(tier) {
+  var map = { SSS:'Pirate King', SS:'Yonko', S:'Admiral', A:'Warlord', B:'Supernova', C:'Officer', D:'Rookie', F:'Cabin Boy' };
+  return map[tier] || 'Cabin Boy';
+};
+window.dmCalcPower = function(score) {
+  var s = Math.max(0, Math.min(100, Number(score) || 0));
+  if (s >= 95) return Math.round(9000 + ((s - 95) / 5) * 3000);
+  if (s >= 90) return Math.round(7000 + ((s - 90) / 4) * 1999);
+  if (s >= 82) return Math.round(5000 + ((s - 82) / 7) * 1999);
+  if (s >= 72) return Math.round(3500 + ((s - 72) / 9) * 1499);
+  if (s >= 60) return Math.round(2000 + ((s - 60) / 11) * 1499);
+  if (s >= 45) return Math.round(1000 + ((s - 45) / 14) * 999);
+  if (s >= 30) return Math.round(500 + ((s - 30) / 14) * 499);
+  return Math.round((s / 29) * 499);
+};
+window.dmScoreToPriority = function(score) {
+  var s = Number(score) || 0;
+  if (s >= 90) return 'P0 Critical';
+  if (s >= 82) return 'P1 High';
+  if (s >= 60) return 'P2 Medium';
+  if (s >= 30) return 'P3 Low';
+  return 'P4 Archive/Icebox';
+};
+window._dmFavOnly = false;
+window.dmFavKey = function(x) {
+  if (!x) return '';
+  return String(x.id || ((x.t || '') + '|' + (x.pTitle || x.path || '')));
+};
+window.dmGetFavSet = function() {
+  try {
+    var arr = JSON.parse(localStorage.getItem('dm_favorites_v1') || '[]');
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) { return new Set(); }
+};
+window.dmSaveFavSet = function(set) {
+  try { localStorage.setItem('dm_favorites_v1', JSON.stringify(Array.from(set))); } catch (e) {}
+};
+window.dmIsFav = function(x) {
+  return window.dmGetFavSet().has(window.dmFavKey(x));
+};
+window.dmUpdateFavCount = function() {
+  var lbl = document.getElementById('dm-fav-only-lbl');
+  if (lbl) lbl.textContent = 'Favorites (' + window.dmGetFavSet().size + ')';
+  var btn = document.getElementById('dm-fav-only-btn');
+  if (btn) {
+    btn.classList.toggle('is-active', !!window._dmFavOnly);
+    btn.setAttribute('aria-pressed', window._dmFavOnly ? 'true' : 'false');
+  }
+};
+window.dmFavBtn = function(x) {
+  var key = window.dmFavKey(x).replace(/"/g, '&quot;');
+  var active = window.dmIsFav(x);
+  var fill = active ? 'currentColor' : 'none';
+  return '<button type="button" class="dm-fav-btn' + (active ? ' is-fav' : '') + '" data-fav-key="' + key + '" aria-label="' + (active ? 'Remove favorite' : 'Add favorite') + '" aria-pressed="' + (active ? 'true' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' + fill + '" stroke="currentColor" stroke-width="2" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></button>';
+};
+document.addEventListener('click', function(ev) {
+  var b = ev.target && ev.target.closest ? ev.target.closest('.dm-fav-btn') : null;
+  if (!b) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  var key = b.getAttribute('data-fav-key') || '';
+  if (!key) return;
+  var s = window.dmGetFavSet();
+  if (s.has(key)) s.delete(key);
+  else s.add(key);
+  window.dmSaveFavSet(s);
+  var nowFav = s.has(key);
+  b.classList.toggle('is-fav', nowFav);
+  b.setAttribute('aria-pressed', nowFav ? 'true' : 'false');
+  var p = b.querySelector('path');
+  if (p) p.setAttribute('fill', nowFav ? 'currentColor' : 'none');
+  window.dmUpdateFavCount();
+  if (window._dmFavOnly) window.dmRefreshAllRanks();
+}, true);
 window.dmRankScore = function(x) { return window.dmCalcRank(x).score; };
 window.dmRankTier = function(x) { return window.dmCalcRank(x).tierLabel; };
 window.dmStarsSvg = function(stars, color) {
@@ -3712,8 +3850,18 @@ window.dmRankBadge = function(x) {
   if (mode === 'sss') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + r.tierLabel + '</span>';
   if (mode === 'stars') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + window.dmStarsSvg(r.stars, col) + '</span>';
   if (mode === 'pct') return '<span class="dm-rk-tier-pill ' + r.tier + '" title="' + tip + '">' + r.score + '%</span>';
-  if (mode === 'color') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + r.tierLabel + ' ' + r.score + '</span>';
-  return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + r.tierLabel + ' ' + r.score + '/100 ' + r.score + '% ' + window.dmStarsSvg(r.stars, col) + '</span>';
+  var bm = window.dmCalcBountyM(r.score);
+  var bTxt = window.dmFmtBounty(bm);
+  var pirate = window.dmTierToPirate(r.tierLabel);
+  var power = window.dmCalcPower(r.score).toLocaleString('en-US');
+  var prio = window.dmScoreToPriority(r.score);
+  var fullTip = tip + ' | ' + bTxt + ' | ' + pirate + ' | PWR ' + power + ' | ' + prio;
+  if (mode === 'color') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + r.score + '</span>';
+  if (mode === 'bounty') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + bTxt + '</span>';
+  if (mode === 'pirate') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + pirate + '</span>';
+  if (mode === 'power') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">PWR ' + power + '</span>';
+  if (mode === 'priority') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + prio + '</span>';
+  return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + r.score + '/100 ' + r.score + '% ' + bTxt + ' ' + pirate + ' PWR ' + power + ' ' + prio + ' ' + window.dmStarsSvg(r.stars, col) + '</span>';
 };
 window.dmMatchesAllRankFilters = function(x) {
   var r = window.dmCalcRank(x);
@@ -3740,6 +3888,29 @@ window.dmMatchesAllRankFilters = function(x) {
     var lo = Number(parts[0]), hi = Number(parts[1]);
     if (r.score < lo || r.score > hi) return false;
   }
+  var bf = (document.getElementById('dm-rk-bounty-filter') || {}).value || '';
+  if (bf) {
+    var bm = window.dmCalcBountyM(r.score);
+    if (bf === '4B' && bm < 4000) return false;
+    if (bf === '1B' && bm < 1000) return false;
+    if (bf === '500M' && bm < 500) return false;
+    if (bf === '100M' && bm < 100) return false;
+    if (bf === 'lt100M' && bm >= 100) return false;
+  }
+  var prf = (document.getElementById('dm-rk-pirate-filter') || {}).value || '';
+  if (prf && window.dmTierToPirate(r.tierLabel) !== prf) return false;
+  var pwf = (document.getElementById('dm-rk-power-filter') || {}).value || '';
+  if (pwf) {
+    var pw = window.dmCalcPower(r.score);
+    if (pwf === '9000' && pw < 9000) return false;
+    if (pwf === '5000' && pw < 5000) return false;
+    if (pwf === '2000' && pw < 2000) return false;
+    if (pwf === '1000' && pw < 1000) return false;
+    if (pwf === 'lt1000' && pw >= 1000) return false;
+  }
+  var priof = (document.getElementById('dm-rk-priority-filter') || {}).value || '';
+  if (priof && window.dmScoreToPriority(r.score) !== priof) return false;
+  if (window._dmFavOnly && !window.dmIsFav(x)) return false;
   return true;
 };
 window.dmMatchesTier = window.dmMatchesAllRankFilters;
@@ -3768,7 +3939,7 @@ window.dmApplyRankBodyClass();
       window.dmRefreshAllRanks();
     });
   }
-  ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter'].forEach(function(id) {
+  ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('change', function() { window.dmRefreshAllRanks(); });
   });
@@ -3826,12 +3997,22 @@ window.dmApplyRankBodyClass();
   }
   buildSwatches();
   buildPickers();
+  var favBtn = document.getElementById('dm-fav-only-btn');
+  if (favBtn) favBtn.addEventListener('click', function() {
+    window._dmFavOnly = !window._dmFavOnly;
+    window.dmUpdateFavCount();
+    window.dmRefreshAllRanks();
+  });
+  window.dmUpdateFavCount();
+
   var rstFilters = document.getElementById('dm-rk-reset-filters');
   if (rstFilters) rstFilters.addEventListener('click', function() {
-    ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter'].forEach(function(id) {
+    ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter'].forEach(function(id) {
       var el = document.getElementById(id); if (el) el.value = '';
     });
     window._dmRkColorFilter = '';
+    window._dmFavOnly = false;
+    window.dmUpdateFavCount();
     buildSwatches();
     window.dmRefreshAllRanks();
   });
@@ -3852,7 +4033,7 @@ function dmRowCard(x, extraBadge) {
   return `<div class="dm-row-card dm-rc-v2" data-rk-tier="${window.dmRankTier(x)}">
     <a class="dm-row-title dm-rt-full" href="${dmEsc(x.v)}" target="_blank" rel="noopener">${dmEsc(x.t)}</a>
     <div class="dm-rc-meta-row">
-      <div class="dm-rc-meta-left">${dmIcon(x)}${window.dmRankBadge(x)}${extraBadge ? extraBadge : ''}${stBadge}<span class="dm-row-sz dm-rsz-compact">${isFolder ? 'Folder' : dmEsc(x.sz)}</span></div>
+      <div class="dm-rc-meta-left">${dmIcon(x)}${window.dmFavBtn(x)}${window.dmRankBadge(x)}${extraBadge ? extraBadge : ''}${stBadge}<span class="dm-row-sz dm-rsz-compact">${isFolder ? 'Folder' : dmEsc(x.sz)}</span></div>
       <div class="dm-rc-meta-right"><span class="dm-chip">${dmEsc(x.o)}</span><span class="dm-chip">${dmEsc(x.d)}</span></div>
     </div>
     <div class="dm-row-path dm-rp-compact">${dmEsc(x.path)}</div>
@@ -4028,7 +4209,7 @@ function dmRenderHtmls() {
     if (window.dmMatchesAllRankFilters && !window.dmMatchesAllRankFilters(x)) return false;
     return true;
   });
-  list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
+  list.sort((a, b) => sort === 'fav_first' ? ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0) || window.dmRankScore(b) - window.dmRankScore(a)) : sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
   const _hp = window.dmHtmlPg || (window.dmHtmlPg = window.dmMakePager('html', 50));
   if (window._dmHtmlReset) { _hp.page = 1; window._dmHtmlReset = false; }
   const _hTotal = list.length;
@@ -4105,7 +4286,7 @@ function dmRenderDocs() {
     if (window.dmMatchesAllRankFilters && !window.dmMatchesAllRankFilters(x)) return false;
     return true;
   });
-  list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'd_asc' ? (a.docLbl.localeCompare(b.docLbl) || a.t.localeCompare(b.t)) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
+  list.sort((a, b) => sort === 'fav_first' ? ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0) || window.dmRankScore(b) - window.dmRankScore(a)) : sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'd_asc' ? (a.docLbl.localeCompare(b.docLbl) || a.t.localeCompare(b.t)) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
   const _dp = window.dmDocPg || (window.dmDocPg = window.dmMakePager('doc', 50));
   if (window._dmDocReset) { _dp.page = 1; window._dmDocReset = false; }
   const _dTotal = list.length;
@@ -4139,7 +4320,7 @@ function dmRenderAll() {
     if (window.dmMatchesAllRankFilters && !window.dmMatchesAllRankFilters(x)) return false;
     return true;
   });
-  list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'c_asc' ? (a.cat.localeCompare(b.cat) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
+  list.sort((a, b) => sort === 'fav_first' ? ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0) || window.dmRankScore(b) - window.dmRankScore(a)) : sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'c_asc' ? (a.cat.localeCompare(b.cat) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
   const _ap = window.dmAllPg || (window.dmAllPg = window.dmMakePager('all', 50));
   if (window._dmAllReset) { _ap.page = 1; window._dmAllReset = false; }
   const _aTotal = list.length;
@@ -4163,7 +4344,7 @@ function dmRenderTrash() {
   const q = document.getElementById('dm-trash-search').value.trim().toLowerCase();
   const tSort = (document.getElementById('dm-trash-sort') || {}).value || 'u_desc';
   let list = trashAll.filter(x => (!q || x.t.toLowerCase().includes(q) || x.path.toLowerCase().includes(q)) && (!window.dmMatchesAllRankFilters || window.dmMatchesAllRankFilters(x)));
-  list.sort((a, b) => tSort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : tSort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : tSort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : tSort === 's_desc' ? b.sk - a.sk : tSort === 't_asc' ? a.t.localeCompare(b.t) : b.u.localeCompare(a.u));
+  list.sort((a, b) => tSort === 'fav_first' ? ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0) || window.dmRankScore(b) - window.dmRankScore(a)) : tSort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : tSort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : tSort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : tSort === 's_desc' ? b.sk - a.sk : tSort === 't_asc' ? a.t.localeCompare(b.t) : b.u.localeCompare(a.u));
   const _tp = window.dmTrashPg || (window.dmTrashPg = window.dmMakePager('trash', 50));
   if (window._dmTrashReset) { _tp.page = 1; window._dmTrashReset = false; }
   const _tTotal = list.length;
@@ -4246,7 +4427,7 @@ dmRenderTrash();
     var badge = showStatus ? (x.tr === 1 ? '<span class="dm-ms-badge dm-ms-badge-tr">Master Trash</span>' : '<span class="dm-ms-badge dm-ms-badge-act">Active</span>') : '';
     var sz = (Number(x.sk) > 0) ? fmtKb(Number(x.sk)) : (x.sz ? esc(x.sz) : '0.00 KB');
     var dt = x.u ? '<span>&middot;</span><span>' + esc(x.u) + ' PT</span>' : '';
-    a.innerHTML = '<div class="dm-ms-file-main"><div class="dm-ms-file-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-ms-file-meta">' + (window.dmRankBadge ? window.dmRankBadge(x) : '') + '<span>' + esc(sanitizeLabel(x.cat || x.m || 'File')) + '</span><span>&middot;</span><span>' + esc(sanitizeLabel(x.o || 'Unknown')) + '</span>' + dt + badge + '</div></div><div class="dm-ms-file-sz">' + esc(sz) + '</div>';
+    a.innerHTML = '<div class="dm-ms-file-main"><div class="dm-ms-file-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-ms-file-meta">' + (window.dmFavBtn ? window.dmFavBtn(x) : '') + (window.dmRankBadge ? window.dmRankBadge(x) : '') + '<span>' + esc(sanitizeLabel(x.cat || x.m || 'File')) + '</span><span>&middot;</span><span>' + esc(sanitizeLabel(x.o || 'Unknown')) + '</span>' + dt + badge + '</div></div><div class="dm-ms-file-sz">' + esc(sz) + '</div>';
     return a;
   }
   function streamList(container, statusEl, allBtn, list, opts) {
@@ -4355,7 +4536,7 @@ dmRenderTrash();
       '<select id="dm-kpi-status" class="dm-dd-sel" aria-label="Filter by status"><option value=""'+(defaultStatus===''?' selected':'')+'>All Status</option><option value="0"'+(defaultStatus==='0'?' selected':'')+'>Active Only</option><option value="1"'+(defaultStatus==='1'?' selected':'')+'>Master Trash Only</option></select>' +
       '<select id="dm-kpi-type" class="dm-dd-sel" aria-label="Filter by type">'+catOpts+'</select>' +
       '<select id="dm-kpi-owner" class="dm-dd-sel" aria-label="Filter by owner"><option value="">All Owners</option><option value="Agent 1">Agent 1</option><option value="Agent 2">Agent 2</option></select>' +
-      '<select id="dm-kpi-sort" class="dm-dd-sel" aria-label="Sort items"><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="largest"'+(defaultSort==='largest'?' selected':'')+'>Size (Largest)</option><option value="smallest">Size (Smallest)</option><option value="newest"'+(defaultSort==='newest'?' selected':'')+'>Modified (Newest)</option><option value="oldest">Modified (Oldest)</option><option value="name">Name (A to Z)</option></select>' +
+      '<select id="dm-kpi-sort" class="dm-dd-sel" aria-label="Sort items"><option value="fav-first">Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="largest"'+(defaultSort==='largest'?' selected':'')+'>Size (Largest)</option><option value="smallest">Size (Smallest)</option><option value="newest"'+(defaultSort==='newest'?' selected':'')+'>Modified (Newest)</option><option value="oldest">Modified (Oldest)</option><option value="name">Name (A to Z)</option></select>' +
       '</div><div class="dm-dd-status"><span id="dm-kpi-count"></span><button type="button" class="dm-dd-btn" id="dm-kpi-show-all" style="display:none">Show All Now</button></div><div class="dm-ms-file-list" id="dm-kpi-file-list"></div></div>';
     els.body.innerHTML = summaryHtml + controlsHtml;
     els.foot.innerHTML = foot;
@@ -4372,6 +4553,7 @@ dmRenderTrash();
         return true;
       });
       out.sort(function(a, b) {
+        if (so === 'fav-first') return ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0)) || (window.dmRankScore(b) - window.dmRankScore(a));
         if (so === 'rank-desc') return (window.dmRankScore(b) - window.dmRankScore(a)) || String(b.u || '').localeCompare(String(a.u || ''));
         if (so === 'rank-asc') return (window.dmRankScore(a) - window.dmRankScore(b)) || String(a.u || '').localeCompare(String(b.u || ''));
         if (so === 'owner') return String(a.o || '').localeCompare(String(b.o || '')) || String(a.t || '').localeCompare(String(b.t || ''));
@@ -4446,6 +4628,7 @@ dmRenderTrash();
         return true;
       });
       out.sort(function(a, b) {
+        if (so === 'fav-first') return ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0)) || (window.dmRankScore(b) - window.dmRankScore(a));
         if (so === 'rank-desc') return (window.dmRankScore(b) - window.dmRankScore(a)) || String(b.u || '').localeCompare(String(a.u || ''));
         if (so === 'rank-asc') return (window.dmRankScore(a) - window.dmRankScore(b)) || String(a.u || '').localeCompare(String(b.u || ''));
         if (so === 'owner') return String(a.o || '').localeCompare(String(b.o || '')) || String(a.t || '').localeCompare(String(b.t || ''));
@@ -4460,7 +4643,7 @@ dmRenderTrash();
         makeEl: function(x) {
           var a = document.createElement('a'); a.className = 'dm-upd-card'; if (window.dmRankTier) a.setAttribute('data-rk-tier', window.dmRankTier(x)); a.href = safeUrl(); a.target = '_blank'; a.rel = 'noopener noreferrer';
           var stBadge = x.tr === 1 ? '<span class="dm-badge dm-b-tr">Master Trash</span>' : '<span class="dm-badge dm-b-act">' + esc(sanitizeLabel(x.o || 'Agent')) + '</span>';
-          a.innerHTML = '<div class="dm-upd-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-upd-meta">' + (window.dmRankBadge ? window.dmRankBadge(x) : '') + '<span>' + esc(x.sz || fmtKb(x.sk)) + '</span><span>' + esc(x.u || x.d || '') + ' PT</span>' + stBadge + '</div>';
+          a.innerHTML = '<div class="dm-upd-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-upd-meta">' + (window.dmFavBtn ? window.dmFavBtn(x) : '') + (window.dmRankBadge ? window.dmRankBadge(x) : '') + '<span>' + esc(x.sz || fmtKb(x.sk)) + '</span><span>' + esc(x.u || x.d || '') + ' PT</span>' + stBadge + '</div>';
           return a;
         }
       });
@@ -4492,7 +4675,7 @@ dmRenderTrash();
         <circle cx="24" cy="24" r="4.5" fill="#818cf8"/>
       </svg>
     </div>
-    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.91 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
+    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.92 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
     <p class="dm-splash-sub">Google Drive Visual Index | Snapshot: 2027-01-01 PT | One-tap access on iPhone and desktop.</p>
     <div class="dm-splash-stats">
       <span class="dm-splash-pill">3754 Indexed</span>
@@ -5141,6 +5324,7 @@ dmRenderTrash();
         '<div class="dm-cat-name">' + esc(name) + '</div>' +
         '<div class="dm-cat-folder-lbl">Folder: ' + esc(folderLbl) + '</div>' +
         '<div class="dm-cat-meta">' +
+          (window.dmFavBtn ? window.dmFavBtn(x) : '') +
           (window.dmRankBadge ? window.dmRankBadge(x) : '') +
           '<span>' + esc(sz) + '</span>' +
           '<span>' + esc(dt) + ' PT</span>' +
@@ -5176,6 +5360,7 @@ dmRenderTrash();
         return true;
       });
       out.sort(function(a, b) {
+        if (so === 'fav-first') return ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0)) || (window.dmRankScore(b) - window.dmRankScore(a));
         if (so === 'rank-desc') return (window.dmRankScore(b) - window.dmRankScore(a)) || String(b.u || '').localeCompare(String(a.u || ''));
         if (so === 'rank-asc') return (window.dmRankScore(a) - window.dmRankScore(b)) || String(a.u || '').localeCompare(String(b.u || ''));
         if (so === 'owner') return String(a.o || '').localeCompare(String(b.o || '')) || String(a.t || '').localeCompare(String(b.t || ''));
