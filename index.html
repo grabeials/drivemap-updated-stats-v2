@@ -36,7 +36,7 @@ DRIVEMAP V2 TUTORIAL: 100 INTERCHANGEABLE OPTIONS (COMMENT ONLY, ZERO EFFECT ON 
 <meta name="theme-color" content="#0b0e14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DriveMap (1.89 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
+<title>DriveMap (1.91 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
 <style>
   :root {
     --dm-bg: #050814;
@@ -2537,6 +2537,36 @@ body.dm-no-anim .dm-dna-card.is-active::after {
 .dm-rank-legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin-top:8px;}
 .dm-rank-legend-item{background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.14);border-radius:8px;padding:7px 9px;font-size:0.73rem;}
 .dm-rank-legend-item strong{color:#38bdf8;display:block;margin-bottom:2px;}
+
+/* 5-Mode Ranking System + 5 Working Rank Filters */
+:root{
+  --rk-SSS:#f59e0b; --rk-SS:#fb7185; --rk-S:#a78bfa; --rk-A:#38bdf8;
+  --rk-B:#34d399; --rk-C:#facc15; --rk-D:#fb923c; --rk-F:#ef4444;
+}
+.dm-rank-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px;}
+.dm-rank-controls .dm-dd-sel{min-height:40px;font-size:0.78rem;flex:1 1 135px;}
+.dm-rk-swatches{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 8px;}
+.dm-rk-swatch-btn{min-height:34px;padding:3px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.82);color:#e2e8f0;font-size:0.72rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
+.dm-rk-swatch-btn.is-active{border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf8;}
+.dm-rk-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.dm-rk-tier-pill{display:inline-flex;align-items:center;gap:4px;font-size:0.68rem!important;font-weight:800!important;padding:2px 7px!important;border-radius:999px;white-space:nowrap!important;border:1px solid transparent;}
+.dm-rk-stars{display:inline-flex;align-items:center;gap:1px;vertical-align:middle;}
+.dm-rk-stars svg{width:11px;height:11px;display:block;}
+.dm-rk-colors-det{margin-top:8px;border:1px solid rgba(148,163,184,0.2);border-radius:10px;background:rgba(15,23,42,0.65);}
+.dm-rk-colors-det summary{cursor:pointer;list-style:none;padding:8px 10px;min-height:40px;display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;font-weight:700;color:#e0f2fe;}
+.dm-rk-colors-det summary::-webkit-details-marker{display:none;}
+.dm-rk-color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;padding:0 10px 10px;}
+.dm-rk-color-cell{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(30,41,59,0.78);border:1px solid rgba(148,163,184,0.16);border-radius:8px;padding:5px 7px;font-size:0.72rem;font-weight:700;}
+.dm-rk-color-cell input[type=color]{width:26px;height:24px;border:none;background:transparent;padding:0;cursor:pointer;}
+.dm-rk-reset-btn{min-height:38px;padding:5px 11px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:rgba(30,41,59,0.9);color:#e2e8f0;font-size:0.73rem;font-weight:700;cursor:pointer;}
+body.dm-rk-stripe-on [data-rk-tier="SSS"]{border-left:3px solid var(--rk-SSS)!important;}
+body.dm-rk-stripe-on [data-rk-tier="SS"]{border-left:3px solid var(--rk-SS)!important;}
+body.dm-rk-stripe-on [data-rk-tier="S"]{border-left:3px solid var(--rk-S)!important;}
+body.dm-rk-stripe-on [data-rk-tier="A"]{border-left:3px solid var(--rk-A)!important;}
+body.dm-rk-stripe-on [data-rk-tier="B"]{border-left:3px solid var(--rk-B)!important;}
+body.dm-rk-stripe-on [data-rk-tier="C"]{border-left:3px solid var(--rk-C)!important;}
+body.dm-rk-stripe-on [data-rk-tier="D"]{border-left:3px solid var(--rk-D)!important;}
+body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!important;}
 </style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
@@ -2792,7 +2822,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
           </svg>
         </div>
         <div class="dm-title-wrap">
-          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.89 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
+          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.91 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
         </div>
       </div>
       <div class="dm-hero-actions">
@@ -3076,16 +3106,71 @@ body.dm-no-anim .dm-dna-card.is-active::after {
 
 
   <!-- TAB 1: INFO -->
-  <details class="dm-rank-legend" id="dm-rank-legend">
-  <summary><span>0-100 Recommended Ranking System (Key &amp; Formula)</span><span style="font-size:0.72rem;color:#38bdf8;">Tap to expand</span></summary>
+  <details class="dm-rank-legend" id="dm-rank-legend" open>
+  <summary><span>Ranking Display &amp; 5 Filters (SSS / 5-Star / % / Color / 0-100)</span><span style="font-size:0.72rem;color:#38bdf8;">Toggle</span></summary>
   <div class="dm-rank-legend-body">
-    <div style="margin-top:8px;">Every indexed Drive item receives a deterministic 0-100 Rank Score computed locally from metadata only:</div>
+    <div class="dm-rank-controls">
+      <select id="dm-rk-style-sel" class="dm-dd-sel" aria-label="Rank display style">
+        <option value="all">Display: All Combined</option>
+        <option value="score">Display: 0-100 Score</option>
+        <option value="sss">Display: SSS Tier</option>
+        <option value="stars">Display: 5-Star</option>
+        <option value="pct">Display: % System</option>
+        <option value="color">Display: Color-Coded</option>
+      </select>
+      <select id="dm-rk-tier-filter" class="dm-dd-sel" aria-label="Filter by SSS Tier">
+        <option value="">All Tiers</option>
+        <option value="SSS">SSS (95-100)</option>
+        <option value="SS">SS (90-94)</option>
+        <option value="S">S (82-89)</option>
+        <option value="A">A (72-81)</option>
+        <option value="B">B (60-71)</option>
+        <option value="C">C (45-59)</option>
+        <option value="D">D (30-44)</option>
+        <option value="F">F (0-29)</option>
+      </select>
+      <select id="dm-rk-star-filter" class="dm-dd-sel" aria-label="Filter by 5-Star rating">
+        <option value="">All Stars</option>
+        <option value="5">5 Stars</option>
+        <option value="4.5">4.5+ Stars</option>
+        <option value="4">4+ Stars</option>
+        <option value="3.5">3.5+ Stars</option>
+        <option value="3">3+ Stars</option>
+        <option value="lt3">Under 3 Stars</option>
+      </select>
+      <select id="dm-rk-pct-filter" class="dm-dd-sel" aria-label="Filter by percent">
+        <option value="">All %</option>
+        <option value="95">95%+</option>
+        <option value="90">90%+</option>
+        <option value="80">80%+</option>
+        <option value="70">70%+</option>
+        <option value="50">50%+</option>
+        <option value="lt50">Under 50%</option>
+      </select>
+      <select id="dm-rk-score-filter" class="dm-dd-sel" aria-label="Filter by 0-100 score range">
+        <option value="">All Scores</option>
+        <option value="90-100">90-100</option>
+        <option value="80-89">80-89</option>
+        <option value="70-79">70-79</option>
+        <option value="60-69">60-69</option>
+        <option value="45-59">45-59</option>
+        <option value="0-44">0-44</option>
+      </select>
+      <button type="button" class="dm-rk-reset-btn" id="dm-rk-reset-filters">Reset Rank Filters</button>
+    </div>
+    <div class="dm-rk-swatches" id="dm-rk-swatch-filter" aria-label="Filter by tier color swatches"></div>
     <div class="dm-rank-legend-grid">
       <div class="dm-rank-legend-item"><strong>Status (up to 35 pts)</strong>Active (35) &gt; Archived/Backup/Skeleton (18) &gt; Duplicate (12) &gt; Trash (0)</div>
       <div class="dm-rank-legend-item"><strong>Recency (up to 30 pts)</strong>Smooth exponential decay from 2027-01-01 (30 pts) down for older dates</div>
       <div class="dm-rank-legend-item"><strong>File Usefulness / Type (up to 25 pts)</strong>Core HTML hubs/apps &amp; Master Docs/Sheets (25) &gt; standard Docs/Sheets/MD/CSV (18) &gt; copies/stubs/other (10)</div>
       <div class="dm-rank-legend-item"><strong>Size Health (up to 10 pts)</strong>Non-empty valid files/folders (10) &gt; tiny &lt;1 KB (6) &gt; empty 0-byte stubs (2)</div>
     </div>
+    <div style="margin-top:7px;font-size:0.72rem;color:#94a3b8;">Tier thresholds: SSS 95-100 | SS 90-94 | S 82-89 | A 72-81 | B 60-71 | C 45-59 | D 30-44 | F 0-29.</div>
+    <details class="dm-rk-colors-det" id="dm-rk-colors-det">
+      <summary><span>Customize Tier Colors (saved locally)</span><span style="font-size:0.7rem;color:#38bdf8;">Pick</span></summary>
+      <div class="dm-rk-color-grid" id="dm-rk-color-grid"></div>
+      <button type="button" class="dm-rk-reset-btn" id="dm-rk-reset-colors" style="margin:0 10px 10px;">Reset Colors</button>
+    </details>
   </div>
 </details>
 <section id="dm-tab-info" class="dm-panel active">
@@ -3497,7 +3582,54 @@ function dmIcon(x) {
   return '<span class="dm-ic dm-ic-doc">DOC</span>';
 }
 
-// Deterministic 0-100 Recommended Ranking System
+// Deterministic 0-100 Recommended Ranking System + 5 Display Modes + 5 Working Filters
+window.DM_RK_TIERS = ['SSS','SS','S','A','B','C','D','F'];
+window.DM_RK_DEFAULT_COLORS = {
+  SSS:'#f59e0b', SS:'#fb7185', S:'#a78bfa', A:'#38bdf8',
+  B:'#34d399', C:'#facc15', D:'#fb923c', F:'#ef4444'
+};
+window._dmRkColorFilter = '';
+window.dmGetRankStyle = function() {
+  try { return localStorage.getItem('dm_rank_style_v1') || 'all'; } catch (e) { return 'all'; }
+};
+window.dmSetRankStyle = function(val) {
+  var allowed = ['score','sss','stars','pct','color','all'];
+  if (allowed.indexOf(val) === -1) val = 'all';
+  try { localStorage.setItem('dm_rank_style_v1', val); } catch (e) {}
+  window.dmApplyRankBodyClass();
+};
+window.dmGetRankColors = function() {
+  var base = Object.assign({}, window.DM_RK_DEFAULT_COLORS);
+  try {
+    var saved = JSON.parse(localStorage.getItem('dm_rank_colors_v1') || '{}');
+    window.DM_RK_TIERS.forEach(function(t) {
+      if (saved && /^#[0-9a-fA-F]{6}$/.test(saved[t] || '')) base[t] = saved[t];
+    });
+  } catch (e) {}
+  return base;
+};
+window.dmApplyRankColors = function() {
+  var cols = window.dmGetRankColors();
+  var root = document.documentElement;
+  window.DM_RK_TIERS.forEach(function(t) { root.style.setProperty('--rk-' + t, cols[t]); });
+};
+window.dmApplyRankBodyClass = function() {
+  var st = window.dmGetRankStyle();
+  if (document.body) {
+    if (st === 'color' || st === 'all') document.body.classList.add('dm-rk-stripe-on');
+    else document.body.classList.remove('dm-rk-stripe-on');
+  }
+};
+window.dmScoreToTier = function(score) {
+  if (score >= 95) return 'SSS';
+  if (score >= 90) return 'SS';
+  if (score >= 82) return 'S';
+  if (score >= 72) return 'A';
+  if (score >= 60) return 'B';
+  if (score >= 45) return 'C';
+  if (score >= 30) return 'D';
+  return 'F';
+};
 window.dmCalcRank = function(x) {
   if (x && x._rank) return x._rank;
   var name = String((x && x.t) || '');
@@ -3531,27 +3663,179 @@ window.dmCalcRank = function(x) {
   var isFolder = (x && (x.m === 'folder' || cat === 'folder'));
   var sizePts = isFolder || sk >= 1 ? 10 : (sk > 0 ? 6 : 2);
   var score = Math.max(0, Math.min(100, statusPts + recPts + typePts + sizePts));
+  var tierLabel = window.dmScoreToTier(score);
+  var starsHalf = Math.round((score / 100) * 10) / 2;
   var tier = score >= 80 ? 'dm-rk-hi' : (score >= 55 ? 'dm-rk-mid' : 'dm-rk-lo');
-  var obj = { score: score, statusPts: statusPts, recPts: recPts, typePts: typePts, sizePts: sizePts, tier: tier };
+  var obj = { score: score, statusPts: statusPts, recPts: recPts, typePts: typePts, sizePts: sizePts, tier: tier, tierLabel: tierLabel, stars: starsHalf };
   if (x && typeof x === 'object') x._rank = obj;
   return obj;
 };
 window.dmRankScore = function(x) { return window.dmCalcRank(x).score; };
+window.dmRankTier = function(x) { return window.dmCalcRank(x).tierLabel; };
+window.dmStarsSvg = function(stars, color) {
+  var c = color || '#f59e0b';
+  var out = '<span class="dm-rk-stars" aria-label="' + stars + ' out of 5 stars">';
+  for (var i = 1; i <= 5; i++) {
+    var gid = 'dmgs' + i + '_' + Math.round(stars * 10);
+    if (stars >= i) {
+      out += '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="' + c + '" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
+    } else if (stars >= i - 0.5) {
+      out += '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="' + gid + '"><stop offset="50%" stop-color="' + c + '"/><stop offset="50%" stop-color="rgba(148,163,184,0.28)"/></linearGradient></defs><path fill="url(#' + gid + ')" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
+    } else {
+      out += '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(148,163,184,0.28)" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>';
+    }
+  }
+  return out + '</span>';
+};
 window.dmRankBadge = function(x) {
   var r = window.dmCalcRank(x);
-  var tip = 'Rank ' + r.score + '/100 (Status ' + r.statusPts + ' + Recency ' + r.recPts + ' + Type ' + r.typePts + ' + Size ' + r.sizePts + ')';
-  return '<span class="dm-badge dm-rank-pill ' + r.tier + '" title="' + tip + '">Rank ' + r.score + '</span>';
+  var mode = window.dmGetRankStyle();
+  var cols = window.dmGetRankColors();
+  var col = cols[r.tierLabel] || '#38bdf8';
+  var tip = r.tierLabel + ' | ' + r.score + '/100 | ' + r.stars + ' stars | ' + r.score + '% (Status ' + r.statusPts + ' + Recency ' + r.recPts + ' + Type ' + r.typePts + ' + Size ' + r.sizePts + ')';
+  var st = 'style="color:' + col + ';border-color:' + col + '80;background:' + col + '24;"';
+  if (mode === 'score') return '<span class="dm-rk-tier-pill ' + r.tier + '" title="' + tip + '">' + r.score + '/100</span>';
+  if (mode === 'sss') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + r.tierLabel + '</span>';
+  if (mode === 'stars') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + window.dmStarsSvg(r.stars, col) + '</span>';
+  if (mode === 'pct') return '<span class="dm-rk-tier-pill ' + r.tier + '" title="' + tip + '">' + r.score + '%</span>';
+  if (mode === 'color') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + r.tierLabel + ' ' + r.score + '</span>';
+  return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + r.tierLabel + ' ' + r.score + '/100 ' + r.score + '% ' + window.dmStarsSvg(r.stars, col) + '</span>';
+};
+window.dmMatchesAllRankFilters = function(x) {
+  var r = window.dmCalcRank(x);
+  var tf = (document.getElementById('dm-rk-tier-filter') || {}).value || '';
+  if (tf && r.tierLabel !== tf) return false;
+  if (window._dmRkColorFilter && r.tierLabel !== window._dmRkColorFilter) return false;
+  var sf = (document.getElementById('dm-rk-star-filter') || {}).value || '';
+  if (sf === '5' && r.stars < 5) return false;
+  if (sf === '4.5' && r.stars < 4.5) return false;
+  if (sf === '4' && r.stars < 4) return false;
+  if (sf === '3.5' && r.stars < 3.5) return false;
+  if (sf === '3' && r.stars < 3) return false;
+  if (sf === 'lt3' && r.stars >= 3) return false;
+  var pf = (document.getElementById('dm-rk-pct-filter') || {}).value || '';
+  if (pf === '95' && r.score < 95) return false;
+  if (pf === '90' && r.score < 90) return false;
+  if (pf === '80' && r.score < 80) return false;
+  if (pf === '70' && r.score < 70) return false;
+  if (pf === '50' && r.score < 50) return false;
+  if (pf === 'lt50' && r.score >= 50) return false;
+  var scf = (document.getElementById('dm-rk-score-filter') || {}).value || '';
+  if (scf) {
+    var parts = scf.split('-');
+    var lo = Number(parts[0]), hi = Number(parts[1]);
+    if (r.score < lo || r.score > hi) return false;
+  }
+  return true;
+};
+window.dmMatchesTier = window.dmMatchesAllRankFilters;
+window.dmRefreshAllRanks = function() {
+  window.dmApplyRankColors();
+  window.dmApplyRankBodyClass();
+  window._dmHtmlReset = true; window._dmDocReset = true; window._dmAllReset = true; window._dmTrashReset = true;
+  try { if (typeof dmRenderHtmls === 'function') dmRenderHtmls(); } catch (e) {}
+  try { if (typeof dmRenderDocs === 'function') dmRenderDocs(); } catch (e) {}
+  try { if (typeof dmRenderAll === 'function') dmRenderAll(); } catch (e) {}
+  try { if (typeof dmRenderTrash === 'function') dmRenderTrash(); } catch (e) {}
+  try { if (typeof window.dmRefreshCatalog === 'function') window.dmRefreshCatalog(); } catch (e) {}
+  try { if (typeof window.dmRefreshUpdated === 'function') window.dmRefreshUpdated(); } catch (e) {}
 };
 if (typeof dmItems !== 'undefined' && Array.isArray(dmItems)) {
   dmItems.forEach(function(it) { window.dmCalcRank(it); });
 }
+window.dmApplyRankColors();
+window.dmApplyRankBodyClass();
+(function initDmRankControls() {
+  var styleSel = document.getElementById('dm-rk-style-sel');
+  if (styleSel) {
+    styleSel.value = window.dmGetRankStyle();
+    styleSel.addEventListener('change', function() {
+      window.dmSetRankStyle(styleSel.value);
+      window.dmRefreshAllRanks();
+    });
+  }
+  ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', function() { window.dmRefreshAllRanks(); });
+  });
+  var swWrap = document.getElementById('dm-rk-swatch-filter');
+  function buildSwatches() {
+    if (!swWrap) return;
+    var cols = window.dmGetRankColors();
+    swWrap.innerHTML = '';
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'dm-rk-swatch-btn' + (!window._dmRkColorFilter ? ' is-active' : '');
+    allBtn.textContent = 'All Colors';
+    allBtn.onclick = function() { window._dmRkColorFilter = ''; buildSwatches(); window.dmRefreshAllRanks(); };
+    swWrap.appendChild(allBtn);
+    window.DM_RK_TIERS.forEach(function(t) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dm-rk-swatch-btn' + (window._dmRkColorFilter === t ? ' is-active' : '');
+      btn.innerHTML = '<span class="dm-rk-dot" style="background:' + cols[t] + '"></span>' + t;
+      btn.onclick = function() {
+        window._dmRkColorFilter = (window._dmRkColorFilter === t) ? '' : t;
+        buildSwatches();
+        window.dmRefreshAllRanks();
+      };
+      swWrap.appendChild(btn);
+    });
+  }
+  var grid = document.getElementById('dm-rk-color-grid');
+  function buildPickers() {
+    if (!grid) return;
+    var cols = window.dmGetRankColors();
+    grid.innerHTML = '';
+    window.DM_RK_TIERS.forEach(function(t) {
+      var cell = document.createElement('label');
+      cell.className = 'dm-rk-color-cell';
+      var sp = document.createElement('span');
+      sp.textContent = t;
+      sp.style.color = cols[t];
+      var inp = document.createElement('input');
+      inp.type = 'color';
+      inp.value = cols[t];
+      inp.setAttribute('aria-label', 'Color for tier ' + t);
+      inp.addEventListener('input', function() {
+        var cur = window.dmGetRankColors();
+        cur[t] = inp.value;
+        sp.style.color = inp.value;
+        try { localStorage.setItem('dm_rank_colors_v1', JSON.stringify(cur)); } catch (e) {}
+        buildSwatches();
+        window.dmRefreshAllRanks();
+      });
+      cell.appendChild(sp);
+      cell.appendChild(inp);
+      grid.appendChild(cell);
+    });
+  }
+  buildSwatches();
+  buildPickers();
+  var rstFilters = document.getElementById('dm-rk-reset-filters');
+  if (rstFilters) rstFilters.addEventListener('click', function() {
+    ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.value = '';
+    });
+    window._dmRkColorFilter = '';
+    buildSwatches();
+    window.dmRefreshAllRanks();
+  });
+  var rstCols = document.getElementById('dm-rk-reset-colors');
+  if (rstCols) rstCols.addEventListener('click', function() {
+    try { localStorage.removeItem('dm_rank_colors_v1'); } catch (e) {}
+    buildPickers();
+    buildSwatches();
+    window.dmRefreshAllRanks();
+  });
+})();
 function dmRowCard(x, extraBadge) {
   const isFolder = x.m === 'folder';
   const pct = isFolder ? 0 : Math.max(1.5, Math.min(100, (x.sk / dmMaxKb) * 100));
   const barCol = x.tr ? 'linear-gradient(90deg,#e11d48,#fb7185)' : (x.isHtml ? 'linear-gradient(90deg,#06b6d4,#22d3ee)' : 'linear-gradient(90deg,#6366f1,#818cf8)');
   const stBadge = x.tr ? '<span class="dm-badge dm-b-trash">Master Trash</span>' : '<span class="dm-badge dm-b-act">Active</span>';
   const miniBar = isFolder ? '' : `<div class="dm-mini-track"><div class="dm-mini-fill" style="width:${pct.toFixed(1)}%;background:${barCol}"></div></div>`;
-  return `<div class="dm-row-card dm-rc-v2">
+  return `<div class="dm-row-card dm-rc-v2" data-rk-tier="${window.dmRankTier(x)}">
     <a class="dm-row-title dm-rt-full" href="${dmEsc(x.v)}" target="_blank" rel="noopener">${dmEsc(x.t)}</a>
     <div class="dm-rc-meta-row">
       <div class="dm-rc-meta-left">${dmIcon(x)}${window.dmRankBadge(x)}${extraBadge ? extraBadge : ''}${stBadge}<span class="dm-row-sz dm-rsz-compact">${isFolder ? 'Folder' : dmEsc(x.sz)}</span></div>
@@ -3727,6 +4011,7 @@ function dmRenderHtmls() {
     if (own === 'other' && (x.o === 'Agent 1' || x.o === 'Agent 2')) return false;
     if (own && own !== 'other' && x.o !== own) return false;
     if (st !== '' && String(x.tr) !== st) return false;
+    if (window.dmMatchesAllRankFilters && !window.dmMatchesAllRankFilters(x)) return false;
     return true;
   });
   list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
@@ -3803,6 +4088,7 @@ function dmRenderDocs() {
     if (own === 'other' && (x.o === 'Agent 1' || x.o === 'Agent 2')) return false;
     if (own && own !== 'other' && x.o !== own) return false;
     if (st !== '' && String(x.tr) !== st) return false;
+    if (window.dmMatchesAllRankFilters && !window.dmMatchesAllRankFilters(x)) return false;
     return true;
   });
   list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'd_asc' ? (a.docLbl.localeCompare(b.docLbl) || a.t.localeCompare(b.t)) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
@@ -3836,6 +4122,7 @@ function dmRenderAll() {
     if (own === 'other' && (x.o === 'Agent 1' || x.o === 'Agent 2')) return false;
     if (own && own !== 'other' && x.o !== own) return false;
     if (st !== '' && String(x.tr) !== st) return false;
+    if (window.dmMatchesAllRankFilters && !window.dmMatchesAllRankFilters(x)) return false;
     return true;
   });
   list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'c_asc' ? (a.cat.localeCompare(b.cat) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
@@ -3861,7 +4148,7 @@ const trashAll = dmItems.filter(x => x.tr === 1).sort((a, b) => b.sk - a.sk);
 function dmRenderTrash() {
   const q = document.getElementById('dm-trash-search').value.trim().toLowerCase();
   const tSort = (document.getElementById('dm-trash-sort') || {}).value || 'u_desc';
-  let list = trashAll.filter(x => !q || x.t.toLowerCase().includes(q) || x.path.toLowerCase().includes(q));
+  let list = trashAll.filter(x => (!q || x.t.toLowerCase().includes(q) || x.path.toLowerCase().includes(q)) && (!window.dmMatchesAllRankFilters || window.dmMatchesAllRankFilters(x)));
   list.sort((a, b) => tSort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : tSort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : tSort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : tSort === 's_desc' ? b.sk - a.sk : tSort === 't_asc' ? a.t.localeCompare(b.t) : b.u.localeCompare(a.u));
   const _tp = window.dmTrashPg || (window.dmTrashPg = window.dmMakePager('trash', 50));
   if (window._dmTrashReset) { _tp.page = 1; window._dmTrashReset = false; }
@@ -4133,6 +4420,7 @@ dmRenderTrash();
       months.forEach(function(m) { var o = document.createElement('option'); o.value = m; o.textContent = m + ' (' + monthsMap[m] + ')'; monthSel.appendChild(o); });
     }
     var updToken = 0, renderedOnce = false;
+    window.dmRefreshUpdated = function() { if (typeof renderUpdatedHtmls === 'function') renderUpdatedHtmls(); };
     function renderUpdatedHtmls() {
       updToken++; var myToken = updToken;
       var mo = monthSel ? monthSel.value : '', ow = ownerSel ? ownerSel.value : '', st = statusSel ? statusSel.value : '', so = sortSel ? sortSel.value : 'newest';
@@ -4140,6 +4428,7 @@ dmRenderTrash();
         if (mo && String(x.d || '').slice(0, 7) !== mo) return false;
         if (ow && (x.o || '') !== ow) return false;
         if (st !== '' && String(x.tr) !== st) return false;
+        if (window.dmMatchesAllRankFilters && !window.dmMatchesAllRankFilters(x)) return false;
         return true;
       });
       out.sort(function(a, b) {
@@ -4155,7 +4444,7 @@ dmRenderTrash();
       streamList(listEl, countEl, allBtn, out, {
         token: myToken, resetPage: true, checkToken: function(){return updToken;}, label: 'HTMLs',
         makeEl: function(x) {
-          var a = document.createElement('a'); a.className = 'dm-upd-card'; a.href = safeUrl(); a.target = '_blank'; a.rel = 'noopener noreferrer';
+          var a = document.createElement('a'); a.className = 'dm-upd-card'; if (window.dmRankTier) a.setAttribute('data-rk-tier', window.dmRankTier(x)); a.href = safeUrl(); a.target = '_blank'; a.rel = 'noopener noreferrer';
           var stBadge = x.tr === 1 ? '<span class="dm-badge dm-b-tr">Master Trash</span>' : '<span class="dm-badge dm-b-act">' + esc(sanitizeLabel(x.o || 'Agent')) + '</span>';
           a.innerHTML = '<div class="dm-upd-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-upd-meta">' + (window.dmRankBadge ? window.dmRankBadge(x) : '') + '<span>' + esc(x.sz || fmtKb(x.sk)) + '</span><span>' + esc(x.u || x.d || '') + ' PT</span>' + stBadge + '</div>';
           return a;
@@ -4189,7 +4478,7 @@ dmRenderTrash();
         <circle cx="24" cy="24" r="4.5" fill="#818cf8"/>
       </svg>
     </div>
-    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.89 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
+    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.91 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
     <p class="dm-splash-sub">Google Drive Visual Index | Snapshot: 2027-01-01 PT | One-tap access on iPhone and desktop.</p>
     <div class="dm-splash-stats">
       <span class="dm-splash-pill">3754 Indexed</span>
@@ -4825,7 +5114,7 @@ dmRenderTrash();
     }
     function makeCard(x) {
       var card = document.createElement('div');
-      card.className = 'dm-cat-card';
+      card.className = 'dm-cat-card'; if (window.dmRankTier) card.setAttribute('data-rk-tier', window.dmRankTier(x));
       var name = String(x.t || 'Untitled');
       var sz = (Number(x.sk) > 0) ? fmtKb(x.sk) : (x.sz || '0.00 KB');
       var dt = x.u || x.d || '';
