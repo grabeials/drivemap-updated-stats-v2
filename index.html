@@ -2741,6 +2741,28 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
   background:transparent !important;
 }
 #dm-si-body #dm-tab-info .dm-kpis{margin-top:0;}
+/* Remove standalone Links bar row & leftover 58px top gap above DriveMap hero */
+.unified-links-wrap{display:none !important;}
+.dm-hero-top-wrap{padding-top:10px !important;}
+#dm-mb-settings{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  touch-action:manipulation;
+}
+.dm-sl-group{margin-bottom:14px;}
+.dm-sl-group:last-child{margin-bottom:0;}
+.dm-sl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.dm-sl-link{
+  min-height:44px;padding:8px 11px;border-radius:11px;
+  border:1px solid rgba(148,163,184,0.22);background:rgba(30,41,59,0.78);
+  color:#e2e8f0;font-size:0.8rem;font-weight:700;text-decoration:none;
+  display:flex;align-items:center;gap:7px;min-width:0;
+  touch-action:manipulation;
+}
+.dm-sl-link:hover,.dm-sl-link:active{border-color:#38bdf8;background:rgba(14,116,144,0.34);color:#e0f2fe;}
+.dm-sl-ico{flex:0 0 auto;font-size:0.95rem;line-height:1;}
+.dm-sl-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 /* Keep existing rank-controls nicely arranged inside Filters sheet */
 #dm-sheet-filters .dm-rank-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 8px!important;}
 #dm-sheet-filters .dm-rank-controls .dm-dd-sel{width:100%;min-height:42px;font-size:0.78rem;}
@@ -3077,6 +3099,13 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
       <span class="dm-ss-toggle-pill" id="dm-ss-autoscroll-pill">ON</span>
     </button>
   </div>
+  <div class="dm-sheet-sec" id="dm-ss-links-slot">
+    <div class="dm-sheet-sec-lbl">Links</div>
+    <button type="button" class="dm-sheet-nav-btn dm-sheet-info-btn" id="dm-ss-open-links" aria-controls="dm-sheet-links">
+      <span>Open Links</span>
+      <span class="dm-sheet-cnt">Hold Gear &bull; Quick Access</span>
+    </button>
+  </div>
   <div class="dm-sheet-sec" id="dm-ss-styles-slot">
     <div class="dm-sheet-sec-lbl">11 Ranking Styles (multi-select)</div>
   </div>
@@ -3093,6 +3122,14 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
   <div class="dm-sheet-sec" id="dm-ss-formula-slot">
     <div class="dm-sheet-sec-lbl">0-100 Formula</div>
   </div>
+</div>
+
+<div class="dm-sheet" id="dm-sheet-links" role="dialog" aria-modal="true" aria-label="Links">
+  <div class="dm-sheet-head">
+    <h2 class="dm-sheet-title">Links</h2>
+    <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Links">&times;</button>
+  </div>
+  <div id="dm-sl-body"></div>
 </div>
 
 <!-- UNIFIED_LINKS_BAR -->
@@ -6487,6 +6524,7 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     filters: document.getElementById('dm-sheet-filters'),
     menu: document.getElementById('dm-sheet-menu'),
     info: document.getElementById('dm-sheet-info'),
+    links: document.getElementById('dm-sheet-links'),
     settings: document.getElementById('dm-sheet-settings')
   };
   var btns = {
@@ -6542,6 +6580,8 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
       infoBody.appendChild(infoPanel);
     }
 
+    buildLinksSheet();
+
     var hTabInit = document.querySelector('button.dm-tab[data-tab="dm-tab-htmls"]');
     var curActive = document.querySelector('.dm-panel.is-active:not(#dm-tab-info), .dm-panel.active:not(#dm-tab-info)');
     if (hTabInit && (!curActive || curActive.id === 'dm-tab-htmls')) {
@@ -6549,6 +6589,58 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     }
 
     updateFilterCount();
+  }
+
+  function buildLinksSheet() {
+    var body = document.getElementById('dm-sl-body');
+    var src = document.getElementById('ulbDrawer');
+    if (!body || !src) return;
+    body.innerHTML = '';
+
+    var groups = [
+      { label: 'Gemini Quick', sel: '#ulbQuickBox a[href]' },
+      { label: 'Notion', sel: '#ulbPanelNotion a[href]' },
+      { label: 'GitHub', sel: '#ulbPanelGithub a[href]' },
+      { label: 'Drive', sel: '#ulbPanelDrive a[href]' }
+    ];
+    groups.forEach(function(g) {
+      var nodes = src.querySelectorAll(g.sel);
+      if (!nodes || !nodes.length) return;
+      var sec = document.createElement('div');
+      sec.className = 'dm-sl-group';
+      var lbl = document.createElement('div');
+      lbl.className = 'dm-sheet-sec-lbl';
+      lbl.textContent = g.label;
+      sec.appendChild(lbl);
+      var grid = document.createElement('div');
+      grid.className = 'dm-sl-list';
+      nodes.forEach(function(a) {
+        var href = a.getAttribute('href') || '';
+        if (!href) return;
+        var item = document.createElement('a');
+        item.className = 'dm-sl-link';
+        item.href = href;
+        if (a.getAttribute('target')) item.target = a.getAttribute('target');
+        item.rel = 'noopener noreferrer';
+        var icoEl = a.querySelector('.ulb-ico');
+        var txtEl = a.querySelector('.ulb-label-text');
+        var titleAttr = a.getAttribute('title') || '';
+        if (icoEl) {
+          var ic = document.createElement('span');
+          ic.className = 'dm-sl-ico';
+          ic.textContent = icoEl.textContent;
+          item.appendChild(ic);
+        }
+        var tx = document.createElement('span');
+        tx.className = 'dm-sl-txt';
+        tx.textContent = (txtEl ? txtEl.textContent : (a.textContent || titleAttr)).replace(/\s+/g, ' ').trim();
+        if (titleAttr) item.title = titleAttr;
+        item.appendChild(tx);
+        grid.appendChild(item);
+      });
+      sec.appendChild(grid);
+      body.appendChild(sec);
+    });
   }
 
   function buildMenuTabs() {
@@ -6638,7 +6730,55 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
 
   if (btns.filters) btns.filters.addEventListener('click', function() { openSheet('filters'); });
   if (btns.menu) btns.menu.addEventListener('click', function() { openSheet('menu'); });
-  if (btns.settings) btns.settings.addEventListener('click', function() { openSheet('settings'); });
+  if (btns.settings) {
+    var _spTimer = null;
+    var _spLongFired = false;
+    var _spStartX = 0;
+    var _spStartY = 0;
+    var cancelSp = function() {
+      if (_spTimer) { clearTimeout(_spTimer); _spTimer = null; }
+    };
+    var startSp = function(e) {
+      cancelSp();
+      _spLongFired = false;
+      var pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+      _spStartX = pt.clientX || 0;
+      _spStartY = pt.clientY || 0;
+      _spTimer = setTimeout(function() {
+        _spTimer = null;
+        _spLongFired = true;
+        try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+        buildLinksSheet();
+        openSheet('links');
+      }, 450);
+    };
+    var moveSp = function(e) {
+      if (!_spTimer) return;
+      var pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+      if (Math.abs((pt.clientX || 0) - _spStartX) > 10 || Math.abs((pt.clientY || 0) - _spStartY) > 10) {
+        cancelSp();
+      }
+    };
+    btns.settings.addEventListener('pointerdown', startSp);
+    btns.settings.addEventListener('pointermove', moveSp);
+    btns.settings.addEventListener('pointerup', cancelSp);
+    btns.settings.addEventListener('pointercancel', cancelSp);
+    btns.settings.addEventListener('pointerleave', cancelSp);
+    btns.settings.addEventListener('touchstart', startSp, { passive: true });
+    btns.settings.addEventListener('touchmove', moveSp, { passive: true });
+    btns.settings.addEventListener('touchend', cancelSp);
+    btns.settings.addEventListener('touchcancel', cancelSp);
+    btns.settings.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    btns.settings.addEventListener('click', function(e) {
+      if (_spLongFired) {
+        _spLongFired = false;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      openSheet('settings');
+    });
+  }
   if (backdrop) backdrop.addEventListener('click', closeAllSheets);
   document.addEventListener('click', function(e) {
     if (e.target && e.target.closest && e.target.closest('[data-sheet-close]')) closeAllSheets();
@@ -6685,6 +6825,11 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
   if (qRst) qRst.onclick = function() { var b = document.getElementById('dm-rk-reset-filters'); if (b) b.click(); closeAllSheets(); updateFilterCount(); };
   var oCl = document.getElementById('dm-ss-open-cleanup');
   if (oCl) oCl.onclick = function() { var t = document.querySelector('button.dm-tab[data-tab="dm-tab-cleanup"]'); if (t) t.click(); closeAllSheets(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  var openLinksBtn = document.getElementById('dm-ss-open-links');
+  if (openLinksBtn) openLinksBtn.onclick = function() {
+    buildLinksSheet();
+    openSheet('links');
+  };
   var openInfoBtn = document.getElementById('dm-sm-open-info');
   if (openInfoBtn) openInfoBtn.onclick = function() {
     openSheet('info');
