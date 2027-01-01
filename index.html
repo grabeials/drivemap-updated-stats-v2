@@ -2540,8 +2540,8 @@ body.dm-no-anim .dm-dna-card.is-active::after {
 
 /* 5-Mode Ranking System + 5 Working Rank Filters */
 :root{
-  --rk-SSS:#f59e0b; --rk-SS:#fb7185; --rk-S:#a78bfa; --rk-A:#38bdf8;
-  --rk-B:#34d399; --rk-C:#facc15; --rk-D:#fb923c; --rk-F:#ef4444;
+  --rk-SSS:#f5c542; --rk-SS:#22d3ee; --rk-S:#a78bfa; --rk-A:#34d399;
+  --rk-B:#60a5fa; --rk-C:#fbbf24; --rk-D:#fb923c; --rk-F:#f87171;
 }
 .dm-rank-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px;}
 .dm-rank-controls .dm-dd-sel{min-height:40px;font-size:0.78rem;flex:1 1 135px;}
@@ -3160,12 +3160,12 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
     </div>
     <div class="dm-rk-swatches" id="dm-rk-swatch-filter" aria-label="Filter by tier color swatches"></div>
     <div class="dm-rank-legend-grid">
-      <div class="dm-rank-legend-item"><strong>Status (up to 35 pts)</strong>Active (35) &gt; Archived/Backup/Skeleton (18) &gt; Duplicate (12) &gt; Trash (0)</div>
-      <div class="dm-rank-legend-item"><strong>Recency (up to 30 pts)</strong>Smooth exponential decay from 2027-01-01 (30 pts) down for older dates</div>
-      <div class="dm-rank-legend-item"><strong>File Usefulness / Type (up to 25 pts)</strong>Core HTML hubs/apps &amp; Master Docs/Sheets (25) &gt; standard Docs/Sheets/MD/CSV (18) &gt; copies/stubs/other (10)</div>
-      <div class="dm-rank-legend-item"><strong>Size Health (up to 10 pts)</strong>Non-empty valid files/folders (10) &gt; tiny &lt;1 KB (6) &gt; empty 0-byte stubs (2)</div>
+      <div class="dm-rank-legend-item"><strong>Status &amp; Source Quality (0-35 pts)</strong>Active canonical (35) | Secondary/Archived/Backup/Skeleton (18) | Duplicate (12) | Trash (0)</div>
+      <div class="dm-rank-legend-item"><strong>Recency / Freshness (0-25 pts)</strong>2027-01-01 (25) | 2026-12-28 to 2026-12-31 (22) | earlier Dec 2026 (18) | older/undated (10)</div>
+      <div class="dm-rank-legend-item"><strong>Core Relevance / Usefulness (0-25 pts)</strong>Core hubs/apps, Master Docs/Sheets, Rules, Queues, Standing Specs, Prompts, Workflows (25) | standard lists/Docs/Sheets/MD/CSV (18) | misc logs/stubs/other (10)</div>
+      <div class="dm-rank-legend-item"><strong>Completeness / Health (0-15 pts)</strong>Complete/non-empty verified item (15) | partial/preview/summary (9) | tiny/empty/0-byte stub (3)</div>
     </div>
-    <div style="margin-top:7px;font-size:0.72rem;color:#94a3b8;">Tier thresholds: SSS 95-100 | SS 90-94 | S 82-89 | A 72-81 | B 60-71 | C 45-59 | D 30-44 | F 0-29.</div>
+    <div style="margin-top:7px;font-size:0.72rem;color:#94a3b8;">Shared canonical tiers (DriveMap v2 + ListHub 1): SSS 95-100 (5.0) | SS 90-94 (4.5) | S 82-89 (4.0) | A 72-81 (3.5) | B 60-71 (3.0) | C 45-59 (2.5) | D 30-44 (2.0) | F 0-29 (1.0).</div>
     <details class="dm-rk-colors-det" id="dm-rk-colors-det">
       <summary><span>Customize Tier Colors (saved locally)</span><span style="font-size:0.7rem;color:#38bdf8;">Pick</span></summary>
       <div class="dm-rk-color-grid" id="dm-rk-color-grid"></div>
@@ -3585,8 +3585,8 @@ function dmIcon(x) {
 // Deterministic 0-100 Recommended Ranking System + 5 Display Modes + 5 Working Filters
 window.DM_RK_TIERS = ['SSS','SS','S','A','B','C','D','F'];
 window.DM_RK_DEFAULT_COLORS = {
-  SSS:'#f59e0b', SS:'#fb7185', S:'#a78bfa', A:'#38bdf8',
-  B:'#34d399', C:'#facc15', D:'#fb923c', F:'#ef4444'
+  SSS:'#f5c542', SS:'#22d3ee', S:'#a78bfa', A:'#34d399',
+  B:'#60a5fa', C:'#fbbf24', D:'#fb923c', F:'#f87171'
 };
 window._dmRkColorFilter = '';
 window.dmGetRankStyle = function() {
@@ -3630,43 +3630,57 @@ window.dmScoreToTier = function(score) {
   if (score >= 30) return 'D';
   return 'F';
 };
+window.dmTierToStars = function(tier) {
+  var map = { SSS:5.0, SS:4.5, S:4.0, A:3.5, B:3.0, C:2.5, D:2.0, F:1.0 };
+  return map[tier] !== undefined ? map[tier] : 1.0;
+};
 window.dmCalcRank = function(x) {
   if (x && x._rank) return x._rank;
   var name = String((x && x.t) || '');
   var path = String((x && x.path) || (x && x.pTitle) || '');
   var comb = (name + ' ' + path).toLowerCase();
   var cat = String((x && x.cat) || (x && x.m) || '').toLowerCase();
+  // Status & Source Quality (0-35 pts)
   var statusPts = 35;
   if (x && (x.tr === 1 || x.tr === '1' || /master trash/.test(path.toLowerCase()))) {
     statusPts = 0;
   } else if (/\b(dup|duplicate|copy)\b|\(\d+\)/.test(name.toLowerCase())) {
     statusPts = 12;
-  } else if (/\b(archive|archived|backup|bak|skeleton|stub|old|retired|legacy|vault)\b|do not touch/.test(comb)) {
+  } else if (/\b(secondary|archive|archived|backup|bak|skeleton|stub|old|retired|legacy|vault)\b|do not touch/.test(comb)) {
     statusPts = 18;
   }
-  var anchorMs = Date.UTC(2027, 0, 1);
+  // Recency / Freshness (0-25 pts)
   var ds = String((x && x.d) || (x && x.u) || '').slice(0, 10);
-  var m = ds.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  var recPts = 0;
-  if (m) {
-    var itemMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    var daysAgo = Math.max(0, (anchorMs - itemMs) / 86400000);
-    recPts = Math.max(0, Math.round(30 * Math.exp(-daysAgo / 180)));
-  }
+  var recPts = 10;
+  if (ds >= '2027-01-01') recPts = 25;
+  else if (ds >= '2026-12-28' && ds <= '2026-12-31') recPts = 22;
+  else if (ds >= '2026-12-01' && ds <= '2026-12-27') recPts = 18;
+  // Core Relevance / Usefulness (0-25 pts)
   var typePts = 10;
-  if ((x && x.isHtml === 1) || /\b(master|hub|drivemap|bridge|tracker|index|dashboard|control|canonical|live)\b/.test(name.toLowerCase()) || cat.indexOf('sheet') !== -1) {
+  if (
+    (x && x.isHtml === 1) ||
+    /\b(master|hub|drivemap|listhub|bridge|tracker|index|dashboard|control|canonical|live|rule|rules|queue|queues|spec|specs|standing|prompt|prompts|workflow|workflows)\b/.test(name.toLowerCase())
+  ) {
     typePts = 25;
-  } else if ((x && x.isDoc === 1) || /doc|sheet|markdown|\bmd\b|csv|pdf/.test(cat)) {
+  } else if ((x && x.isDoc === 1) || /\b(list|lists|doc|docs|sheet|sheets|markdown|md|csv|pdf)\b/.test(cat) || /\b(list|sheet|doc)\b/.test(name.toLowerCase())) {
     typePts = 18;
   }
+  // Completeness / Health (0-15 pts)
   var sk = Number((x && x.sk) || 0);
   var isFolder = (x && (x.m === 'folder' || cat === 'folder'));
-  var sizePts = isFolder || sk >= 1 ? 10 : (sk > 0 ? 6 : 2);
+  var sizePts = 3;
+  if (/\b(partial|preview|summary|snippet)\b/.test(name.toLowerCase())) {
+    sizePts = 9;
+  } else if (isFolder || sk >= 1) {
+    sizePts = 15;
+  } else if (sk > 0) {
+    sizePts = 9;
+  }
   var score = Math.max(0, Math.min(100, statusPts + recPts + typePts + sizePts));
   var tierLabel = window.dmScoreToTier(score);
-  var starsHalf = Math.round((score / 100) * 10) / 2;
+  var stars = window.dmTierToStars(tierLabel);
   var tier = score >= 80 ? 'dm-rk-hi' : (score >= 55 ? 'dm-rk-mid' : 'dm-rk-lo');
-  var obj = { score: score, statusPts: statusPts, recPts: recPts, typePts: typePts, sizePts: sizePts, tier: tier, tierLabel: tierLabel, stars: starsHalf };
+  var obj = { score: score, statusPts: statusPts, recPts: recPts, typePts: typePts, sizePts: sizePts, tier: tier, tierLabel: tierLabel, stars: stars };
   if (x && typeof x === 'object') x._rank = obj;
   return obj;
 };
