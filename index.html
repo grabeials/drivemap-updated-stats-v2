@@ -2716,6 +2716,31 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 }
 .dm-sheet-nav-btn.is-active{border-color:#38bdf8;background:rgba(14,116,144,0.32);color:#e0f2fe;}
 .dm-sheet-cnt{font-size:0.7rem;color:#94a3b8;font-weight:700;}
+/* Second Main Menu: Info section inside Menu drawer + dedicated Info sheet */
+.dm-sheet-info-sec{
+  border-top:1px solid rgba(56,189,248,0.28);
+  padding-top:14px;
+  margin-top:6px;
+}
+.dm-sheet-sec-lbl-info{color:#67e8f9;}
+.dm-sheet-info-btn{
+  width:100%;
+  border-color:rgba(56,189,248,0.42);
+  background:linear-gradient(135deg,rgba(14,116,144,0.34),rgba(30,41,59,0.88));
+  color:#e0f2fe;
+}
+.dm-sheet-info-btn:hover,.dm-sheet-info-btn:active{
+  border-color:#38bdf8;
+  background:linear-gradient(135deg,rgba(14,116,144,0.48),rgba(30,41,59,0.95));
+}
+#dm-si-body #dm-tab-info{
+  display:block !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:none !important;
+  background:transparent !important;
+}
+#dm-si-body #dm-tab-info .dm-kpis{margin-top:0;}
 /* Keep existing rank-controls nicely arranged inside Filters sheet */
 #dm-sheet-filters .dm-rank-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 8px!important;}
 #dm-sheet-filters .dm-rank-controls .dm-dd-sel{width:100%;min-height:42px;font-size:0.78rem;}
@@ -3009,8 +3034,15 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
     <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Menu">&times;</button>
   </div>
   <div class="dm-sheet-sec">
-    <div class="dm-sheet-sec-lbl">Tabs</div>
+    <div class="dm-sheet-sec-lbl">Main Menu</div>
     <div class="dm-sheet-grid2" id="dm-sm-tabs"></div>
+  </div>
+  <div class="dm-sheet-sec dm-sheet-info-sec" id="dm-sm-info-sec">
+    <div class="dm-sheet-sec-lbl dm-sheet-sec-lbl-info">Info</div>
+    <button type="button" class="dm-sheet-nav-btn dm-sheet-info-btn" id="dm-sm-open-info" aria-controls="dm-sheet-info">
+      <span>Open Info</span>
+      <span class="dm-sheet-cnt">Stats &bull; Key &bull; 100 Options</span>
+    </button>
   </div>
   <div class="dm-sheet-sec">
     <div class="dm-sheet-sec-lbl">Quick Actions</div>
@@ -3023,6 +3055,14 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
       <button type="button" class="dm-sheet-nav-btn" id="dm-sm-q-rst">Reset All Filters</button>
     </div>
   </div>
+</div>
+
+<div class="dm-sheet" id="dm-sheet-info" role="dialog" aria-modal="true" aria-label="Info">
+  <div class="dm-sheet-head">
+    <h2 class="dm-sheet-title">Info</h2>
+    <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Info">&times;</button>
+  </div>
+  <div id="dm-si-body"></div>
 </div>
 
 <div class="dm-sheet" id="dm-sheet-settings" role="dialog" aria-modal="true" aria-label="Settings">
@@ -3520,13 +3560,12 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
 <header class="dm-header">
   <div class="dm-header-inner">
     <button type="button" id="dm-tabs-toggle" class="dm-tabs-toggle" aria-expanded="false" aria-controls="dm-tabs-drawer" onclick="window.toggleDmTabs && window.toggleDmTabs()">
-      <span class="dm-tabs-toggle-left"><span class="dm-tabs-toggle-kicker">Tabs</span><span id="dm-tabs-active-lbl" class="dm-tabs-active-lbl">1. Info</span></span>
+      <span class="dm-tabs-toggle-left"><span class="dm-tabs-toggle-kicker">Tabs</span><span id="dm-tabs-active-lbl" class="dm-tabs-active-lbl">2. HTMLs</span></span>
       <span class="dm-tabs-chev" aria-hidden="true">&#9662;</span>
     </button>
     <div id="dm-tabs-drawer" class="dm-tabs-drawer" aria-hidden="true"><div class="dm-drawer-inner">
       <nav class="dm-tabs" role="tablist" aria-label="DriveMap Views">
-      <button class="dm-tab" data-tab="dm-tab-htmls" role="tab" aria-selected="false">1. HTMLs <span class="dm-tcnt">1108</span></button>
-      <button class="dm-tab active" data-tab="dm-tab-info" role="tab" aria-selected="true">2. Info</button>
+      <button class="dm-tab active" data-tab="dm-tab-htmls" role="tab" aria-selected="true">2. HTMLs <span class="dm-tcnt">1108</span></button>
       <button class="dm-tab" data-tab="dm-tab-docs" role="tab" aria-selected="false">3. Documents <span class="dm-tcnt">1368</span></button>
       <button class="dm-tab" data-tab="dm-tab-stats" role="tab" aria-selected="false">4. Stats & Charts</button>
       <button class="dm-tab" data-tab="dm-tab-tree" role="tab" aria-selected="false">5. Folder Tree</button>
@@ -3798,7 +3837,7 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
   </section>
 
   <!-- TAB 2: HTMLs ONLY -->
-  <section id="dm-tab-htmls" class="dm-panel">
+  <section id="dm-tab-htmls" class="dm-panel active">
     <div class="dm-kpis">
       <div class="dm-kpi" style="--dm-kpi-bar:linear-gradient(90deg,#06b6d4,#22d3ee)"><div class="dm-kpi-lbl">Total HTML Files</div><div class="dm-kpi-val" style="color:var(--dm-cyan)">1108</div><div class="dm-kpi-sub">190.68 MB indexed</div></div>
       <div class="dm-kpi" style="--dm-kpi-bar:linear-gradient(90deg,#059669,#34d399)"><div class="dm-kpi-lbl">Active HTMLs</div><div class="dm-kpi-val" style="color:var(--dm-emerald)">925</div><div class="dm-kpi-sub">Outside Master Trash</div></div>
@@ -6447,6 +6486,7 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
   var sheets = {
     filters: document.getElementById('dm-sheet-filters'),
     menu: document.getElementById('dm-sheet-menu'),
+    info: document.getElementById('dm-sheet-info'),
     settings: document.getElementById('dm-sheet-settings')
   };
   var btns = {
@@ -6495,6 +6535,19 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     if (ssColors && colDet) ssColors.appendChild(colDet);
     if (ssFormula && fGrid) ssFormula.appendChild(fGrid);
 
+    var infoBody = document.getElementById('dm-si-body');
+    var infoPanel = document.getElementById('dm-tab-info');
+    if (infoBody && infoPanel && infoPanel.parentNode !== infoBody) {
+      infoPanel.classList.add('active');
+      infoBody.appendChild(infoPanel);
+    }
+
+    var hTabInit = document.querySelector('button.dm-tab[data-tab="dm-tab-htmls"]');
+    var curActive = document.querySelector('.dm-panel.is-active:not(#dm-tab-info), .dm-panel.active:not(#dm-tab-info)');
+    if (hTabInit && (!curActive || curActive.id === 'dm-tab-htmls')) {
+      setTimeout(function() { hTabInit.click(); }, 30);
+    }
+
     updateFilterCount();
   }
 
@@ -6505,7 +6558,7 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     var tabs = document.querySelectorAll('button.dm-tab[data-tab]');
     tabs.forEach(function(tab) {
       var target = tab.getAttribute('data-tab');
-      if (!target) return;
+      if (!target || target === 'dm-tab-info') return;
       var active = tab.classList.contains('is-active') || tab.getAttribute('aria-selected') === 'true';
       var b = document.createElement('button');
       b.type = 'button';
@@ -6632,11 +6685,21 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
   if (qRst) qRst.onclick = function() { var b = document.getElementById('dm-rk-reset-filters'); if (b) b.click(); closeAllSheets(); updateFilterCount(); };
   var oCl = document.getElementById('dm-ss-open-cleanup');
   if (oCl) oCl.onclick = function() { var t = document.querySelector('button.dm-tab[data-tab="dm-tab-cleanup"]'); if (t) t.click(); closeAllSheets(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  var openInfoBtn = document.getElementById('dm-sm-open-info');
+  if (openInfoBtn) openInfoBtn.onclick = function() {
+    openSheet('info');
+    if (sheets.info) sheets.info.scrollTop = 0;
+  };
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#dm-upd-open-catalog')) {
+      closeAllSheets();
+    }
+  });
   var o100 = document.getElementById('dm-ss-open-opt100');
   if (o100) o100.onclick = function() {
-    var t = document.querySelector('button.dm-tab[data-tab="dm-tab-info"]'); if (t) t.click();
-    var p = document.getElementById('dm-acc-opt100'); if (p) { p.open = true; setTimeout(function(){ p.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); }
-    closeAllSheets();
+    openSheet('info');
+    var p = document.getElementById('dm-acc-opt100');
+    if (p) { p.open = true; setTimeout(function(){ p.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); }
   };
 
   setTimeout(mountExistingControls, 90);
