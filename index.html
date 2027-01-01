@@ -2574,6 +2574,12 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 .dm-fav-filter-btn{min-height:38px;padding:5px 11px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);background:rgba(15,23,42,0.88);color:#e2e8f0;font-size:0.74rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
 .dm-fav-filter-btn svg{width:13px;height:13px;display:block;}
 .dm-fav-filter-btn.is-active{border-color:#f5c542;background:rgba(245,197,66,0.18);color:#f5c542;}
+
+.dm-rk-style-wrap{margin:6px 0 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.dm-rk-style-chip{min-height:34px;padding:4px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.82);color:#cbd5e1;font-size:0.72rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;touch-action:manipulation;}
+.dm-rk-style-chip.is-on{border-color:#38bdf8;background:rgba(56,189,248,0.18);color:#e0f2fe;box-shadow:0 0 0 1px rgba(56,189,248,0.45);}
+.dm-rk-style-qbtn{min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.34);background:rgba(30,41,59,0.92);color:#f8fafc;font-size:0.72rem;font-weight:700;cursor:pointer;}
+.dm-rk-multi-badges{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;}
 </style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
@@ -3116,21 +3122,9 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
   <details class="dm-rank-legend" id="dm-rank-legend" open>
   <summary><span>11 Ranking Modes, Filters &amp; Favorites (SSS / 5-Star / % / Color / Bounty / Pirate / Power / Priority / Grade / Heat / 0-100)</span><span style="font-size:0.72rem;color:#38bdf8;">Toggle</span></summary>
   <div class="dm-rank-legend-body">
+    <div class="dm-rk-style-wrap" id="dm-rk-style-chips" aria-label="Show multiple ranking styles at once"></div>
     <div class="dm-rank-controls">
-      <select id="dm-rk-style-sel" class="dm-dd-sel" aria-label="Rank display style">
-        <option value="all">Display: All Combined</option>
-        <option value="score">Display: 0-100 Score</option>
-        <option value="sss">Display: SSS Tier</option>
-        <option value="stars">Display: 5-Star</option>
-        <option value="pct">Display: % System</option>
-        <option value="color">Display: Color-Coded</option>
-        <option value="bounty">Display: Bounty (Berries)</option>
-        <option value="pirate">Display: Pirate Rank</option>
-        <option value="power">Display: Power Level</option>
-        <option value="priority">Display: Priority (Work)</option>
-        <option value="grade">Display: Letter Grade</option>
-        <option value="heat">Display: Heat Scale</option>
-      </select>
+      
       <select id="dm-rk-tier-filter" class="dm-dd-sel" aria-label="Filter by SSS Tier">
         <option value="">All Tiers</option>
         <option value="SSS">SSS (95-100)</option>
@@ -3658,14 +3652,36 @@ window.DM_RK_DEFAULT_COLORS = {
   B:'#60a5fa', C:'#fbbf24', D:'#fb923c', F:'#f87171'
 };
 window._dmRkColorFilter = '';
+window.DM_RK_STYLE_LIST = [
+  ['score','0-100'],['sss','SSS Tier'],['stars','5-Star'],['pct','%'],
+  ['color','Color'],['bounty','Bounty'],['pirate','Pirate Rank'],
+  ['power','Power Level'],['priority','Priority'],['grade','Letter Grade'],['heat','Heat Scale']
+];
+window.DM_RK_ALL_STYLE_KEYS = window.DM_RK_STYLE_LIST.map(function(p){ return p[0]; });
+window.dmGetRankStyles = function() {
+  try {
+    var raw = localStorage.getItem('dm_rank_styles_v2');
+    if (raw) {
+      var arr = JSON.parse(raw);
+      if (Array.isArray(arr) && arr.length) {
+        return arr.filter(function(k){ return window.DM_RK_ALL_STYLE_KEYS.indexOf(k) !== -1; });
+      }
+    }
+  } catch (e) {}
+  return ['sss','color'];
+};
+window.dmSetRankStyles = function(arr) {
+  var clean = (Array.isArray(arr) ? arr : []).filter(function(k){ return window.DM_RK_ALL_STYLE_KEYS.indexOf(k) !== -1; });
+  try { localStorage.setItem('dm_rank_styles_v2', JSON.stringify(clean)); } catch (e) {}
+  window.dmApplyRankBodyClass();
+};
 window.dmGetRankStyle = function() {
-  try { return localStorage.getItem('dm_rank_style_v1') || 'color'; } catch (e) { return 'color'; }
+  var s = window.dmGetRankStyles();
+  return s.length ? s[0] : 'color';
 };
 window.dmSetRankStyle = function(val) {
-  var allowed = ['score','sss','stars','pct','color','bounty','pirate','power','priority','grade','heat','all'];
-  if (allowed.indexOf(val) === -1) val = 'all';
-  try { localStorage.setItem('dm_rank_style_v1', val); } catch (e) {}
-  window.dmApplyRankBodyClass();
+  if (val === 'all') window.dmSetRankStyles(window.DM_RK_ALL_STYLE_KEYS.slice());
+  else window.dmSetRankStyles([val]);
 };
 window.dmGetRankColors = function() {
   var base = Object.assign({}, window.DM_RK_DEFAULT_COLORS);
@@ -3683,9 +3699,9 @@ window.dmApplyRankColors = function() {
   window.DM_RK_TIERS.forEach(function(t) { root.style.setProperty('--rk-' + t, cols[t]); });
 };
 window.dmApplyRankBodyClass = function() {
-  var st = window.dmGetRankStyle();
+  var styles = window.dmGetRankStyles();
   if (document.body) {
-    if (st === 'color' || st === 'all') document.body.classList.add('dm-rk-stripe-on');
+    if (styles.indexOf('color') !== -1) document.body.classList.add('dm-rk-stripe-on');
     else document.body.classList.remove('dm-rk-stripe-on');
   }
 };
@@ -3876,15 +3892,10 @@ window.dmStarsSvg = function(stars, color) {
 };
 window.dmRankBadge = function(x) {
   var r = window.dmCalcRank(x);
-  var mode = window.dmGetRankStyle();
+  var styles = window.dmGetRankStyles();
+  if (!styles.length) return '';
   var cols = window.dmGetRankColors();
   var col = cols[r.tierLabel] || '#38bdf8';
-  var tip = r.tierLabel + ' | ' + r.score + '/100 | ' + r.stars + ' stars | ' + r.score + '% (Status ' + r.statusPts + ' + Recency ' + r.recPts + ' + Type ' + r.typePts + ' + Size ' + r.sizePts + ')';
-  var st = 'style="color:' + col + ';border-color:' + col + '80;background:' + col + '24;"';
-  if (mode === 'score') return '<span class="dm-rk-tier-pill ' + r.tier + '" title="' + tip + '">' + r.score + '/100</span>';
-  if (mode === 'sss') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + r.tierLabel + '</span>';
-  if (mode === 'stars') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + tip + '">' + window.dmStarsSvg(r.stars, col) + '</span>';
-  if (mode === 'pct') return '<span class="dm-rk-tier-pill ' + r.tier + '" title="' + tip + '">' + r.score + '%</span>';
   var bm = window.dmCalcBountyM(r.score);
   var bTxt = window.dmFmtBounty(bm);
   var pirate = window.dmTierToPirate(r.tierLabel);
@@ -3892,15 +3903,27 @@ window.dmRankBadge = function(x) {
   var prio = window.dmScoreToPriority(r.score);
   var grade = window.dmTierToGrade(r.tierLabel);
   var heat = window.dmScoreToHeat(r.score);
-  var fullTip = tip + ' | ' + bTxt + ' | ' + pirate + ' | PWR ' + power + ' | ' + prio + ' | Grade ' + grade + ' | ' + heat;
-  if (mode === 'color') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + r.score + '</span>';
-  if (mode === 'bounty') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + bTxt + '</span>';
-  if (mode === 'pirate') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + pirate + '</span>';
-  if (mode === 'power') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">PWR ' + power + '</span>';
-  if (mode === 'priority') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + prio + '</span>';
-  if (mode === 'grade') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">Grade ' + grade + '</span>';
-  if (mode === 'heat') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + heat + '</span>';
-  return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + grade + ' ' + r.score + '/100 ' + r.score + '% ' + bTxt + ' ' + pirate + ' PWR ' + power + ' ' + prio + ' ' + heat + ' ' + window.dmStarsSvg(r.stars, col) + '</span>';
+  var fullTip = r.tierLabel + ' | ' + r.score + '/100 | ' + r.stars + ' stars | ' + r.score + '% | ' + bTxt + ' | ' + pirate + ' | PWR ' + power + ' | ' + prio + ' | Grade ' + grade + ' | ' + heat + ' (Status ' + r.statusPts + ' + Recency ' + r.recPts + ' + Type ' + r.typePts + ' + Size ' + r.sizePts + ')';
+  var hasColor = styles.indexOf('color') !== -1;
+  var st = hasColor ? 'style="color:' + col + ';border-color:' + col + '80;background:' + col + '24;"' : '';
+  var parts = [];
+  styles.forEach(function(m) {
+    if (m === 'color') return;
+    if (m === 'sss') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + r.tierLabel + '</span>');
+    else if (m === 'score') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + r.score + '/100</span>');
+    else if (m === 'stars') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + window.dmStarsSvg(r.stars, col) + '</span>');
+    else if (m === 'pct') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + r.score + '%</span>');
+    else if (m === 'bounty') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + bTxt + '</span>');
+    else if (m === 'pirate') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + pirate + '</span>');
+    else if (m === 'power') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">PWR ' + power + '</span>');
+    else if (m === 'priority') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + prio + '</span>');
+    else if (m === 'grade') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">Grade ' + grade + '</span>');
+    else if (m === 'heat') parts.push('<span class="dm-rk-tier-pill ' + (hasColor ? '' : r.tier) + '" ' + st + ' title="' + fullTip + '">' + heat + '</span>');
+  });
+  if (!parts.length && hasColor) {
+    parts.push('<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + r.score + '</span>');
+  }
+  return '<span class="dm-rk-multi-badges">' + parts.join('') + '</span>';
 };
 window.dmMatchesAllRankFilters = function(x) {
   var r = window.dmCalcRank(x);
@@ -3974,14 +3997,53 @@ if (typeof dmItems !== 'undefined' && Array.isArray(dmItems)) {
 window.dmApplyRankColors();
 window.dmApplyRankBodyClass();
 (function initDmRankControls() {
-  var styleSel = document.getElementById('dm-rk-style-sel');
-  if (styleSel) {
-    styleSel.value = window.dmGetRankStyle();
-    styleSel.addEventListener('change', function() {
-      window.dmSetRankStyle(styleSel.value);
-      window.dmRefreshAllRanks();
+  var chipWrap = document.getElementById('dm-rk-style-chips');
+  function buildStyleChips() {
+    if (!chipWrap) return;
+    var active = window.dmGetRankStyles();
+    chipWrap.innerHTML = '';
+    window.DM_RK_STYLE_LIST.forEach(function(pair) {
+      var key = pair[0], lbl = pair[1];
+      var isOn = active.indexOf(key) !== -1;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dm-rk-style-chip' + (isOn ? ' is-on' : '');
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      btn.textContent = (isOn ? '[x] ' : '[ ] ') + lbl;
+      btn.onclick = function() {
+        var cur = window.dmGetRankStyles();
+        var idx = cur.indexOf(key);
+        if (idx !== -1) cur.splice(idx, 1);
+        else cur.push(key);
+        if (!cur.length) cur = ['sss','color'];
+        window.dmSetRankStyles(cur);
+        buildStyleChips();
+        window.dmRefreshAllRanks();
+      };
+      chipWrap.appendChild(btn);
     });
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'dm-rk-style-qbtn';
+    allBtn.textContent = 'All On';
+    allBtn.onclick = function() {
+      window.dmSetRankStyles(window.DM_RK_ALL_STYLE_KEYS.slice());
+      buildStyleChips();
+      window.dmRefreshAllRanks();
+    };
+    var defBtn = document.createElement('button');
+    defBtn.type = 'button';
+    defBtn.className = 'dm-rk-style-qbtn';
+    defBtn.textContent = 'Default';
+    defBtn.onclick = function() {
+      window.dmSetRankStyles(['sss','color']);
+      buildStyleChips();
+      window.dmRefreshAllRanks();
+    };
+    chipWrap.appendChild(allBtn);
+    chipWrap.appendChild(defBtn);
   }
+  buildStyleChips();
   ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter','dm-rk-grade-filter','dm-rk-heat-filter'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('change', function() { window.dmRefreshAllRanks(); });
