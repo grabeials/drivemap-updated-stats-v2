@@ -36,7 +36,7 @@ DRIVEMAP V2 TUTORIAL: 100 INTERCHANGEABLE OPTIONS (COMMENT ONLY, ZERO EFFECT ON 
 <meta name="theme-color" content="#0b0e14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DriveMap (1.88 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
+<title>DriveMap (1.89 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
 <style>
   :root {
     --dm-bg: #050814;
@@ -2524,6 +2524,20 @@ body.dm-no-anim .dm-dna-card.is-active::after {
   width: 100% !important;
 }
 </style>
+<style id="dm-rank-system-css">
+/* 0-100 Recommended Ranking System */
+.dm-rank-pill{font-size:0.68rem!important;font-weight:800!important;letter-spacing:0.02em;padding:2px 7px!important;border-radius:999px;white-space:nowrap!important;}
+.dm-rk-hi{background:rgba(16,185,129,0.20)!important;color:#6ee7b7!important;border:1px solid rgba(16,185,129,0.45)!important;}
+.dm-rk-mid{background:rgba(245,158,11,0.18)!important;color:#fcd34d!important;border:1px solid rgba(245,158,11,0.42)!important;}
+.dm-rk-lo{background:rgba(244,63,94,0.18)!important;color:#fda4af!important;border:1px solid rgba(244,63,94,0.42)!important;}
+.dm-rank-legend{margin:10px 0 6px;border:1px solid rgba(56,189,248,0.28);border-radius:12px;background:rgba(15,23,42,0.78);color:#cbd5e1;font-size:0.78rem;line-height:1.45;}
+.dm-rank-legend summary{cursor:pointer;list-style:none;padding:10px 12px;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:#e0f2fe;gap:8px;}
+.dm-rank-legend summary::-webkit-details-marker{display:none;}
+.dm-rank-legend-body{padding:0 12px 12px;border-top:1px solid rgba(148,163,184,0.14);}
+.dm-rank-legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin-top:8px;}
+.dm-rank-legend-item{background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.14);border-radius:8px;padding:7px 9px;font-size:0.73rem;}
+.dm-rank-legend-item strong{color:#38bdf8;display:block;margin-bottom:2px;}
+</style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <!-- UNIFIED_LINKS_BAR -->
@@ -2778,7 +2792,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
           </svg>
         </div>
         <div class="dm-title-wrap">
-          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.88 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
+          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.89 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
         </div>
       </div>
       <div class="dm-hero-actions">
@@ -3062,7 +3076,19 @@ body.dm-no-anim .dm-dna-card.is-active::after {
 
 
   <!-- TAB 1: INFO -->
-  <section id="dm-tab-info" class="dm-panel active">
+  <details class="dm-rank-legend" id="dm-rank-legend">
+  <summary><span>0-100 Recommended Ranking System (Key &amp; Formula)</span><span style="font-size:0.72rem;color:#38bdf8;">Tap to expand</span></summary>
+  <div class="dm-rank-legend-body">
+    <div style="margin-top:8px;">Every indexed Drive item receives a deterministic 0-100 Rank Score computed locally from metadata only:</div>
+    <div class="dm-rank-legend-grid">
+      <div class="dm-rank-legend-item"><strong>Status (up to 35 pts)</strong>Active (35) &gt; Archived/Backup/Skeleton (18) &gt; Duplicate (12) &gt; Trash (0)</div>
+      <div class="dm-rank-legend-item"><strong>Recency (up to 30 pts)</strong>Smooth exponential decay from 2027-01-01 (30 pts) down for older dates</div>
+      <div class="dm-rank-legend-item"><strong>File Usefulness / Type (up to 25 pts)</strong>Core HTML hubs/apps &amp; Master Docs/Sheets (25) &gt; standard Docs/Sheets/MD/CSV (18) &gt; copies/stubs/other (10)</div>
+      <div class="dm-rank-legend-item"><strong>Size Health (up to 10 pts)</strong>Non-empty valid files/folders (10) &gt; tiny &lt;1 KB (6) &gt; empty 0-byte stubs (2)</div>
+    </div>
+  </div>
+</details>
+<section id="dm-tab-info" class="dm-panel active">
     <div class="dm-kpis">
       <button type="button" class="dm-kpi dm-kpi-btn" aria-haspopup="dialog" aria-controls="dmKpiModal" data-kpi-modal="total" onclick="window.openDmKpi && window.openDmKpi('total', this)" style="--dm-kpi-bar:linear-gradient(90deg,#22d3ee,#818cf8)"><span class="dm-kpi-lbl">Total Indexed</span><span class="dm-kpi-val">3754</span><span class="dm-kpi-sub">3099 files + 655 folders</span><span class="dm-kpi-cue"><span>Tap for details</span><span aria-hidden="true">&#8250;</span></span></button>
       <button type="button" class="dm-kpi dm-kpi-btn" aria-haspopup="dialog" aria-controls="dmKpiModal" data-kpi-modal="active" onclick="window.openDmKpi && window.openDmKpi('active', this)" style="--dm-kpi-bar:linear-gradient(90deg,#059669,#34d399)"><span class="dm-kpi-lbl">Active Items</span><span class="dm-kpi-val" style="color:var(--dm-emerald)">3444</span><span class="dm-kpi-sub">2792 files (1908.07 MB)</span><span class="dm-kpi-cue"><span>Tap for details</span><span aria-hidden="true">&#8250;</span></span></button>
@@ -3085,7 +3111,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
             <select id="dm-upd-month" class="dm-dd-sel" aria-label="Filter by month"><option value="">All History (No Limit)</option></select>
             <select id="dm-upd-owner" class="dm-dd-sel" aria-label="Filter by owner"><option value="">All Owners</option><option value="Agent 1">Agent 1</option><option value="Agent 2">Agent 2</option></select>
             <select id="dm-upd-status" class="dm-dd-sel" aria-label="Filter by status"><option value="">All Status</option><option value="0">Active Only</option><option value="1">Master Trash Only</option></select>
-            <select id="dm-upd-sort" class="dm-dd-sel" aria-label="Sort HTML history"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="largest">Largest First</option><option value="name">Name A to Z</option></select>
+            <select id="dm-upd-sort" class="dm-dd-sel" aria-label="Sort HTML history"><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="largest">Largest First</option><option value="name">Name A to Z</option></select>
           </div>
           <div style="margin:6px 0 8px"><button type="button" class="dm-dd-btn" id="dm-upd-open-catalog">Open Full Flat Folder HTML Catalog (1108)</button></div><div class="dm-dd-status"><span id="dm-upd-count">Ready to load 1108 HTMLs (no limit)</span><button type="button" class="dm-dd-btn" id="dm-upd-show-all" style="display:none">Show All Remaining</button></div>
           <div class="dm-upd-list" id="dm-upd-list" aria-live="polite"></div>
@@ -3169,7 +3195,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
         <option value="0">Active Only</option>
         <option value="1">Master Trash Only</option>
       </select>
-      <select id="dm-html-sort" class="dm-select" aria-label="Sort HTMLs by">
+      <select id="dm-html-sort" class="dm-select" aria-label="Sort HTMLs by"><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3208,7 +3234,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
         <option value="0">Active Only</option>
         <option value="1">Master Trash Only</option>
       </select>
-      <select id="dm-doc-sort" class="dm-select" aria-label="Sort documents by">
+      <select id="dm-doc-sort" class="dm-select" aria-label="Sort documents by"><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3275,7 +3301,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
         <option value="0">Active Only</option>
         <option value="1">Trash Only</option>
       </select>
-      <select id="dm-sort" class="dm-select" aria-label="Sort by">
+      <select id="dm-sort" class="dm-select" aria-label="Sort by"><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3337,7 +3363,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
       <p>Items inside <code>Master Trash</code> (<code>redacted-id-0088</code>) and its subfolders (<code>Trash (Duplicates - Safe to Empty)</code>, <code>Boss 1 Trash</code>, <code>Boss 1 Delete</code>, <code>Boss 2 Trash</code>). Kept strictly separate from Active files.</p>
     </div>
     <div class="dm-toolbar">
-      <input type="search" id="dm-trash-search" class="dm-input" placeholder="Search trash & duplicates...">
+      <input type="search" id="dm-trash-search" class="dm-input" placeholder="Search trash & duplicates..."><select id="dm-trash-sort" class="dm-select" aria-label="Sort trash by"><option value="u_desc">Sort: Modified (Newest)</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="s_desc">Sort: Size (Largest)</option><option value="t_asc">Sort: Name (A-Z)</option><option value="o_asc">Sort: Owner (A-Z)</option></select>
     </div>
     <div class="dm-count-bar" id="dm-trash-count"></div>
     <div class="dm-list" id="dm-trash-list"></div>
@@ -3382,7 +3408,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
             <select id="dm-cat-letter" class="dm-dd-sel" aria-label="Filter catalog by first letter">
               <option value="">All Letters (A-Z)</option>
             </select>
-            <select id="dm-cat-sort" class="dm-dd-sel" aria-label="Sort catalog">
+            <select id="dm-cat-sort" class="dm-dd-sel" aria-label="Sort catalog"><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option>
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
               <option value="largest">Largest First</option>
@@ -3470,6 +3496,55 @@ function dmIcon(x) {
   if (x.m === 'md' || x.t.toLowerCase().endsWith('.md')) return '<span class="dm-ic dm-ic-md">MD</span>';
   return '<span class="dm-ic dm-ic-doc">DOC</span>';
 }
+
+// Deterministic 0-100 Recommended Ranking System
+window.dmCalcRank = function(x) {
+  if (x && x._rank) return x._rank;
+  var name = String((x && x.t) || '');
+  var path = String((x && x.path) || (x && x.pTitle) || '');
+  var comb = (name + ' ' + path).toLowerCase();
+  var cat = String((x && x.cat) || (x && x.m) || '').toLowerCase();
+  var statusPts = 35;
+  if (x && (x.tr === 1 || x.tr === '1' || /master trash/.test(path.toLowerCase()))) {
+    statusPts = 0;
+  } else if (/\b(dup|duplicate|copy)\b|\(\d+\)/.test(name.toLowerCase())) {
+    statusPts = 12;
+  } else if (/\b(archive|archived|backup|bak|skeleton|stub|old|retired|legacy|vault)\b|do not touch/.test(comb)) {
+    statusPts = 18;
+  }
+  var anchorMs = Date.UTC(2027, 0, 1);
+  var ds = String((x && x.d) || (x && x.u) || '').slice(0, 10);
+  var m = ds.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  var recPts = 0;
+  if (m) {
+    var itemMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    var daysAgo = Math.max(0, (anchorMs - itemMs) / 86400000);
+    recPts = Math.max(0, Math.round(30 * Math.exp(-daysAgo / 180)));
+  }
+  var typePts = 10;
+  if ((x && x.isHtml === 1) || /\b(master|hub|drivemap|bridge|tracker|index|dashboard|control|canonical|live)\b/.test(name.toLowerCase()) || cat.indexOf('sheet') !== -1) {
+    typePts = 25;
+  } else if ((x && x.isDoc === 1) || /doc|sheet|markdown|\bmd\b|csv|pdf/.test(cat)) {
+    typePts = 18;
+  }
+  var sk = Number((x && x.sk) || 0);
+  var isFolder = (x && (x.m === 'folder' || cat === 'folder'));
+  var sizePts = isFolder || sk >= 1 ? 10 : (sk > 0 ? 6 : 2);
+  var score = Math.max(0, Math.min(100, statusPts + recPts + typePts + sizePts));
+  var tier = score >= 80 ? 'dm-rk-hi' : (score >= 55 ? 'dm-rk-mid' : 'dm-rk-lo');
+  var obj = { score: score, statusPts: statusPts, recPts: recPts, typePts: typePts, sizePts: sizePts, tier: tier };
+  if (x && typeof x === 'object') x._rank = obj;
+  return obj;
+};
+window.dmRankScore = function(x) { return window.dmCalcRank(x).score; };
+window.dmRankBadge = function(x) {
+  var r = window.dmCalcRank(x);
+  var tip = 'Rank ' + r.score + '/100 (Status ' + r.statusPts + ' + Recency ' + r.recPts + ' + Type ' + r.typePts + ' + Size ' + r.sizePts + ')';
+  return '<span class="dm-badge dm-rank-pill ' + r.tier + '" title="' + tip + '">Rank ' + r.score + '</span>';
+};
+if (typeof dmItems !== 'undefined' && Array.isArray(dmItems)) {
+  dmItems.forEach(function(it) { window.dmCalcRank(it); });
+}
 function dmRowCard(x, extraBadge) {
   const isFolder = x.m === 'folder';
   const pct = isFolder ? 0 : Math.max(1.5, Math.min(100, (x.sk / dmMaxKb) * 100));
@@ -3479,7 +3554,7 @@ function dmRowCard(x, extraBadge) {
   return `<div class="dm-row-card dm-rc-v2">
     <a class="dm-row-title dm-rt-full" href="${dmEsc(x.v)}" target="_blank" rel="noopener">${dmEsc(x.t)}</a>
     <div class="dm-rc-meta-row">
-      <div class="dm-rc-meta-left">${dmIcon(x)}${extraBadge ? extraBadge : ''}${stBadge}<span class="dm-row-sz dm-rsz-compact">${isFolder ? 'Folder' : dmEsc(x.sz)}</span></div>
+      <div class="dm-rc-meta-left">${dmIcon(x)}${window.dmRankBadge(x)}${extraBadge ? extraBadge : ''}${stBadge}<span class="dm-row-sz dm-rsz-compact">${isFolder ? 'Folder' : dmEsc(x.sz)}</span></div>
       <div class="dm-rc-meta-right"><span class="dm-chip">${dmEsc(x.o)}</span><span class="dm-chip">${dmEsc(x.d)}</span></div>
     </div>
     <div class="dm-row-path dm-rp-compact">${dmEsc(x.path)}</div>
@@ -3654,7 +3729,7 @@ function dmRenderHtmls() {
     if (st !== '' && String(x.tr) !== st) return false;
     return true;
   });
-  list.sort((a, b) => sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
+  list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
   const _hp = window.dmHtmlPg || (window.dmHtmlPg = window.dmMakePager('html', 50));
   if (window._dmHtmlReset) { _hp.page = 1; window._dmHtmlReset = false; }
   const _hTotal = list.length;
@@ -3730,7 +3805,7 @@ function dmRenderDocs() {
     if (st !== '' && String(x.tr) !== st) return false;
     return true;
   });
-  list.sort((a, b) => sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'd_asc' ? (a.docLbl.localeCompare(b.docLbl) || a.t.localeCompare(b.t)) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
+  list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'd_asc' ? (a.docLbl.localeCompare(b.docLbl) || a.t.localeCompare(b.t)) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
   const _dp = window.dmDocPg || (window.dmDocPg = window.dmMakePager('doc', 50));
   if (window._dmDocReset) { _dp.page = 1; window._dmDocReset = false; }
   const _dTotal = list.length;
@@ -3763,7 +3838,7 @@ function dmRenderAll() {
     if (st !== '' && String(x.tr) !== st) return false;
     return true;
   });
-  list.sort((a, b) => sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'c_asc' ? (a.cat.localeCompare(b.cat) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
+  list.sort((a, b) => sort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : sort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : sort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'c_asc' ? (a.cat.localeCompare(b.cat) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
   const _ap = window.dmAllPg || (window.dmAllPg = window.dmMakePager('all', 50));
   if (window._dmAllReset) { _ap.page = 1; window._dmAllReset = false; }
   const _aTotal = list.length;
@@ -3785,7 +3860,9 @@ dmRenderAll();
 const trashAll = dmItems.filter(x => x.tr === 1).sort((a, b) => b.sk - a.sk);
 function dmRenderTrash() {
   const q = document.getElementById('dm-trash-search').value.trim().toLowerCase();
-  const list = trashAll.filter(x => !q || x.t.toLowerCase().includes(q) || x.path.toLowerCase().includes(q));
+  const tSort = (document.getElementById('dm-trash-sort') || {}).value || 'u_desc';
+  let list = trashAll.filter(x => !q || x.t.toLowerCase().includes(q) || x.path.toLowerCase().includes(q));
+  list.sort((a, b) => tSort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : tSort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : tSort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : tSort === 's_desc' ? b.sk - a.sk : tSort === 't_asc' ? a.t.localeCompare(b.t) : b.u.localeCompare(a.u));
   const _tp = window.dmTrashPg || (window.dmTrashPg = window.dmMakePager('trash', 50));
   if (window._dmTrashReset) { _tp.page = 1; window._dmTrashReset = false; }
   const _tTotal = list.length;
@@ -3798,6 +3875,7 @@ function dmRenderTrash() {
   document.getElementById('dm-trash-list').innerHTML = list.map(x => dmRowCard(x, `<span class="dm-chip">${dmEsc(x.cat)}</span>`)).join('');
 }
 document.getElementById('dm-trash-search').addEventListener('input', () => { window._dmTrashReset = true; dmRenderTrash(); });
+const _dmTs = document.getElementById('dm-trash-sort'); if (_dmTs) _dmTs.addEventListener('change', () => { window._dmTrashReset = true; dmRenderTrash(); });
 dmRenderTrash();
 
 (function dmDetectDeviceProfile() {
@@ -3867,7 +3945,7 @@ dmRenderTrash();
     var badge = showStatus ? (x.tr === 1 ? '<span class="dm-ms-badge dm-ms-badge-tr">Master Trash</span>' : '<span class="dm-ms-badge dm-ms-badge-act">Active</span>') : '';
     var sz = (Number(x.sk) > 0) ? fmtKb(Number(x.sk)) : (x.sz ? esc(x.sz) : '0.00 KB');
     var dt = x.u ? '<span>&middot;</span><span>' + esc(x.u) + ' PT</span>' : '';
-    a.innerHTML = '<div class="dm-ms-file-main"><div class="dm-ms-file-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-ms-file-meta"><span>' + esc(sanitizeLabel(x.cat || x.m || 'File')) + '</span><span>&middot;</span><span>' + esc(sanitizeLabel(x.o || 'Unknown')) + '</span>' + dt + badge + '</div></div><div class="dm-ms-file-sz">' + esc(sz) + '</div>';
+    a.innerHTML = '<div class="dm-ms-file-main"><div class="dm-ms-file-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-ms-file-meta">' + (window.dmRankBadge ? window.dmRankBadge(x) : '') + '<span>' + esc(sanitizeLabel(x.cat || x.m || 'File')) + '</span><span>&middot;</span><span>' + esc(sanitizeLabel(x.o || 'Unknown')) + '</span>' + dt + badge + '</div></div><div class="dm-ms-file-sz">' + esc(sz) + '</div>';
     return a;
   }
   function streamList(container, statusEl, allBtn, list, opts) {
@@ -3976,7 +4054,7 @@ dmRenderTrash();
       '<select id="dm-kpi-status" class="dm-dd-sel" aria-label="Filter by status"><option value=""'+(defaultStatus===''?' selected':'')+'>All Status</option><option value="0"'+(defaultStatus==='0'?' selected':'')+'>Active Only</option><option value="1"'+(defaultStatus==='1'?' selected':'')+'>Master Trash Only</option></select>' +
       '<select id="dm-kpi-type" class="dm-dd-sel" aria-label="Filter by type">'+catOpts+'</select>' +
       '<select id="dm-kpi-owner" class="dm-dd-sel" aria-label="Filter by owner"><option value="">All Owners</option><option value="Agent 1">Agent 1</option><option value="Agent 2">Agent 2</option></select>' +
-      '<select id="dm-kpi-sort" class="dm-dd-sel" aria-label="Sort items"><option value="largest"'+(defaultSort==='largest'?' selected':'')+'>Size (Largest)</option><option value="smallest">Size (Smallest)</option><option value="newest"'+(defaultSort==='newest'?' selected':'')+'>Modified (Newest)</option><option value="oldest">Modified (Oldest)</option><option value="name">Name (A to Z)</option></select>' +
+      '<select id="dm-kpi-sort" class="dm-dd-sel" aria-label="Sort items"><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="largest"'+(defaultSort==='largest'?' selected':'')+'>Size (Largest)</option><option value="smallest">Size (Smallest)</option><option value="newest"'+(defaultSort==='newest'?' selected':'')+'>Modified (Newest)</option><option value="oldest">Modified (Oldest)</option><option value="name">Name (A to Z)</option></select>' +
       '</div><div class="dm-dd-status"><span id="dm-kpi-count"></span><button type="button" class="dm-dd-btn" id="dm-kpi-show-all" style="display:none">Show All Now</button></div><div class="dm-ms-file-list" id="dm-kpi-file-list"></div></div>';
     els.body.innerHTML = summaryHtml + controlsHtml;
     els.foot.innerHTML = foot;
@@ -3993,6 +4071,9 @@ dmRenderTrash();
         return true;
       });
       out.sort(function(a, b) {
+        if (so === 'rank-desc') return (window.dmRankScore(b) - window.dmRankScore(a)) || String(b.u || '').localeCompare(String(a.u || ''));
+        if (so === 'rank-asc') return (window.dmRankScore(a) - window.dmRankScore(b)) || String(a.u || '').localeCompare(String(b.u || ''));
+        if (so === 'owner') return String(a.o || '').localeCompare(String(b.o || '')) || String(a.t || '').localeCompare(String(b.t || ''));
         if (so === 'largest') return (Number(b.sk) || 0) - (Number(a.sk) || 0);
         if (so === 'smallest') return (Number(a.sk) || 0) - (Number(b.sk) || 0);
         if (so === 'newest') return String(b.u || '').localeCompare(String(a.u || ''));
@@ -4062,6 +4143,9 @@ dmRenderTrash();
         return true;
       });
       out.sort(function(a, b) {
+        if (so === 'rank-desc') return (window.dmRankScore(b) - window.dmRankScore(a)) || String(b.u || '').localeCompare(String(a.u || ''));
+        if (so === 'rank-asc') return (window.dmRankScore(a) - window.dmRankScore(b)) || String(a.u || '').localeCompare(String(b.u || ''));
+        if (so === 'owner') return String(a.o || '').localeCompare(String(b.o || '')) || String(a.t || '').localeCompare(String(b.t || ''));
         if (so === 'oldest') return String(a.u || '').localeCompare(String(b.u || ''));
         if (so === 'largest') return (Number(b.sk) || 0) - (Number(a.sk) || 0);
         if (so === 'name') return String(a.t || '').localeCompare(String(b.t || ''));
@@ -4073,7 +4157,7 @@ dmRenderTrash();
         makeEl: function(x) {
           var a = document.createElement('a'); a.className = 'dm-upd-card'; a.href = safeUrl(); a.target = '_blank'; a.rel = 'noopener noreferrer';
           var stBadge = x.tr === 1 ? '<span class="dm-badge dm-b-tr">Master Trash</span>' : '<span class="dm-badge dm-b-act">' + esc(sanitizeLabel(x.o || 'Agent')) + '</span>';
-          a.innerHTML = '<div class="dm-upd-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-upd-meta"><span>' + esc(x.sz || fmtKb(x.sk)) + '</span><span>' + esc(x.u || x.d || '') + ' PT</span>' + stBadge + '</div>';
+          a.innerHTML = '<div class="dm-upd-name">' + esc(x.t || 'Untitled') + '</div><div class="dm-upd-meta">' + (window.dmRankBadge ? window.dmRankBadge(x) : '') + '<span>' + esc(x.sz || fmtKb(x.sk)) + '</span><span>' + esc(x.u || x.d || '') + ' PT</span>' + stBadge + '</div>';
           return a;
         }
       });
@@ -4105,7 +4189,7 @@ dmRenderTrash();
         <circle cx="24" cy="24" r="4.5" fill="#818cf8"/>
       </svg>
     </div>
-    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.88 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
+    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.89 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
     <p class="dm-splash-sub">Google Drive Visual Index | Snapshot: 2027-01-01 PT | One-tap access on iPhone and desktop.</p>
     <div class="dm-splash-stats">
       <span class="dm-splash-pill">3754 Indexed</span>
@@ -4754,6 +4838,7 @@ dmRenderTrash();
         '<div class="dm-cat-name">' + esc(name) + '</div>' +
         '<div class="dm-cat-folder-lbl">Folder: ' + esc(folderLbl) + '</div>' +
         '<div class="dm-cat-meta">' +
+          (window.dmRankBadge ? window.dmRankBadge(x) : '') +
           '<span>' + esc(sz) + '</span>' +
           '<span>' + esc(dt) + ' PT</span>' +
           '<span class="dm-badge dm-b-act">' + esc(owner) + '</span>' +
@@ -4788,6 +4873,9 @@ dmRenderTrash();
         return true;
       });
       out.sort(function(a, b) {
+        if (so === 'rank-desc') return (window.dmRankScore(b) - window.dmRankScore(a)) || String(b.u || '').localeCompare(String(a.u || ''));
+        if (so === 'rank-asc') return (window.dmRankScore(a) - window.dmRankScore(b)) || String(a.u || '').localeCompare(String(b.u || ''));
+        if (so === 'owner') return String(a.o || '').localeCompare(String(b.o || '')) || String(a.t || '').localeCompare(String(b.t || ''));
         if (so === 'oldest') return String(a.u || '').localeCompare(String(b.u || ''));
         if (so === 'largest') return (Number(b.sk) || 0) - (Number(a.sk) || 0);
         if (so === 'smallest') return (Number(a.sk) || 0) - (Number(b.sk) || 0);
