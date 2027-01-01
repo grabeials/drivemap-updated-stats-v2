@@ -36,7 +36,7 @@ DRIVEMAP V2 TUTORIAL: 100 INTERCHANGEABLE OPTIONS (COMMENT ONLY, ZERO EFFECT ON 
 <meta name="theme-color" content="#0b0e14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DriveMap (1.93 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
+<title>DriveMap (1.95 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
 <style>
   :root {
     --dm-bg: #050814;
@@ -2608,6 +2608,26 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 .dm-html-list-mode{display:flex!important;flex-direction:column;gap:6px;}
 .dm-hcopy-btn{min-height:30px;padding:3px 9px;border-radius:7px;border:1px solid rgba(56,189,248,0.34);background:rgba(15,23,42,0.88);color:#e0f2fe;font-size:0.7rem;font-weight:700;cursor:pointer;}
 .dm-hcopy-btn:hover{border-color:#38bdf8;background:rgba(56,189,248,0.2);}
+
+/* 10. Cleanup Mode Tab */
+.dm-cl-wrap{display:flex;flex-direction:column;gap:12px;}
+.dm-cl-banner{background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);border-radius:12px;padding:11px 13px;color:#fde68a;font-size:0.8rem;font-weight:700;line-height:1.4;}
+.dm-cl-card{background:rgba(15,23,42,0.86);border:1px solid rgba(56,189,248,0.22);border-radius:14px;padding:13px 14px;}
+.dm-cl-h{font-size:0.95rem;font-weight:800;color:#e0f2fe;margin:0 0 8px;}
+.dm-cl-sub{font-size:0.78rem;color:#94a3b8;line-height:1.45;margin:0 0 10px;}
+.dm-cl-toggles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;}
+.dm-cl-tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:9px 11px;min-height:46px;font-size:0.79rem;font-weight:700;color:#e2e8f0;cursor:pointer;}
+.dm-cl-tgl input[type=checkbox]{width:18px;height:18px;accent-color:#38bdf8;flex:0 0 auto;cursor:pointer;}
+.dm-cl-tgl.is-master{border-color:rgba(56,189,248,0.52);background:rgba(14,116,144,0.24);}
+.dm-cl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.dm-cl-btn{min-height:42px;padding:7px 13px;border-radius:10px;border:1px solid rgba(56,189,248,0.42);background:rgba(14,116,144,0.22);color:#e0f2fe;font-size:0.78rem;font-weight:700;cursor:pointer;touch-action:manipulation;}
+.dm-cl-btn.is-warn{border-color:rgba(248,113,113,0.45);background:rgba(127,29,29,0.25);color:#fecaca;}
+.dm-cl-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:0.78rem;}
+.dm-cl-lbl{width:170px;font-weight:700;color:#e2e8f0;flex:0 0 auto;}
+.dm-cl-track{flex:1 1 auto;height:10px;border-radius:999px;background:rgba(148,163,184,0.16);overflow:hidden;}
+.dm-cl-fill{height:100%;border-radius:999px;}
+.dm-cl-cnt{width:54px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#cbd5e1;}
+.dm-cl-status{font-size:0.76rem;color:#38bdf8;margin-top:6px;font-weight:700;}
 </style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
@@ -2863,7 +2883,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
           </svg>
         </div>
         <div class="dm-title-wrap">
-          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.93 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
+          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.95 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
         </div>
       </div>
       <div class="dm-hero-actions">
@@ -3091,6 +3111,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
       <button class="dm-tab" data-tab="dm-tab-trash" role="tab" aria-selected="false">8. Trash &amp; Duplicates <span class="dm-tcnt">310</span></button>
       
       <button class="dm-tab" data-tab="dm-tab-sortplan" role="tab" aria-selected="false">9. Sorting Plan <span class="dm-tcnt">11</span></button>
+      <button class="dm-tab" data-tab="dm-tab-cleanup" role="tab" aria-selected="false">10. Cleanup Mode</button>
     </nav></div>
     </div>
   </div>
@@ -3604,6 +3625,35 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
       </div>
     </div>
   </section>
+  <section id="dm-tab-cleanup" class="dm-panel">
+    <div class="dm-cl-wrap">
+      <div class="dm-cl-banner">Safe Cleanup Mode: visual filtering and flagging only. Zero Google Drive files are deleted, moved, or renamed.</div>
+
+      <div class="dm-cl-card">
+        <h2 class="dm-cl-h">Cleanup Mode Tab Settings (saved locally)</h2>
+        <p class="dm-cl-sub">Master toggle starts OFF so nothing is hidden on first load. When ON, toggles apply live across 2. HTMLs, 3. Documents, 6. All Files, 8. Trash &amp; Duplicates, New &amp; Updated HTMLs, and the 4 KPI detail modals.</p>
+        <div class="dm-cl-toggles">
+          <label class="dm-cl-tgl is-master"><span>Cleanup Mode ON / OFF</span><input type="checkbox" id="dm-cl-enabled"></label>
+          <label class="dm-cl-tgl"><span>Hide Trashed Items</span><input type="checkbox" id="dm-cl-hide-trash"></label>
+          <label class="dm-cl-tgl"><span>Hide Duplicates</span><input type="checkbox" id="dm-cl-hide-dupes"></label>
+          <label class="dm-cl-tgl"><span>Hide Backups / Old Copies / Skeletons</span><input type="checkbox" id="dm-cl-hide-backups"></label>
+          <label class="dm-cl-tgl"><span>Hide Empty / 0-byte Stubs</span><input type="checkbox" id="dm-cl-hide-empty"></label>
+          <label class="dm-cl-tgl"><span>Show Cleanup Candidates Only</span><input type="checkbox" id="dm-cl-only-cand"></label>
+        </div>
+        <div class="dm-cl-actions">
+          <button type="button" class="dm-cl-btn is-warn" id="dm-cl-reset">Reset Cleanup Settings</button>
+          <button type="button" class="dm-cl-btn" id="dm-cl-copy-list">Copy Cleanup Review List</button>
+        </div>
+        <div class="dm-cl-status" id="dm-cl-status">Cleanup Mode: OFF (showing all 3,754 items)</div>
+      </div>
+
+      <div class="dm-cl-card">
+        <h2 class="dm-cl-h">Live Cleanup Audit Counts (<span id="dm-cl-total">3,754</span> Indexed Items)</h2>
+        <p class="dm-cl-sub">Buckets are calculated live from indexed metadata only. Items can appear in more than one review bucket if both duplicate and empty.</p>
+        <div id="dm-cl-bars"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -3997,6 +4047,7 @@ window.dmMatchesAllRankFilters = function(x) {
   var hf = (document.getElementById('dm-rk-heat-filter') || {}).value || '';
   if (hf && window.dmScoreToHeat(r.score) !== hf) return false;
   if (window._dmFavOnly && !window.dmIsFav(x)) return false;
+  if (window.dmMatchesCleanup && !window.dmMatchesCleanup(x)) return false;
   return true;
 };
 window.dmMatchesTier = window.dmMatchesAllRankFilters;
@@ -4817,7 +4868,7 @@ dmRenderTrash();
         <circle cx="24" cy="24" r="4.5" fill="#818cf8"/>
       </svg>
     </div>
-    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.93 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
+    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.95 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
     <p class="dm-splash-sub">Google Drive Visual Index | Snapshot: 2027-01-01 PT | One-tap access on iPhone and desktop.</p>
     <div class="dm-splash-stats">
       <span class="dm-splash-pill">3754 Indexed</span>
@@ -5792,6 +5843,177 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     var name = cb.getAttribute('data-copy-name') || '';
     if (typeof dmCopyTitle === 'function') dmCopyTitle(name, cb);
   });
+})();
+</script>
+
+<script id="dm-cleanup-mode-js">
+(function() {
+  var DEFAULTS = {
+    enabled: false,
+    hideTrash: false,
+    hideDupes: false,
+    hideBackups: false,
+    hideEmpty: false,
+    onlyCand: false
+  };
+  window.dmGetCleanupCfg = function() {
+    try {
+      var raw = JSON.parse(localStorage.getItem('dm_cleanup_v1') || '{}');
+      return Object.assign({}, DEFAULTS, raw || {});
+    } catch (e) { return Object.assign({}, DEFAULTS); }
+  };
+  window.dmSaveCleanupCfg = function(cfg) {
+    try { localStorage.setItem('dm_cleanup_v1', JSON.stringify(cfg)); } catch (e) {}
+  };
+  window.dmClassifyCleanup = function(x) {
+    var name = String((x && x.t) || '');
+    var path = String((x && x.path) || (x && x.pTitle) || '');
+    var nl = name.toLowerCase();
+    var comb = (name + ' ' + path).toLowerCase();
+    var cat = String((x && x.cat) || (x && x.m) || '').toLowerCase();
+    var isFolder = (x && (x.m === 'folder' || cat === 'folder'));
+    var sk = Number((x && x.sk) || 0);
+    var isTrash = !!(x && (x.tr === 1 || x.tr === '1' || /master trash/.test(path.toLowerCase())));
+    var isDupe = /\b(dup|duplicate|copy)\b|\(\d+\)/.test(nl);
+    var isBackup = /\b(secondary|archive|archived|backup|bak|skeleton|stub|old|retired|legacy|vault)\b|do not touch/.test(comb);
+    var isEmpty = (!isFolder && sk <= 0);
+    var isCand = isTrash || isDupe || isBackup || isEmpty;
+    return { isTrash: isTrash, isDupe: isDupe, isBackup: isBackup, isEmpty: isEmpty, isCand: isCand };
+  };
+  window.dmMatchesCleanup = function(x) {
+    var c = window.dmGetCleanupCfg();
+    if (!c.enabled) return true;
+    var k = window.dmClassifyCleanup(x);
+    if (c.onlyCand) return k.isCand;
+    if (c.hideTrash && k.isTrash) return false;
+    if (c.hideDupes && k.isDupe) return false;
+    if (c.hideBackups && k.isBackup) return false;
+    if (c.hideEmpty && k.isEmpty) return false;
+    return true;
+  };
+  function syncCheckboxes() {
+    var c = window.dmGetCleanupCfg();
+    var map = {
+      'dm-cl-enabled': 'enabled',
+      'dm-cl-hide-trash': 'hideTrash',
+      'dm-cl-hide-dupes': 'hideDupes',
+      'dm-cl-hide-backups': 'hideBackups',
+      'dm-cl-hide-empty': 'hideEmpty',
+      'dm-cl-only-cand': 'onlyCand'
+    };
+    Object.keys(map).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.checked = !!c[map[id]];
+    });
+    var st = document.getElementById('dm-cl-status');
+    if (st && typeof dmItems !== 'undefined' && Array.isArray(dmItems)) {
+      if (!c.enabled) {
+        st.textContent = 'Cleanup Mode: OFF (showing all ' + dmItems.length.toLocaleString('en-US') + ' items)';
+      } else {
+        var visible = dmItems.filter(window.dmMatchesCleanup).length;
+        var modeTxt = c.onlyCand ? 'Candidates Only' : 'Filter Active';
+        st.textContent = 'Cleanup Mode: ON (' + modeTxt + ') | ' + visible.toLocaleString('en-US') + ' of ' + dmItems.length.toLocaleString('en-US') + ' items pass cleanup rules';
+      }
+    }
+  }
+  function renderCleanupBars() {
+    var box = document.getElementById('dm-cl-bars');
+    var totEl = document.getElementById('dm-cl-total');
+    if (!box || typeof dmItems === 'undefined' || !Array.isArray(dmItems)) return;
+    var nTrash = 0, nDupe = 0, nBack = 0, nEmpty = 0, nClean = 0;
+    dmItems.forEach(function(it) {
+      var k = window.dmClassifyCleanup(it);
+      if (k.isTrash) nTrash++;
+      if (k.isDupe) nDupe++;
+      if (k.isBackup) nBack++;
+      if (k.isEmpty) nEmpty++;
+      if (!k.isCand) nClean++;
+    });
+    var total = dmItems.length || 1;
+    if (totEl) totEl.textContent = dmItems.length.toLocaleString('en-US');
+    var rows = [
+      ['Trashed Items', nTrash, '#f87171'],
+      ['Duplicates', nDupe, '#fbbf24'],
+      ['Backups / Skeletons', nBack, '#a78bfa'],
+      ['Empty / 0-byte Stubs', nEmpty, '#fb923c'],
+      ['Clean Active Canonical', nClean, '#34d399']
+    ];
+    box.innerHTML = rows.map(function(r) {
+      var pct = ((r[1] / total) * 100).toFixed(1);
+      return '<div class="dm-cl-row">' +
+        '<span class="dm-cl-lbl">' + r[0] + '</span>' +
+        '<div class="dm-cl-track"><div class="dm-cl-fill" style="width:' + pct + '%;background:' + r[2] + '"></div></div>' +
+        '<span class="dm-cl-cnt">' + r[1].toLocaleString('en-US') + '</span>' +
+      '</div>';
+    }).join('');
+    syncCheckboxes();
+  }
+  function bind() {
+    var map = {
+      'dm-cl-enabled': 'enabled',
+      'dm-cl-hide-trash': 'hideTrash',
+      'dm-cl-hide-dupes': 'hideDupes',
+      'dm-cl-hide-backups': 'hideBackups',
+      'dm-cl-hide-empty': 'hideEmpty',
+      'dm-cl-only-cand': 'onlyCand'
+    };
+    Object.keys(map).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', function() {
+        var c = window.dmGetCleanupCfg();
+        c[map[id]] = !!el.checked;
+        window.dmSaveCleanupCfg(c);
+        syncCheckboxes();
+        if (window.dmRefreshAllRanks) window.dmRefreshAllRanks();
+      });
+    });
+    var rst = document.getElementById('dm-cl-reset');
+    if (rst) rst.addEventListener('click', function() {
+      window.dmSaveCleanupCfg(Object.assign({}, DEFAULTS));
+      syncCheckboxes();
+      if (window.dmRefreshAllRanks) window.dmRefreshAllRanks();
+    });
+    var cpy = document.getElementById('dm-cl-copy-list');
+    if (cpy) cpy.addEventListener('click', function() {
+      if (typeof dmItems === 'undefined' || !Array.isArray(dmItems)) return;
+      var lines = ['DriveMap v2 Cleanup Review List (metadata only, zero PII, zero raw Drive IDs)'];
+      dmItems.forEach(function(it) {
+        var k = window.dmClassifyCleanup(it);
+        if (!k.isCand) return;
+        var flags = [];
+        if (k.isTrash) flags.push('TRASH');
+        if (k.isDupe) flags.push('DUPE');
+        if (k.isBackup) flags.push('BACKUP/SKELETON');
+        if (k.isEmpty) flags.push('EMPTY');
+        var owner = (it.o === 'Agent 1' || it.o === 'Agent 2') ? it.o : 'Shared';
+        lines.push('[' + flags.join(', ') + '] ' + String(it.t || 'Untitled') + ' | ' + String(it.pTitle || it.path || 'Root') + ' | ' + owner + ' | ' + String(it.d || ''));
+      });
+      var txt = lines.join('\n');
+      function flash() {
+        var orig = cpy.textContent;
+        cpy.textContent = 'Copied ' + (lines.length - 1) + ' Items';
+        setTimeout(function() { cpy.textContent = orig; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(flash).catch(flash);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        flash();
+      }
+    });
+    document.addEventListener('click', function(e) {
+      var t = e.target && e.target.closest ? e.target.closest('button.dm-tab[data-tab="dm-tab-cleanup"]') : null;
+      if (t) setTimeout(renderCleanupBars, 20);
+    });
+    renderCleanupBars();
+  }
+  setTimeout(bind, 100);
 })();
 </script>
 </body>
