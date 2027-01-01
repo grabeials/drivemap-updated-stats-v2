@@ -36,7 +36,7 @@ DRIVEMAP V2 TUTORIAL: 100 INTERCHANGEABLE OPTIONS (COMMENT ONLY, ZERO EFFECT ON 
 <meta name="theme-color" content="#0b0e14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DriveMap (1.92 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
+<title>DriveMap (1.93 MB HTML | 2,006.13 MB Indexed, 3,754 items)</title>
 <style>
   :root {
     --dm-bg: #050814;
@@ -2580,6 +2580,28 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 .dm-rk-style-chip.is-on{border-color:#38bdf8;background:rgba(56,189,248,0.18);color:#e0f2fe;box-shadow:0 0 0 1px rgba(56,189,248,0.45);}
 .dm-rk-style-qbtn{min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.34);background:rgba(30,41,59,0.92);color:#f8fafc;font-size:0.72rem;font-weight:700;cursor:pointer;}
 .dm-rk-multi-badges{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;}
+
+/* 10. Sorting Plan Tab */
+.dm-sp-wrap{display:flex;flex-direction:column;gap:12px;}
+.dm-sp-card{background:rgba(15,23,42,0.86);border:1px solid rgba(56,189,248,0.22);border-radius:14px;padding:13px 14px;}
+.dm-sp-h{font-size:0.95rem;font-weight:800;color:#e0f2fe;margin:0 0 8px;}
+.dm-sp-sub{font-size:0.78rem;color:#94a3b8;line-height:1.45;margin:0 0 10px;}
+.dm-sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;}
+.dm-sp-box{background:rgba(30,41,59,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:10px;padding:9px 10px;font-size:0.76rem;line-height:1.4;color:#cbd5e1;}
+.dm-sp-box strong{display:block;color:#38bdf8;margin-bottom:3px;font-size:0.78rem;}
+.dm-sp-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid rgba(148,163,184,0.18);}
+.dm-sp-tbl{width:100%;border-collapse:collapse;font-size:0.74rem;min-width:740px;}
+.dm-sp-tbl th,.dm-sp-tbl td{padding:7px 9px;border-bottom:1px solid rgba(148,163,184,0.14);text-align:left;white-space:nowrap;}
+.dm-sp-tbl th{background:rgba(30,41,59,0.92);color:#e0f2fe;font-weight:700;position:sticky;top:0;}
+.dm-sp-tbl tr:last-child td{border-bottom:none;}
+.dm-sp-live-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:0.78rem;}
+.dm-sp-live-lbl{width:88px;font-weight:800;flex:0 0 auto;}
+.dm-sp-live-track{flex:1 1 auto;height:10px;border-radius:999px;background:rgba(148,163,184,0.16);overflow:hidden;}
+.dm-sp-live-fill{height:100%;border-radius:999px;}
+.dm-sp-live-cnt{width:54px;text-align:right;font-variant-numeric:tabular-nums;color:#cbd5e1;font-weight:700;}
+.dm-sp-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.dm-sp-jbtn{min-height:42px;padding:7px 13px;border-radius:10px;border:1px solid rgba(56,189,248,0.42);background:rgba(14,116,144,0.22);color:#e0f2fe;font-size:0.78rem;font-weight:700;cursor:pointer;touch-action:manipulation;}
+.dm-sp-jbtn:hover{border-color:#38bdf8;background:rgba(56,189,248,0.22);}
 </style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
@@ -2835,7 +2857,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
           </svg>
         </div>
         <div class="dm-title-wrap">
-          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.92 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
+          <h1>DriveMap <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">1.93 MB HTML</span> <span class="dm-sp" style="font-size:0.65rem;padding:3px 9px;">2,006.13 MB Indexed (3,754)</span> <span class="dm-sp dm-sp-cyan" style="font-size:0.65rem;padding:3px 9px;">METADATA ONLY</span></h1>
         </div>
       </div>
       <div class="dm-hero-actions">
@@ -3062,6 +3084,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
       <button class="dm-tab" data-tab="dm-tab-hubs" role="tab" aria-selected="false">7. Key Hubs & Bridges</button>
       <button class="dm-tab" data-tab="dm-tab-trash" role="tab" aria-selected="false">8. Trash &amp; Duplicates <span class="dm-tcnt">310</span></button>
       <button class="dm-tab" data-tab="dm-tab-catalog" role="tab" aria-selected="false">9. HTML Catalog <span class="dm-tcnt">1108</span></button>
+      <button class="dm-tab" data-tab="dm-tab-sortplan" role="tab" aria-selected="false">10. Sorting Plan <span class="dm-tcnt">11</span></button>
     </nav></div>
     </div>
   </div>
@@ -3582,6 +3605,63 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
       </div>
 
       <div class="dm-cat-items" id="dm-cat-items" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="dm-tab-sortplan" class="dm-panel">
+    <div class="dm-sp-wrap">
+      <div class="dm-sp-card">
+        <h2 class="dm-sp-h">1. Shared 0-100 Ranking Formula (DriveMap v2 + ListHub 1)</h2>
+        <p class="dm-sp-sub">Every indexed Drive item receives one deterministic 0-100 score computed strictly from metadata (zero file contents embedded). All 11 ranking styles and filters read from this single score.</p>
+        <div class="dm-sp-grid">
+          <div class="dm-sp-box"><strong>Status &amp; Source Quality (0-35 pts)</strong>Active canonical = 35<br>Secondary / Archived / Backup / Skeleton = 18<br>Duplicate = 12<br>Trash = 0</div>
+          <div class="dm-sp-box"><strong>Recency / Freshness (0-25 pts)</strong>2027-01-01 = 25<br>2026-12-28 to 2026-12-31 = 22<br>Earlier Dec 2026 = 18<br>Older / undated = 10</div>
+          <div class="dm-sp-box"><strong>Core Relevance / Usefulness (0-25 pts)</strong>Core hubs/apps, Master Docs/Sheets, Rules, Queues, Standing Specs, Prompts, Workflows = 25<br>Standard lists/Docs/Sheets/MD/CSV = 18<br>Misc logs/stubs/other = 10</div>
+          <div class="dm-sp-box"><strong>Completeness / Health (0-15 pts)</strong>Complete non-empty verified item = 15<br>Partial / preview / summary = 9<br>Tiny / empty / 0-byte stub = 3</div>
+        </div>
+      </div>
+
+      <div class="dm-sp-card">
+        <h2 class="dm-sp-h">2. All 11 Synced Ranking Styles Map</h2>
+        <p class="dm-sp-sub">Swipe horizontally on smaller screens. Default colors can be customized in the Ranking Display &amp; Filters panel and persist locally.</p>
+        <div class="dm-sp-tbl-wrap">
+          <table class="dm-sp-tbl">
+            <thead>
+              <tr>
+                <th>SSS Tier</th><th>0-100 / %</th><th>5-Star</th><th>Color</th>
+                <th>Bounty (Berries)</th><th>Pirate Rank</th><th>Power Level</th>
+                <th>Priority</th><th>Letter Grade</th><th>Heat Scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SSS</strong></td><td>95-100 / 95-100%</td><td>5.0</td><td><span class="dm-rk-dot" style="background:#f5c542"></span> #f5c542</td><td>4.5B-5.5B</td><td>Pirate King</td><td>9,000-12,000</td><td>P0 Critical</td><td>A+</td><td>Blazing</td></tr>
+              <tr><td><strong>SS</strong></td><td>90-94 / 90-94%</td><td>4.5</td><td><span class="dm-rk-dot" style="background:#22d3ee"></span> #22d3ee</td><td>2.5B-4.0B</td><td>Yonko</td><td>7,000-8,999</td><td>P0 Critical</td><td>A</td><td>Blazing</td></tr>
+              <tr><td><strong>S</strong></td><td>82-89 / 82-89%</td><td>4.0</td><td><span class="dm-rk-dot" style="background:#a78bfa"></span> #a78bfa</td><td>1.0B-2.0B</td><td>Admiral</td><td>5,000-6,999</td><td>P1 High</td><td>A-</td><td>Hot</td></tr>
+              <tr><td><strong>A</strong></td><td>72-81 / 72-81%</td><td>3.5</td><td><span class="dm-rk-dot" style="background:#34d399"></span> #34d399</td><td>500M-900M</td><td>Warlord</td><td>3,500-4,999</td><td>P2 Medium</td><td>B+</td><td>Warm</td></tr>
+              <tr><td><strong>B</strong></td><td>60-71 / 60-71%</td><td>3.0</td><td><span class="dm-rk-dot" style="background:#60a5fa"></span> #60a5fa</td><td>150M-450M</td><td>Supernova</td><td>2,000-3,499</td><td>P2 Medium</td><td>B</td><td>Cool</td></tr>
+              <tr><td><strong>C</strong></td><td>45-59 / 45-59%</td><td>2.5</td><td><span class="dm-rk-dot" style="background:#fbbf24"></span> #fbbf24</td><td>50M-120M</td><td>Officer</td><td>1,000-1,999</td><td>P3 Low</td><td>C</td><td>Cold</td></tr>
+              <tr><td><strong>D</strong></td><td>30-44 / 30-44%</td><td>2.0</td><td><span class="dm-rk-dot" style="background:#fb923c"></span> #fb923c</td><td>10M-40M</td><td>Rookie</td><td>500-999</td><td>P3 Low</td><td>D</td><td>Cold</td></tr>
+              <tr><td><strong>F</strong></td><td>0-29 / 0-29%</td><td>1.0</td><td><span class="dm-rk-dot" style="background:#f87171"></span> #f87171</td><td>0-5M</td><td>Cabin Boy</td><td>0-499</td><td>P4 Archive/Icebox</td><td>F</td><td>Frozen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="dm-sp-card">
+        <h2 class="dm-sp-h">3. Live Tier Breakdown (<span id="dm-sp-total-items">3,754</span> Indexed Items)</h2>
+        <p class="dm-sp-sub">Calculated live from your DriveMap catalog using the exact shared 0-100 formula above.</p>
+        <div id="dm-sp-live-bars"></div>
+      </div>
+
+      <div class="dm-sp-card">
+        <h2 class="dm-sp-h">4. Daily Setup &amp; Quick Jumps</h2>
+        <p class="dm-sp-sub">Recommended defaults on first load: <strong>SSS Tier + Custom Color</strong> checked ON, default Sort set to <strong>Favorites First</strong> (breaking ties by Rank High to Low), and <strong>50/page</strong> pagination default with an <strong>All</strong> option.</p>
+        <div class="dm-sp-jumps">
+          <button type="button" class="dm-sp-jbtn" id="dm-sp-jump-sss">View SSS</button>
+          <button type="button" class="dm-sp-jbtn" id="dm-sp-jump-p0">View P0 Critical</button>
+          <button type="button" class="dm-sp-jbtn" id="dm-sp-jump-fav">View Favorites</button>
+          <button type="button" class="dm-sp-jbtn" id="dm-sp-jump-reset">Reset Filters</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -4780,7 +4860,7 @@ dmRenderTrash();
         <circle cx="24" cy="24" r="4.5" fill="#818cf8"/>
       </svg>
     </div>
-    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.92 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
+    <h1 class="dm-splash-title" id="dmSplashTitle">DriveMap <span style="display:block;font-size:0.78rem;font-weight:600;opacity:0.85;margin-top:4px;">1.93 MB HTML | 2,006.13 MB Indexed (3,754 items)</span></h1>
     <p class="dm-splash-sub">Google Drive Visual Index | Snapshot: 2027-01-01 PT | One-tap access on iPhone and desktop.</p>
     <div class="dm-splash-stats">
       <span class="dm-splash-pill">3754 Indexed</span>
@@ -5631,6 +5711,81 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initOpt100); else initOpt100();
+})();
+</script>
+
+<script id="dm-sortplan-js">
+(function() {
+  function renderSortPlan() {
+    var bars = document.getElementById('dm-sp-live-bars');
+    var totEl = document.getElementById('dm-sp-total-items');
+    if (!bars || typeof dmItems === 'undefined' || !Array.isArray(dmItems)) return;
+    var counts = { SSS:0, SS:0, S:0, A:0, B:0, C:0, D:0, F:0 };
+    dmItems.forEach(function(it) {
+      var t = window.dmRankTier ? window.dmRankTier(it) : 'F';
+      counts[t] = (counts[t] || 0) + 1;
+    });
+    var total = dmItems.length || 1;
+    if (totEl) totEl.textContent = dmItems.length.toLocaleString('en-US');
+    var cols = window.dmGetRankColors ? window.dmGetRankColors() : {};
+    var favCnt = window.dmGetFavSet ? window.dmGetFavSet().size : 0;
+    var html = '';
+    ['SSS','SS','S','A','B','C','D','F'].forEach(function(t) {
+      var c = counts[t] || 0;
+      var pct = ((c / total) * 100).toFixed(1);
+      var col = cols[t] || '#38bdf8';
+      html += '<div class="dm-sp-live-row">' +
+        '<span class="dm-sp-live-lbl" style="color:' + col + '">' + t + '</span>' +
+        '<div class="dm-sp-live-track"><div class="dm-sp-live-fill" style="width:' + pct + '%;background:' + col + '"></div></div>' +
+        '<span class="dm-sp-live-cnt">' + c.toLocaleString('en-US') + '</span>' +
+      '</div>';
+    });
+    html += '<div class="dm-sp-live-row" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.16);">' +
+      '<span class="dm-sp-live-lbl" style="color:#f5c542">Favorites</span>' +
+      '<div class="dm-sp-live-track"><div class="dm-sp-live-fill" style="width:' + Math.min(100, (favCnt / total) * 100).toFixed(1) + '%;background:#f5c542"></div></div>' +
+      '<span class="dm-sp-live-cnt">' + favCnt.toLocaleString('en-US') + '</span>' +
+    '</div>';
+    bars.innerHTML = html;
+  }
+  function goAllFiles() {
+    var tab = document.querySelector('button.dm-tab[data-tab="dm-tab-all"]');
+    if (tab) tab.click();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function clearFilters() {
+    ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter','dm-rk-grade-filter','dm-rk-heat-filter'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.value = '';
+    });
+    window._dmRkColorFilter = '';
+    window._dmFavOnly = false;
+    if (window.dmUpdateFavCount) window.dmUpdateFavCount();
+  }
+  document.addEventListener('click', function(e) {
+    var t = e.target && e.target.closest ? e.target.closest('button.dm-tab[data-tab="dm-tab-sortplan"]') : null;
+    if (t) setTimeout(renderSortPlan, 20);
+    if (e.target && e.target.id === 'dm-sp-jump-sss') {
+      clearFilters();
+      var el = document.getElementById('dm-rk-tier-filter'); if (el) el.value = 'SSS';
+      if (window.dmRefreshAllRanks) window.dmRefreshAllRanks();
+      goAllFiles();
+    } else if (e.target && e.target.id === 'dm-sp-jump-p0') {
+      clearFilters();
+      var el2 = document.getElementById('dm-rk-priority-filter'); if (el2) el2.value = 'P0 Critical';
+      if (window.dmRefreshAllRanks) window.dmRefreshAllRanks();
+      goAllFiles();
+    } else if (e.target && e.target.id === 'dm-sp-jump-fav') {
+      clearFilters();
+      window._dmFavOnly = true;
+      if (window.dmUpdateFavCount) window.dmUpdateFavCount();
+      if (window.dmRefreshAllRanks) window.dmRefreshAllRanks();
+      goAllFiles();
+    } else if (e.target && e.target.id === 'dm-sp-jump-reset') {
+      clearFilters();
+      if (window.dmRefreshAllRanks) window.dmRefreshAllRanks();
+      renderSortPlan();
+    }
+  });
+  setTimeout(renderSortPlan, 120);
 })();
 </script>
 </body>
