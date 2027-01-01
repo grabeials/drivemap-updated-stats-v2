@@ -3265,7 +3265,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
             <select id="dm-upd-month" class="dm-dd-sel" aria-label="Filter by month"><option value="">All History (No Limit)</option></select>
             <select id="dm-upd-owner" class="dm-dd-sel" aria-label="Filter by owner"><option value="">All Owners</option><option value="Agent 1">Agent 1</option><option value="Agent 2">Agent 2</option></select>
             <select id="dm-upd-status" class="dm-dd-sel" aria-label="Filter by status"><option value="">All Status</option><option value="0">Active Only</option><option value="1">Master Trash Only</option></select>
-            <select id="dm-upd-sort" class="dm-dd-sel" aria-label="Sort HTML history"><option value="fav-first">Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="largest">Largest First</option><option value="name">Name A to Z</option></select>
+            <select id="dm-upd-sort" class="dm-dd-sel" aria-label="Sort HTML history"><option value="fav-first" selected>Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="largest">Largest First</option><option value="name">Name A to Z</option></select>
           </div>
           <div style="margin:6px 0 8px"><button type="button" class="dm-dd-btn" id="dm-upd-open-catalog">Open Full Flat Folder HTML Catalog (1108)</button></div><div class="dm-dd-status"><span id="dm-upd-count">Ready to load 1108 HTMLs (no limit)</span><button type="button" class="dm-dd-btn" id="dm-upd-show-all" style="display:none">Show All Remaining</button></div>
           <div class="dm-upd-list" id="dm-upd-list" aria-live="polite"></div>
@@ -3349,7 +3349,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="0">Active Only</option>
         <option value="1">Master Trash Only</option>
       </select>
-      <select id="dm-html-sort" class="dm-select" aria-label="Sort HTMLs by"><option value="fav_first">Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
+      <select id="dm-html-sort" class="dm-select" aria-label="Sort HTMLs by"><option value="fav_first" selected>Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3388,7 +3388,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="0">Active Only</option>
         <option value="1">Master Trash Only</option>
       </select>
-      <select id="dm-doc-sort" class="dm-select" aria-label="Sort documents by"><option value="fav_first">Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
+      <select id="dm-doc-sort" class="dm-select" aria-label="Sort documents by"><option value="fav_first" selected>Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3455,7 +3455,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="0">Active Only</option>
         <option value="1">Trash Only</option>
       </select>
-      <select id="dm-sort" class="dm-select" aria-label="Sort by"><option value="fav_first">Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
+      <select id="dm-sort" class="dm-select" aria-label="Sort by"><option value="fav_first" selected>Sort: Favorites First</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="o_asc">Sort: Owner (A-Z)</option>
         <option value="u_desc">Sort: Modified (Newest)</option>
         <option value="s_desc">Sort: Size (Largest)</option>
         <option value="t_asc">Sort: Name (A-Z)</option>
@@ -3517,7 +3517,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
       <p>Items inside <code>Master Trash</code> (<code>redacted-id-0088</code>) and its subfolders (<code>Trash (Duplicates - Safe to Empty)</code>, <code>Boss 1 Trash</code>, <code>Boss 1 Delete</code>, <code>Boss 2 Trash</code>). Kept strictly separate from Active files.</p>
     </div>
     <div class="dm-toolbar">
-      <input type="search" id="dm-trash-search" class="dm-input" placeholder="Search trash & duplicates..."><select id="dm-trash-sort" class="dm-select" aria-label="Sort trash by"><option value="fav_first">Sort: Favorites First</option><option value="u_desc">Sort: Modified (Newest)</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="s_desc">Sort: Size (Largest)</option><option value="t_asc">Sort: Name (A-Z)</option><option value="o_asc">Sort: Owner (A-Z)</option></select>
+      <input type="search" id="dm-trash-search" class="dm-input" placeholder="Search trash & duplicates..."><select id="dm-trash-sort" class="dm-select" aria-label="Sort trash by"><option value="fav_first" selected>Sort: Favorites First</option><option value="u_desc">Sort: Modified (Newest)</option><option value="rank_desc">Sort: Rank (High to Low)</option><option value="rank_asc">Sort: Rank (Low to High)</option><option value="s_desc">Sort: Size (Largest)</option><option value="t_asc">Sort: Name (A-Z)</option><option value="o_asc">Sort: Owner (A-Z)</option></select>
     </div>
     <div class="dm-count-bar" id="dm-trash-count"></div>
     <div class="dm-list" id="dm-trash-list"></div>
@@ -3562,7 +3562,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
             <select id="dm-cat-letter" class="dm-dd-sel" aria-label="Filter catalog by first letter">
               <option value="">All Letters (A-Z)</option>
             </select>
-            <select id="dm-cat-sort" class="dm-dd-sel" aria-label="Sort catalog"><option value="fav-first">Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option>
+            <select id="dm-cat-sort" class="dm-dd-sel" aria-label="Sort catalog"><option value="fav-first" selected>Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option>
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
               <option value="largest">Largest First</option>
@@ -3659,7 +3659,7 @@ window.DM_RK_DEFAULT_COLORS = {
 };
 window._dmRkColorFilter = '';
 window.dmGetRankStyle = function() {
-  try { return localStorage.getItem('dm_rank_style_v1') || 'all'; } catch (e) { return 'all'; }
+  try { return localStorage.getItem('dm_rank_style_v1') || 'color'; } catch (e) { return 'color'; }
 };
 window.dmSetRankStyle = function(val) {
   var allowed = ['score','sss','stars','pct','color','bounty','pirate','power','priority','grade','heat','all'];
@@ -4385,7 +4385,7 @@ dmRenderAll();
 const trashAll = dmItems.filter(x => x.tr === 1).sort((a, b) => b.sk - a.sk);
 function dmRenderTrash() {
   const q = document.getElementById('dm-trash-search').value.trim().toLowerCase();
-  const tSort = (document.getElementById('dm-trash-sort') || {}).value || 'u_desc';
+  const tSort = (document.getElementById('dm-trash-sort') || {}).value || 'fav_first';
   let list = trashAll.filter(x => (!q || x.t.toLowerCase().includes(q) || x.path.toLowerCase().includes(q)) && (!window.dmMatchesAllRankFilters || window.dmMatchesAllRankFilters(x)));
   list.sort((a, b) => tSort === 'fav_first' ? ((window.dmIsFav(b) ? 1 : 0) - (window.dmIsFav(a) ? 1 : 0) || window.dmRankScore(b) - window.dmRankScore(a)) : tSort === 'rank_desc' ? (window.dmRankScore(b) - window.dmRankScore(a) || b.u.localeCompare(a.u)) : tSort === 'rank_asc' ? (window.dmRankScore(a) - window.dmRankScore(b) || a.u.localeCompare(b.u)) : tSort === 'o_asc' ? (a.o.localeCompare(b.o) || a.t.localeCompare(b.t)) : tSort === 's_desc' ? b.sk - a.sk : tSort === 't_asc' ? a.t.localeCompare(b.t) : b.u.localeCompare(a.u));
   const _tp = window.dmTrashPg || (window.dmTrashPg = window.dmMakePager('trash', 50));
@@ -4579,7 +4579,7 @@ dmRenderTrash();
       '<select id="dm-kpi-status" class="dm-dd-sel" aria-label="Filter by status"><option value=""'+(defaultStatus===''?' selected':'')+'>All Status</option><option value="0"'+(defaultStatus==='0'?' selected':'')+'>Active Only</option><option value="1"'+(defaultStatus==='1'?' selected':'')+'>Master Trash Only</option></select>' +
       '<select id="dm-kpi-type" class="dm-dd-sel" aria-label="Filter by type">'+catOpts+'</select>' +
       '<select id="dm-kpi-owner" class="dm-dd-sel" aria-label="Filter by owner"><option value="">All Owners</option><option value="Agent 1">Agent 1</option><option value="Agent 2">Agent 2</option></select>' +
-      '<select id="dm-kpi-sort" class="dm-dd-sel" aria-label="Sort items"><option value="fav-first">Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="largest"'+(defaultSort==='largest'?' selected':'')+'>Size (Largest)</option><option value="smallest">Size (Smallest)</option><option value="newest"'+(defaultSort==='newest'?' selected':'')+'>Modified (Newest)</option><option value="oldest">Modified (Oldest)</option><option value="name">Name (A to Z)</option></select>' +
+      '<select id="dm-kpi-sort" class="dm-dd-sel" aria-label="Sort items"><option value="fav-first" selected>Favorites First</option><option value="rank-desc">Rank (High to Low)</option><option value="rank-asc">Rank (Low to High)</option><option value="owner">Owner (A to Z)</option><option value="largest"'+('')+'>Size (Largest)</option><option value="smallest">Size (Smallest)</option><option value="newest"'+('')+'>Modified (Newest)</option><option value="oldest">Modified (Oldest)</option><option value="name">Name (A to Z)</option></select>' +
       '</div><div class="dm-dd-status"><span id="dm-kpi-count"></span><button type="button" class="dm-dd-btn" id="dm-kpi-show-all" style="display:none">Show All Now</button></div><div class="dm-ms-file-list" id="dm-kpi-file-list"></div></div>';
     els.body.innerHTML = summaryHtml + controlsHtml;
     els.foot.innerHTML = foot;
