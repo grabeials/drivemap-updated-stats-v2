@@ -644,6 +644,21 @@ details.dm-acc[open]>summary.dm-acc-head .dm-acc-chev{transform:rotate(180deg);}
 .dm-cat-copy.is-copied{border-color:rgba(52,211,153,0.6);background:rgba(16,185,129,0.2);color:#6ee7b7;}
 .dm-cat-open{min-height:36px;padding:5px 11px;border-radius:999px;border:1px solid rgba(148,163,184,0.28);background:rgba(30,41,59,0.7);color:#e2e8f0;font-size:0.72rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;}
 
+
+/* === 2027-01-01 PT: Compact Title View (Tab 2 HTMLs + Tab 9 HTML Catalog) === */
+.dm-hview-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px;}
+.dm-hview-seg{display:inline-flex;border-radius:999px;border:1px solid rgba(148,163,184,0.26);background:rgba(15,23,42,0.88);padding:3px;gap:3px;}
+.dm-hview-btn{min-height:44px;padding:6px 14px;border-radius:999px;border:0;background:transparent;color:#cbd5e1;font-size:0.8rem;font-weight:700;cursor:pointer;touch-action:manipulation;}
+.dm-hview-btn.is-active{background:linear-gradient(135deg,#0891b2,#6366f1);color:#ffffff;}
+.dm-cat-seg-btn{min-height:44px!important;}
+.dm-title-list{display:flex;flex-direction:column;border:1px solid rgba(148,163,184,0.18);border-radius:14px;overflow:hidden;background:rgba(13,20,38,0.86);width:100%;max-width:100%;}
+.dm-title-row{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-bottom:1px solid rgba(148,163,184,0.12);background:transparent;color:#e0f2fe;text-align:left;cursor:pointer;touch-action:manipulation;font-family:inherit;}
+.dm-title-row:last-child{border-bottom:0;}
+.dm-title-row:active,.dm-title-row:hover{background:rgba(34,211,238,0.09);}
+.dm-title-num{flex:0 0 auto;min-width:2.3em;text-align:right;font-size:0.72rem;font-weight:700;color:#64748b;padding-top:2px;font-variant-numeric:tabular-nums;}
+.dm-title-text{flex:1 1 auto;min-width:0;font-size:0.88rem;font-weight:600;line-height:1.34;color:#e0f2fe;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:break-word;}
+.dm-title-copied{flex:0 0 auto;font-size:0.68rem;font-weight:700;color:#34d399;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.45);border-radius:999px;padding:2px 7px;white-space:nowrap;}
+
 </style>
 <!-- SAFARI_ORIENTATION_FIX -->
 <style id="safari-orientation-fix">
@@ -2990,8 +3005,8 @@ body.dm-no-anim .dm-dna-card.is-active::after {
   <section id="dm-tab-htmls" class="dm-panel">
     <div class="dm-kpis">
       <div class="dm-kpi" style="--dm-kpi-bar:linear-gradient(90deg,#06b6d4,#22d3ee)"><div class="dm-kpi-lbl">Total HTML Files</div><div class="dm-kpi-val" style="color:var(--dm-cyan)">1108</div><div class="dm-kpi-sub">190.68 MB indexed</div></div>
-      <div class="dm-kpi" style="--dm-kpi-bar:linear-gradient(90deg,#059669,#34d399)"><div class="dm-kpi-lbl">Active HTMLs</div><div class="dm-kpi-val" style="color:var(--dm-emerald)">900</div><div class="dm-kpi-sub">Outside Master Trash</div></div>
-      <div class="dm-kpi" style="--dm-kpi-bar:linear-gradient(90deg,#e11d48,#fb7185)"><div class="dm-kpi-lbl">Trash HTMLs</div><div class="dm-kpi-val" style="color:var(--dm-rose)">44</div><div class="dm-kpi-sub">Inside Master Trash</div></div>
+      <div class="dm-kpi" style="--dm-kpi-bar:linear-gradient(90deg,#059669,#34d399)"><div class="dm-kpi-lbl">Active HTMLs</div><div class="dm-kpi-val" style="color:var(--dm-emerald)">925</div><div class="dm-kpi-sub">Outside Master Trash</div></div>
+      <div class="dm-kpi" style="--dm-kpi-bar:linear-gradient(90deg,#e11d48,#fb7185)"><div class="dm-kpi-lbl">Trash HTMLs</div><div class="dm-kpi-val" style="color:var(--dm-rose)">183</div><div class="dm-kpi-sub">Inside Master Trash</div></div>
     </div>
     <div class="dm-toolbar">
       <input type="search" id="dm-html-search" class="dm-input" placeholder="Search HTML name, folder path, or ID...">
@@ -3013,7 +3028,7 @@ body.dm-no-anim .dm-dna-card.is-active::after {
         <option value="p_asc">Sort: Folder Path</option>
       </select>
     </div>
-    <div class="dm-count-bar" id="dm-html-count"></div>
+    <div class="dm-hview-row"><div class="dm-count-bar" id="dm-html-count" style="margin:0"></div><div class="dm-hview-seg" role="group" aria-label="HTMLs view mode"><button type="button" class="dm-hview-btn is-active" id="dm-html-view-cards" aria-pressed="true">Cards</button><button type="button" class="dm-hview-btn" id="dm-html-view-titles" aria-pressed="false">Titles</button></div></div>
     <div class="dm-list" id="dm-html-list"></div>
   </section>
 
@@ -3230,8 +3245,9 @@ body.dm-no-anim .dm-dna-card.is-active::after {
           </div>
           <div class="dm-cat-view-row">
             <div class="dm-cat-seg" role="group" aria-label="Folder view mode">
-              <button type="button" class="dm-cat-seg-btn is-active" id="dm-cat-view-list" aria-pressed="true">List View</button>
-              <button type="button" class="dm-cat-seg-btn" id="dm-cat-view-grid" aria-pressed="false">Grid View</button>
+              <button type="button" class="dm-cat-seg-btn is-active" id="dm-cat-view-list" aria-pressed="true">List</button>
+              <button type="button" class="dm-cat-seg-btn" id="dm-cat-view-grid" aria-pressed="false">Grid</button>
+              <button type="button" class="dm-cat-seg-btn" id="dm-cat-view-titles" aria-pressed="false">Titles</button>
             </div>
             <button type="button" class="dm-dd-btn" id="dm-cat-reset">Reset Filters</button>
           </div>
@@ -3407,6 +3423,28 @@ document.getElementById('dm-collapse-all').addEventListener('click', () => {
 
 // HTMLs-only tab
 const htmlAll = dmItems.filter(x => x.isHtml === 1);
+let dmHtmlViewMode = 'cards';
+function dmCopyTitle(txt, btn) {
+  function mark() {
+    if (!btn || btn.querySelector('.dm-title-copied')) return;
+    const tag = document.createElement('span');
+    tag.className = 'dm-title-copied';
+    tag.textContent = 'Copied';
+    btn.appendChild(tag);
+    setTimeout(() => { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 1300);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(mark).catch(() => { mark(); });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    mark();
+  }
+}
 function dmRenderHtmls() {
   const q = document.getElementById('dm-html-search').value.trim().toLowerCase();
   const own = document.getElementById('dm-html-owner').value;
@@ -3421,7 +3459,48 @@ function dmRenderHtmls() {
   });
   list.sort((a, b) => sort === 's_desc' ? b.sk - a.sk : sort === 't_asc' ? a.t.localeCompare(b.t) : sort === 'p_asc' ? (a.path.localeCompare(b.path) || a.t.localeCompare(b.t)) : b.u.localeCompare(a.u));
   document.getElementById('dm-html-count').textContent = `Showing ${list.length} of ${htmlAll.length} HTML files`;
-  document.getElementById('dm-html-list').innerHTML = list.map(x => dmRowCard(x, '')).join('');
+  const box = document.getElementById('dm-html-list');
+  if (dmHtmlViewMode === 'titles') {
+    box.className = 'dm-title-list';
+    box.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < list.length; i++) {
+      const name = String(list[i].t || 'Untitled');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dm-title-row';
+      const num = document.createElement('span');
+      num.className = 'dm-title-num';
+      num.textContent = String(i + 1);
+      const tx = document.createElement('span');
+      tx.className = 'dm-title-text';
+      tx.textContent = name;
+      btn.appendChild(num);
+      btn.appendChild(tx);
+      btn.addEventListener('click', () => dmCopyTitle(name, btn));
+      frag.appendChild(btn);
+    }
+    box.appendChild(frag);
+  } else {
+    box.className = 'dm-list';
+    box.innerHTML = list.map(x => dmRowCard(x, '')).join('');
+  }
+}
+const dmHtmlCardsBtn = document.getElementById('dm-html-view-cards');
+const dmHtmlTitlesBtn = document.getElementById('dm-html-view-titles');
+if (dmHtmlCardsBtn && dmHtmlTitlesBtn) {
+  dmHtmlCardsBtn.addEventListener('click', () => {
+    dmHtmlViewMode = 'cards';
+    dmHtmlCardsBtn.classList.add('is-active'); dmHtmlCardsBtn.setAttribute('aria-pressed', 'true');
+    dmHtmlTitlesBtn.classList.remove('is-active'); dmHtmlTitlesBtn.setAttribute('aria-pressed', 'false');
+    dmRenderHtmls();
+  });
+  dmHtmlTitlesBtn.addEventListener('click', () => {
+    dmHtmlViewMode = 'titles';
+    dmHtmlTitlesBtn.classList.add('is-active'); dmHtmlTitlesBtn.setAttribute('aria-pressed', 'true');
+    dmHtmlCardsBtn.classList.remove('is-active'); dmHtmlCardsBtn.setAttribute('aria-pressed', 'false');
+    dmRenderHtmls();
+  });
 }
 ['dm-html-search','dm-html-owner','dm-html-status','dm-html-sort'].forEach(id => {
   document.getElementById(id).addEventListener('input', dmRenderHtmls);
@@ -4379,6 +4458,7 @@ dmRenderTrash();
     var resetBtn = document.getElementById('dm-cat-reset');
     var listBtn = document.getElementById('dm-cat-view-list');
     var gridBtn = document.getElementById('dm-cat-view-grid');
+    var titlesBtn = document.getElementById('dm-cat-view-titles');
 
     // Populate A-Z letter dropdown
     var lmap = {};
@@ -4400,6 +4480,31 @@ dmRenderTrash();
       });
     }
 
+    function makeTitleRow(x, idxNum) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dm-title-row';
+      var name = String(x.t || 'Untitled');
+      var num = document.createElement('span');
+      num.className = 'dm-title-num';
+      num.textContent = String(idxNum);
+      var tx = document.createElement('span');
+      tx.className = 'dm-title-text';
+      tx.textContent = name;
+      btn.appendChild(num);
+      btn.appendChild(tx);
+      btn.addEventListener('click', function() {
+        copyText(name, null);
+        if (!btn.querySelector('.dm-title-copied')) {
+          var tag = document.createElement('span');
+          tag.className = 'dm-title-copied';
+          tag.textContent = 'Copied';
+          btn.appendChild(tag);
+          setTimeout(function() { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 1300);
+        }
+      });
+      return btn;
+    }
     function makeCard(x) {
       var card = document.createElement('div');
       card.className = 'dm-cat-card';
@@ -4457,7 +4562,7 @@ dmRenderTrash();
         return String(b.u || '').localeCompare(String(a.u || ''));
       });
 
-      itemsEl.classList.toggle('is-grid', viewMode === 'grid');
+      itemsEl.className = viewMode === 'titles' ? 'dm-title-list' : (viewMode === 'grid' ? 'dm-cat-items is-grid' : 'dm-cat-items');
       itemsEl.innerHTML = '';
       if (badgeEl) badgeEl.textContent = out.length + ' of ' + allHtmls.length;
 
@@ -4472,7 +4577,7 @@ dmRenderTrash();
       function batch(n) {
         if (renderToken !== myToken) return;
         var end = Math.min(total, idx + n), frag = document.createDocumentFragment();
-        for (; idx < end; idx++) frag.appendChild(makeCard(out[idx]));
+        for (; idx < end; idx++) frag.appendChild(viewMode === 'titles' ? makeTitleRow(out[idx], idx + 1) : makeCard(out[idx]));
         itemsEl.appendChild(frag);
         if (countEl) countEl.textContent = 'Showing ' + idx + ' of ' + total + ' HTMLs (All, no limit)';
         if (allBtn) allBtn.style.display = idx < total ? 'inline-flex' : 'none';
@@ -4494,16 +4599,19 @@ dmRenderTrash();
     [statusEl, ownerEl, letterEl, sortEl].forEach(function(el) {
       if (el) el.addEventListener('change', render);
     });
-    if (listBtn) listBtn.addEventListener('click', function() {
-      viewMode = 'list'; listBtn.classList.add('is-active'); listBtn.setAttribute('aria-pressed', 'true');
-      if (gridBtn) { gridBtn.classList.remove('is-active'); gridBtn.setAttribute('aria-pressed', 'false'); }
-      itemsEl.classList.remove('is-grid');
-    });
-    if (gridBtn) gridBtn.addEventListener('click', function() {
-      viewMode = 'grid'; gridBtn.classList.add('is-active'); gridBtn.setAttribute('aria-pressed', 'true');
-      if (listBtn) { listBtn.classList.remove('is-active'); listBtn.setAttribute('aria-pressed', 'false'); }
-      itemsEl.classList.add('is-grid');
-    });
+    function setCatMode(mode) {
+      viewMode = mode;
+      [[listBtn, 'list'], [gridBtn, 'grid'], [titlesBtn, 'titles']].forEach(function(pair) {
+        if (!pair[0]) return;
+        var active = pair[1] === mode;
+        pair[0].classList.toggle('is-active', active);
+        pair[0].setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      render();
+    }
+    if (listBtn) listBtn.addEventListener('click', function() { setCatMode('list'); });
+    if (gridBtn) gridBtn.addEventListener('click', function() { setCatMode('grid'); });
+    if (titlesBtn) titlesBtn.addEventListener('click', function() { setCatMode('titles'); });
     if (resetBtn) resetBtn.addEventListener('click', function() {
       if (searchEl) searchEl.value = '';
       if (statusEl) statusEl.value = '';
