@@ -2908,6 +2908,40 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
   color: #cbd5e1;
 }
 </style>
+<style id="dm-dupe-filter-css">
+.dm-dupe-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.dm-dupe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.dm-dupe-btn.is-active {
+  border-color: rgba(56, 189, 248, 0.8);
+  background: rgba(14, 116, 144, 0.38);
+  color: #e0f2fe;
+}
+.dm-dupe-meta {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+</style>
 </head>
 <body data-theme="dark" style="color-scheme: dark; background-color: #0b0e14; color: #eef2f9;">
 <header id="dm-min-bar" aria-label="Quick controls">
@@ -2941,6 +2975,15 @@ body.dm-autoscroll-off .dm-ms-file:not(.is-expanded) .dm-mq-wrap {
   <div class="dm-sheet-head">
     <h2 class="dm-sheet-title">Filters</h2>
     <button type="button" class="dm-sheet-close" data-sheet-close aria-label="Close Filters">&times;</button>
+  </div>
+  <div class="dm-sheet-sec" id="dm-sf-dupe-slot">
+    <div class="dm-sheet-sec-lbl">Duplicates <span id="dm-dupe-cnt-lbl" style="font-weight:600;color:#7dd3fc;"></span></div>
+    <div class="dm-dupe-seg" role="group" aria-label="Duplicate filter">
+      <button type="button" class="dm-dupe-btn is-active" data-dupe-mode="all" aria-pressed="true">All</button>
+      <button type="button" class="dm-dupe-btn" data-dupe-mode="hide" aria-pressed="false">Hide Dupes</button>
+      <button type="button" class="dm-dupe-btn" data-dupe-mode="only" aria-pressed="false">Dupes Only</button>
+    </div>
+    <div class="dm-dupe-meta">Visual filter only. Zero Drive files are deleted or changed.</div>
   </div>
   <div class="dm-sheet-sec" id="dm-sf-rank-slot">
     <div class="dm-sheet-sec-lbl">Favorites &amp; 11 Ranking Filters</div>
@@ -6478,6 +6521,7 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
   }
 
   function updateFilterCount() {
+    window.dmUpdateFilterCount = updateFilterCount;
     var ids = [
       'dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter',
       'dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter',
@@ -6490,6 +6534,7 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     });
     if (window._dmRkColorFilter) cnt++;
     if (window._dmFavOnly) cnt++;
+    if (window._dmDupeFilter && window._dmDupeFilter !== 'all') cnt++;
     var cl = window.dmGetCleanupCfg ? window.dmGetCleanupCfg() : null;
     if (cl && cl.enabled) cnt++;
     var badge = document.getElementById('dm-mb-filter-cnt');
@@ -6781,6 +6826,109 @@ const DRIVEMAP_INTERCHANGEABLE_100 = [{"id":"slot-001","slot":"<Deliverable>","l
     applyAutoScrollUI();
     enhanceCards(document);
     setTimeout(measureMarquees, 150);
+  }
+})();
+</script>
+<script id="dm-dupe-filter-js">
+(function() {
+  var LS_KEY = 'dm_dupe_filter_v1';
+  var mode = 'all';
+  try {
+    var saved = localStorage.getItem(LS_KEY);
+    if (saved === 'all' || saved === 'hide' || saved === 'only') mode = saved;
+  } catch (e) {}
+  window._dmDupeFilter = mode;
+
+  var dupIdSet = null;
+  var dupTotal = 0;
+
+  function buildDupIndex() {
+    if (dupIdSet !== null) return;
+    dupIdSet = new Set();
+    if (typeof dmItems === 'undefined' || !Array.isArray(dmItems)) return;
+    var nameCounts = Object.create(null);
+    for (var i = 0; i < dmItems.length; i++) {
+      var x = dmItems[i];
+      var key = String((x && x.t) || '').trim().toLowerCase();
+      if (key) nameCounts[key] = (nameCounts[key] || 0) + 1;
+    }
+    for (var j = 0; j < dmItems.length; j++) {
+      var it = dmItems[j];
+      var k = String((it && it.t) || '').trim().toLowerCase();
+      var byName = !!(k && nameCounts[k] > 1);
+      var byRule = !!(window.dmClassifyCleanup && window.dmClassifyCleanup(it).isDupe);
+      if (byName || byRule) {
+        dupIdSet.add(it.id || ('idx:' + j));
+      }
+    }
+    dupTotal = dupIdSet.size;
+  }
+
+  window.dmIsDuplicateItem = function(x) {
+    buildDupIndex();
+    if (!x) return false;
+    if (x.id && dupIdSet.has(x.id)) return true;
+    return !!(window.dmClassifyCleanup && window.dmClassifyCleanup(x).isDupe);
+  };
+
+  window.dmMatchesDupeFilter = function(x) {
+    var m = window._dmDupeFilter || 'all';
+    if (m === 'all') return true;
+    var isD = window.dmIsDuplicateItem(x);
+    if (m === 'hide') return !isD;
+    if (m === 'only') return isD;
+    return true;
+  };
+
+  // Compose cleanly with dmMatchesCleanup so every tab/search/sort/pagination honors both
+  var origCleanup = window.dmMatchesCleanup;
+  window.dmMatchesCleanup = function(x) {
+    if (origCleanup && !origCleanup(x)) return false;
+    return window.dmMatchesDupeFilter(x);
+  };
+
+  function syncUI() {
+    buildDupIndex();
+    var m = window._dmDupeFilter || 'all';
+    var btns = document.querySelectorAll('#dm-sf-dupe-slot .dm-dupe-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var active = b.getAttribute('data-dupe-mode') === m;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+    var lbl = document.getElementById('dm-dupe-cnt-lbl');
+    if (lbl) lbl.textContent = '(' + dupTotal.toLocaleString('en-US') + ' detected)';
+    if (typeof window.dmUpdateFilterCount === 'function') window.dmUpdateFilterCount();
+  }
+
+  function applyMode(next) {
+    if (next !== 'all' && next !== 'hide' && next !== 'only') next = 'all';
+    window._dmDupeFilter = next;
+    try { localStorage.setItem(LS_KEY, next); } catch (e) {}
+    syncUI();
+    if (typeof window.dmRefreshAllRanks === 'function') window.dmRefreshAllRanks();
+    if (typeof window.dmMeasureMarquees === 'function') setTimeout(window.dmMeasureMarquees, 80);
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.dm-dupe-btn[data-dupe-mode]') : null;
+    if (btn) {
+      applyMode(btn.getAttribute('data-dupe-mode'));
+      return;
+    }
+    var resetBtn = e.target.closest ? e.target.closest('.dm-rk-reset-btn, #dm-rk-reset') : null;
+    if (resetBtn) {
+      window._dmDupeFilter = 'all';
+      try { localStorage.setItem(LS_KEY, 'all'); } catch (err) {}
+      setTimeout(syncUI, 30);
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(syncUI, 80); });
+  } else {
+    setTimeout(syncUI, 80);
   }
 })();
 </script>
