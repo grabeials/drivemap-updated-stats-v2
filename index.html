@@ -3114,7 +3114,7 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
 
   <!-- TAB 1: INFO -->
   <details class="dm-rank-legend" id="dm-rank-legend" open>
-  <summary><span>9 Ranking Modes, Filters &amp; Favorites (SSS / 5-Star / % / Color / Bounty / Pirate / Power / Priority / 0-100)</span><span style="font-size:0.72rem;color:#38bdf8;">Toggle</span></summary>
+  <summary><span>11 Ranking Modes, Filters &amp; Favorites (SSS / 5-Star / % / Color / Bounty / Pirate / Power / Priority / Grade / Heat / 0-100)</span><span style="font-size:0.72rem;color:#38bdf8;">Toggle</span></summary>
   <div class="dm-rank-legend-body">
     <div class="dm-rank-controls">
       <select id="dm-rk-style-sel" class="dm-dd-sel" aria-label="Rank display style">
@@ -3128,6 +3128,8 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="pirate">Display: Pirate Rank</option>
         <option value="power">Display: Power Level</option>
         <option value="priority">Display: Priority (Work)</option>
+        <option value="grade">Display: Letter Grade</option>
+        <option value="heat">Display: Heat Scale</option>
       </select>
       <select id="dm-rk-tier-filter" class="dm-dd-sel" aria-label="Filter by SSS Tier">
         <option value="">All Tiers</option>
@@ -3201,6 +3203,26 @@ body.dm-rk-stripe-on [data-rk-tier="F"]{border-left:3px solid var(--rk-F)!import
         <option value="P2 Medium">P2 Medium</option>
         <option value="P3 Low">P3 Low</option>
         <option value="P4 Archive/Icebox">P4 Archive/Icebox</option>
+      </select>
+            <select id="dm-rk-grade-filter" class="dm-dd-sel" aria-label="Filter by Letter Grade">
+        <option value="">All Grades</option>
+        <option value="A+">A+ (SSS)</option>
+        <option value="A">A (SS)</option>
+        <option value="A-">A- (S)</option>
+        <option value="B+">B+ (A)</option>
+        <option value="B">B (B)</option>
+        <option value="C">C (C)</option>
+        <option value="D">D (D)</option>
+        <option value="F">F (F)</option>
+      </select>
+      <select id="dm-rk-heat-filter" class="dm-dd-sel" aria-label="Filter by Heat Scale">
+        <option value="">All Heat</option>
+        <option value="Blazing">Blazing (90-100)</option>
+        <option value="Hot">Hot (82-89)</option>
+        <option value="Warm">Warm (72-81)</option>
+        <option value="Cool">Cool (60-71)</option>
+        <option value="Cold">Cold (30-59)</option>
+        <option value="Frozen">Frozen (0-29)</option>
       </select>
       <button type="button" class="dm-fav-filter-btn" id="dm-fav-only-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg><span id="dm-fav-only-lbl">Favorites (0)</span></button>
       <button type="button" class="dm-rk-reset-btn" id="dm-rk-reset-filters">Reset Rank Filters</button>
@@ -3640,7 +3662,7 @@ window.dmGetRankStyle = function() {
   try { return localStorage.getItem('dm_rank_style_v1') || 'all'; } catch (e) { return 'all'; }
 };
 window.dmSetRankStyle = function(val) {
-  var allowed = ['score','sss','stars','pct','color','bounty','pirate','power','priority','all'];
+  var allowed = ['score','sss','stars','pct','color','bounty','pirate','power','priority','grade','heat','all'];
   if (allowed.indexOf(val) === -1) val = 'all';
   try { localStorage.setItem('dm_rank_style_v1', val); } catch (e) {}
   window.dmApplyRankBodyClass();
@@ -3763,6 +3785,19 @@ window.dmCalcPower = function(score) {
   if (s >= 30) return Math.round(500 + ((s - 30) / 14) * 499);
   return Math.round((s / 29) * 499);
 };
+window.dmTierToGrade = function(tier) {
+  var map = { SSS:'A+', SS:'A', S:'A-', A:'B+', B:'B', C:'C', D:'D', F:'F' };
+  return map[tier] || 'F';
+};
+window.dmScoreToHeat = function(score) {
+  var s = Number(score) || 0;
+  if (s >= 90) return 'Blazing';
+  if (s >= 82) return 'Hot';
+  if (s >= 72) return 'Warm';
+  if (s >= 60) return 'Cool';
+  if (s >= 30) return 'Cold';
+  return 'Frozen';
+};
 window.dmScoreToPriority = function(score) {
   var s = Number(score) || 0;
   if (s >= 90) return 'P0 Critical';
@@ -3855,13 +3890,17 @@ window.dmRankBadge = function(x) {
   var pirate = window.dmTierToPirate(r.tierLabel);
   var power = window.dmCalcPower(r.score).toLocaleString('en-US');
   var prio = window.dmScoreToPriority(r.score);
-  var fullTip = tip + ' | ' + bTxt + ' | ' + pirate + ' | PWR ' + power + ' | ' + prio;
+  var grade = window.dmTierToGrade(r.tierLabel);
+  var heat = window.dmScoreToHeat(r.score);
+  var fullTip = tip + ' | ' + bTxt + ' | ' + pirate + ' | PWR ' + power + ' | ' + prio + ' | Grade ' + grade + ' | ' + heat;
   if (mode === 'color') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + r.score + '</span>';
   if (mode === 'bounty') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + bTxt + '</span>';
   if (mode === 'pirate') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + pirate + '</span>';
   if (mode === 'power') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">PWR ' + power + '</span>';
   if (mode === 'priority') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + prio + '</span>';
-  return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + r.score + '/100 ' + r.score + '% ' + bTxt + ' ' + pirate + ' PWR ' + power + ' ' + prio + ' ' + window.dmStarsSvg(r.stars, col) + '</span>';
+  if (mode === 'grade') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">Grade ' + grade + '</span>';
+  if (mode === 'heat') return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + heat + '</span>';
+  return '<span class="dm-rk-tier-pill" ' + st + ' title="' + fullTip + '">' + r.tierLabel + ' ' + grade + ' ' + r.score + '/100 ' + r.score + '% ' + bTxt + ' ' + pirate + ' PWR ' + power + ' ' + prio + ' ' + heat + ' ' + window.dmStarsSvg(r.stars, col) + '</span>';
 };
 window.dmMatchesAllRankFilters = function(x) {
   var r = window.dmCalcRank(x);
@@ -3910,6 +3949,10 @@ window.dmMatchesAllRankFilters = function(x) {
   }
   var priof = (document.getElementById('dm-rk-priority-filter') || {}).value || '';
   if (priof && window.dmScoreToPriority(r.score) !== priof) return false;
+  var grf = (document.getElementById('dm-rk-grade-filter') || {}).value || '';
+  if (grf && window.dmTierToGrade(r.tierLabel) !== grf) return false;
+  var hf = (document.getElementById('dm-rk-heat-filter') || {}).value || '';
+  if (hf && window.dmScoreToHeat(r.score) !== hf) return false;
   if (window._dmFavOnly && !window.dmIsFav(x)) return false;
   return true;
 };
@@ -3939,7 +3982,7 @@ window.dmApplyRankBodyClass();
       window.dmRefreshAllRanks();
     });
   }
-  ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter'].forEach(function(id) {
+  ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter','dm-rk-grade-filter','dm-rk-heat-filter'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('change', function() { window.dmRefreshAllRanks(); });
   });
@@ -4007,7 +4050,7 @@ window.dmApplyRankBodyClass();
 
   var rstFilters = document.getElementById('dm-rk-reset-filters');
   if (rstFilters) rstFilters.addEventListener('click', function() {
-    ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter'].forEach(function(id) {
+    ['dm-rk-tier-filter','dm-rk-star-filter','dm-rk-pct-filter','dm-rk-score-filter','dm-rk-bounty-filter','dm-rk-pirate-filter','dm-rk-power-filter','dm-rk-priority-filter','dm-rk-grade-filter','dm-rk-heat-filter'].forEach(function(id) {
       var el = document.getElementById(id); if (el) el.value = '';
     });
     window._dmRkColorFilter = '';
